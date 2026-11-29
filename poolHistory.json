@@ -1,0 +1,5571 @@
+{
+  "schemaVersion": 3,
+  "research": {
+    "baselineTableCount": 228,
+    "reportedExternalComparisonCount": 110,
+    "comparisonRowsAvailable": 110,
+    "comparisonVerificationStatus": "reproduced-against-baseline",
+    "counts": {
+      "S": 76,
+      "D": 22,
+      "M": 8,
+      "T": 2,
+      "I": 2
+    },
+    "dateDifferences": {
+      "start": 6,
+      "end": 16
+    },
+    "expectedFirstStagePeriodCount": 240,
+    "externalTimezoneStatus": "unconfirmed",
+    "source": {
+      "sourceId": "exilium-tracker-banner-rules",
+      "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+      "server": "dw-us",
+      "timezone": null,
+      "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+      "sourceReviewedAt": "2026-09-24"
+    }
+  },
+  "pools": [
+    {
+      "poolId": "1031001",
+      "poolType": 3,
+      "categoryName": "定向採購",
+      "displayName": "定向採購｜索米",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-03",
+        "end": "2024-12-26",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "1039",
+          "name": "索米"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1008",
+          "name": "納美西絲"
+        },
+        {
+          "id": "1024",
+          "name": "奇塔"
+        },
+        {
+          "id": "1009",
+          "name": "寇爾芙"
+        },
+        {
+          "id": "1017",
+          "name": "閃電"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-03 00:00:00",
+          "source_end": "2024-12-26 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/03 20:00",
+          "source_end": "12/26 11:00",
+          "yearContext": "2024",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",3,\"1031001\",\"2024-12-03\",\"candidate\",[\"1039\"]]"
+    },
+    {
+      "poolId": "1033001",
+      "poolType": 3,
+      "categoryName": "定向採購",
+      "displayName": "定向採購｜烏爾麗德",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-03",
+        "end": "2024-12-26",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "1037",
+          "name": "烏爾麗德"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1008",
+          "name": "納美西絲"
+        },
+        {
+          "id": "1024",
+          "name": "奇塔"
+        },
+        {
+          "id": "1009",
+          "name": "寇爾芙"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-03 00:00:00",
+          "source_end": "2024-12-26 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/03 20:00",
+          "source_end": "12/26 11:00",
+          "yearContext": "2024",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",3,\"1033001\",\"2024-12-03\",\"candidate\",[\"1037\"]]"
+    },
+    {
+      "poolId": "1032001",
+      "poolType": 4,
+      "categoryName": "軍備提升",
+      "displayName": "軍備提升｜未言使命",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-03",
+        "end": "2024-12-26",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "10393",
+          "name": "未言使命"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10392",
+          "name": "索米"
+        },
+        {
+          "id": "11015",
+          "name": "金牛座曲線"
+        },
+        {
+          "id": "11023",
+          "name": "格洛利婭"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-03 00:00:00",
+          "source_end": "2024-12-26 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/03 20:00",
+          "source_end": "12/26 11:00",
+          "yearContext": "2024",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",4,\"1032001\",\"2024-12-03\",\"candidate\",[\"10393\"]]"
+    },
+    {
+      "poolId": "1034001",
+      "poolType": 4,
+      "categoryName": "軍備提升",
+      "displayName": "軍備提升｜流羽白英",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-03",
+        "end": "2024-12-26",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "10373",
+          "name": "流羽白英"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10372",
+          "name": "羽鋒"
+        },
+        {
+          "id": "11014",
+          "name": "復仇女神"
+        },
+        {
+          "id": "11040",
+          "name": "黑科赫7"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-03 00:00:00",
+          "source_end": "2024-12-26 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/03 20:00",
+          "source_end": "12/26 11:00",
+          "yearContext": "2024",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",4,\"1034001\",\"2024-12-03\",\"candidate\",[\"10373\"]]"
+    },
+    {
+      "poolId": "103001",
+      "poolType": 3,
+      "categoryName": "定向採購",
+      "displayName": "定向採購｜托洛洛",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-26",
+        "end": "2025-01-16",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "1025",
+          "name": "托洛洛"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-26 11:00:00",
+          "source_end": "2025-01-16 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/26 13:00",
+          "source_end": "01/15 22:59",
+          "yearContext": "2024–2025",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",3,\"103001\",\"2024-12-26\",\"candidate\",[\"1025\"]]"
+    },
+    {
+      "poolId": "1023001",
+      "poolType": 3,
+      "categoryName": "定向採購",
+      "displayName": "定向採購｜瑪綺朵",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-26",
+        "end": "2025-01-16",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "1034",
+          "name": "瑪綺朵"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1001",
+          "name": "克羅麗科"
+        },
+        {
+          "id": "1022",
+          "name": "夏克里"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-26 11:00:00",
+          "source_end": "2025-01-16 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/26 13:00",
+          "source_end": "01/15 22:59",
+          "yearContext": "2024–2025",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",3,\"1023001\",\"2024-12-26\",\"candidate\",[\"1034\"]]"
+    },
+    {
+      "poolId": "102001",
+      "poolType": 4,
+      "categoryName": "軍備提升",
+      "displayName": "軍備提升｜游星",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-26",
+        "end": "2025-01-16",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "11038",
+          "name": "游星"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "11037",
+          "name": "卡拉什-阿爾法"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-26 11:00:00",
+          "source_end": "2025-01-16 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/26 13:00",
+          "source_end": "01/15 22:59",
+          "yearContext": "2024–2025",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",4,\"102001\",\"2024-12-26\",\"candidate\",[\"11038\"]]"
+    },
+    {
+      "poolId": "1024001",
+      "poolType": 4,
+      "categoryName": "軍備提升",
+      "displayName": "軍備提升｜苦澀焦糖",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2024-12-26",
+        "end": "2025-01-16",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "10343",
+          "name": "苦澀焦糖"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10342",
+          "name": "瓦爾特2000"
+        },
+        {
+          "id": "11007",
+          "name": "野兔"
+        },
+        {
+          "id": "11031",
+          "name": "羅賓遜先進步槍"
+        }
+      ],
+      "sources": [
+        "Exilium.moe",
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2024-12-26 11:00:00",
+          "source_end": "2025-01-16 10:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        },
+        {
+          "sourceId": "exilium-moe-banners-ts",
+          "server": null,
+          "source_start": "12/26 13:00",
+          "source_end": "01/15 22:59",
+          "yearContext": "2024–2025",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",4,\"1024001\",\"2024-12-26\",\"candidate\",[\"10343\"]]"
+    },
+    {
+      "poolId": "106001",
+      "poolType": 3,
+      "categoryName": "定向採購",
+      "displayName": "定向採購｜黛煙",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2025-01-16",
+        "end": "2025-02-06",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "1032",
+          "name": "黛煙"
+        }
+      ],
+      "featuredFourStar": null,
+      "sources": [
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2025-01-16 13:00:00",
+          "source_end": "2025-02-06 06:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",3,\"106001\",\"2025-01-16\",\"candidate\",[\"1032\"]]"
+    },
+    {
+      "poolId": "1019001",
+      "poolType": 3,
+      "categoryName": "定向採購",
+      "displayName": "定向採購｜莫辛納甘",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2025-01-16",
+        "end": "2025-02-06",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "1033",
+          "name": "莫辛納甘"
+        }
+      ],
+      "featuredFourStar": null,
+      "sources": [
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2025-01-16 13:00:00",
+          "source_end": "2025-02-06 06:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",3,\"1019001\",\"2025-01-16\",\"candidate\",[\"1033\"]]"
+    },
+    {
+      "poolId": "105001",
+      "poolType": 4,
+      "categoryName": "軍備提升",
+      "displayName": "軍備提升｜重弦",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2025-01-16",
+        "end": "2025-02-06",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "11053",
+          "name": "重弦"
+        }
+      ],
+      "featuredFourStar": null,
+      "sources": [
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2025-01-16 13:00:00",
+          "source_end": "2025-02-06 06:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",4,\"105001\",\"2025-01-16\",\"candidate\",[\"11053\"]]"
+    },
+    {
+      "poolId": "1020001",
+      "poolType": 4,
+      "categoryName": "軍備提升",
+      "displayName": "軍備提升｜斯摩希克",
+      "server": "overseas-candidate",
+      "historical": true,
+      "verificationStatus": "cross-tool-candidate",
+      "haoplayVerified": false,
+      "verification": {
+        "identity": "corroborated",
+        "schedule": "provisional",
+        "haoplayCompatibility": "unverified"
+      },
+      "startDate": null,
+      "endDate": null,
+      "startTimestamp": null,
+      "endTimestamp": null,
+      "matchWindow": {
+        "start": "2025-01-16",
+        "end": "2025-02-06",
+        "precision": "day",
+        "timezone": null,
+        "provenance": "exilium-tracker-banner-rules"
+      },
+      "featuredFiveStar": [
+        {
+          "id": "10333",
+          "name": "斯摩希克"
+        }
+      ],
+      "featuredFourStar": null,
+      "sources": [
+        "EXILIUM Tracker-derived data",
+        "Vertebrae"
+      ],
+      "externalSchedules": [
+        {
+          "sourceId": "exilium-tracker-banner-rules",
+          "server": "dw-us",
+          "source_start": "2025-01-16 13:00:00",
+          "source_end": "2025-02-06 06:59:59",
+          "timezone": null,
+          "startTimestamp": null,
+          "endTimestamp": null
+        }
+      ],
+      "periodId": "[\"overseas-candidate\",4,\"1020001\",\"2025-01-16\",\"candidate\",[\"10333\"]]"
+    }
+  ],
+  "poolCount": 12,
+  "externalComparisons": [
+    {
+      "poolType": 3,
+      "poolId": "1031001",
+      "featuredItemId": "1039",
+      "comparisonStatus": "M",
+      "source_start": "2024-12-03 00:00:00",
+      "source_end": "2024-12-26 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "1033001",
+      "featuredItemId": "1037",
+      "comparisonStatus": "M",
+      "source_start": "2024-12-03 00:00:00",
+      "source_end": "2024-12-26 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "1032001",
+      "featuredItemId": "10393",
+      "comparisonStatus": "M",
+      "source_start": "2024-12-03 00:00:00",
+      "source_end": "2024-12-26 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "1034001",
+      "featuredItemId": "10373",
+      "comparisonStatus": "M",
+      "source_start": "2024-12-03 00:00:00",
+      "source_end": "2024-12-26 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "103001",
+      "featuredItemId": "1025",
+      "comparisonStatus": "T",
+      "source_start": "2024-12-26 11:00:00",
+      "source_end": "2025-01-16 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"103001\",\"2025-03-04\",\"2025-03-24\",[\"10533\"],1741046400,1742853599]",
+          "poolId": "103001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10533"
+          ],
+          "displayName": "軍備提升｜厄梅尼塔",
+          "startDate": "2025-03-04",
+          "endDate": "2025-03-24",
+          "startTimestamp": 1741046400,
+          "endTimestamp": 1742853599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "1023001",
+      "featuredItemId": "1034",
+      "comparisonStatus": "M",
+      "source_start": "2024-12-26 11:00:00",
+      "source_end": "2025-01-16 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "102001",
+      "featuredItemId": "11038",
+      "comparisonStatus": "T",
+      "source_start": "2024-12-26 11:00:00",
+      "source_end": "2025-01-16 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"102001\",\"2025-03-04\",\"2025-03-24\",[\"1053\"],1741046400,1742853599]",
+          "poolId": "102001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1053"
+          ],
+          "displayName": "定向採購｜佩莉",
+          "startDate": "2025-03-04",
+          "endDate": "2025-03-24",
+          "startTimestamp": 1741046400,
+          "endTimestamp": 1742853599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "1024001",
+      "featuredItemId": "10343",
+      "comparisonStatus": "M",
+      "source_start": "2024-12-26 11:00:00",
+      "source_end": "2025-01-16 10:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "106001",
+      "featuredItemId": "1032",
+      "comparisonStatus": "I",
+      "source_start": "2025-01-16 13:00:00",
+      "source_end": "2025-02-06 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"106001\",\"2026-02-19\",\"2026-03-11\",[\"1056\"],1771462800,1773226799]",
+          "poolId": "106001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1056"
+          ],
+          "displayName": "定向採購｜萊婭",
+          "startDate": "2026-02-19",
+          "endDate": "2026-03-11",
+          "startTimestamp": 1771462800,
+          "endTimestamp": 1773226799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "1019001",
+      "featuredItemId": "1033",
+      "comparisonStatus": "M",
+      "source_start": "2025-01-16 13:00:00",
+      "source_end": "2025-02-06 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "105001",
+      "featuredItemId": "11053",
+      "comparisonStatus": "I",
+      "source_start": "2025-01-16 13:00:00",
+      "source_end": "2025-02-06 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"105001\",\"2026-04-02\",\"2026-04-22\",[\"10523\"],1775091600,1776855599]",
+          "poolId": "105001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10523"
+          ],
+          "displayName": "軍備提升｜斯庫拉",
+          "startDate": "2026-04-02",
+          "endDate": "2026-04-22",
+          "startTimestamp": 1775091600,
+          "endTimestamp": 1776855599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "1020001",
+      "featuredItemId": "10333",
+      "comparisonStatus": "M",
+      "source_start": "2025-01-16 13:00:00",
+      "source_end": "2025-02-06 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": null,
+      "tableMatches": [],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "35001",
+      "featuredItemId": "1023",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-06 11:00:00",
+      "source_end": "2025-02-27 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"35001\",\"2025-02-06\",\"2025-02-26\",[\"1023\"],1738803600,1740567599]",
+        "poolId": "35001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1023"
+        ],
+        "displayName": "定向採購｜杜莎妮",
+        "startDate": "2025-02-06",
+        "endDate": "2025-02-26",
+        "startTimestamp": 1738803600,
+        "endTimestamp": 1740567599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"35001\",\"2025-02-06\",\"2025-02-26\",[\"1023\"],1738803600,1740567599]",
+          "poolId": "35001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1023"
+          ],
+          "displayName": "定向採購｜杜莎妮",
+          "startDate": "2025-02-06",
+          "endDate": "2025-02-26",
+          "startTimestamp": 1738803600,
+          "endTimestamp": 1740567599
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "45001",
+      "featuredItemId": "1039",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-06 11:00:00",
+      "source_end": "2025-02-27 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"45001\",\"2025-02-06\",\"2025-02-26\",[\"1039\"],1738803600,1740567599]",
+        "poolId": "45001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1039"
+        ],
+        "displayName": "定向採購｜索米",
+        "startDate": "2025-02-06",
+        "endDate": "2025-02-26",
+        "startTimestamp": 1738803600,
+        "endTimestamp": 1740567599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"45001\",\"2025-02-06\",\"2025-02-26\",[\"1039\"],1738803600,1740567599]",
+          "poolId": "45001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1039"
+          ],
+          "displayName": "定向採購｜索米",
+          "startDate": "2025-02-06",
+          "endDate": "2025-02-26",
+          "startTimestamp": 1738803600,
+          "endTimestamp": 1740567599
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "36001",
+      "featuredItemId": "10233",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-06 11:00:00",
+      "source_end": "2025-02-27 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"36001\",\"2025-02-06\",\"2025-02-26\",[\"10233\"],1738803600,1740567599]",
+        "poolId": "36001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10233"
+        ],
+        "displayName": "軍備提升｜傳頌之詩",
+        "startDate": "2025-02-06",
+        "endDate": "2025-02-26",
+        "startTimestamp": 1738803600,
+        "endTimestamp": 1740567599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"36001\",\"2025-02-06\",\"2025-02-26\",[\"10233\"],1738803600,1740567599]",
+          "poolId": "36001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10233"
+          ],
+          "displayName": "軍備提升｜傳頌之詩",
+          "startDate": "2025-02-06",
+          "endDate": "2025-02-26",
+          "startTimestamp": 1738803600,
+          "endTimestamp": 1740567599
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "46001",
+      "featuredItemId": "10393",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-06 11:00:00",
+      "source_end": "2025-02-27 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"46001\",\"2025-02-06\",\"2025-02-26\",[\"10393\"],1738803600,1740567599]",
+        "poolId": "46001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10393"
+        ],
+        "displayName": "軍備提升｜未言使命",
+        "startDate": "2025-02-06",
+        "endDate": "2025-02-26",
+        "startTimestamp": 1738803600,
+        "endTimestamp": 1740567599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"46001\",\"2025-02-06\",\"2025-02-26\",[\"10393\"],1738803600,1740567599]",
+          "poolId": "46001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10393"
+          ],
+          "displayName": "軍備提升｜未言使命",
+          "startDate": "2025-02-06",
+          "endDate": "2025-02-26",
+          "startTimestamp": 1738803600,
+          "endTimestamp": 1740567599
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "9001",
+      "featuredItemId": "1028",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-27 17:00:00",
+      "source_end": "2025-03-20 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"9001\",\"2025-02-27\",\"2025-03-19\",[\"1028\"],1740618000,1742381999]",
+        "poolId": "9001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1028"
+        ],
+        "displayName": "定向採購｜桑朵萊希",
+        "startDate": "2025-02-27",
+        "endDate": "2025-03-19",
+        "startTimestamp": 1740618000,
+        "endTimestamp": 1742381999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"9001\",\"2025-02-27\",\"2025-03-19\",[\"1028\"],1740618000,1742381999]",
+          "poolId": "9001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1028"
+          ],
+          "displayName": "定向採購｜桑朵萊希",
+          "startDate": "2025-02-27",
+          "endDate": "2025-03-19",
+          "startTimestamp": 1740618000,
+          "endTimestamp": 1742381999
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "41001",
+      "featuredItemId": "1037",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-27 17:00:00",
+      "source_end": "2025-03-20 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"41001\",\"2025-02-27\",\"2025-03-19\",[\"1037\"],1740618000,1742381999]",
+        "poolId": "41001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1037"
+        ],
+        "displayName": "定向採購｜烏爾麗德",
+        "startDate": "2025-02-27",
+        "endDate": "2025-03-19",
+        "startTimestamp": 1740618000,
+        "endTimestamp": 1742381999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"41001\",\"2025-02-27\",\"2025-03-19\",[\"1037\"],1740618000,1742381999]",
+          "poolId": "41001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1037"
+          ],
+          "displayName": "定向採購｜烏爾麗德",
+          "startDate": "2025-02-27",
+          "endDate": "2025-03-19",
+          "startTimestamp": 1740618000,
+          "endTimestamp": 1742381999
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "10001",
+      "featuredItemId": "11056",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-27 17:00:00",
+      "source_end": "2025-03-20 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"10001\",\"2025-02-27\",\"2025-03-19\",[\"11056\"],1740618000,1742381999]",
+        "poolId": "10001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "11056"
+        ],
+        "displayName": "軍備提升｜女僕準則",
+        "startDate": "2025-02-27",
+        "endDate": "2025-03-19",
+        "startTimestamp": 1740618000,
+        "endTimestamp": 1742381999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"10001\",\"2025-02-27\",\"2025-03-19\",[\"11056\"],1740618000,1742381999]",
+          "poolId": "10001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "11056"
+          ],
+          "displayName": "軍備提升｜女僕準則",
+          "startDate": "2025-02-27",
+          "endDate": "2025-03-19",
+          "startTimestamp": 1740618000,
+          "endTimestamp": 1742381999
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "42001",
+      "featuredItemId": "10373",
+      "comparisonStatus": "D",
+      "source_start": "2025-02-27 17:00:00",
+      "source_end": "2025-03-20 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"42001\",\"2025-02-27\",\"2025-03-19\",[\"10373\"],1740618000,1742381999]",
+        "poolId": "42001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10373"
+        ],
+        "displayName": "軍備提升｜流羽白英",
+        "startDate": "2025-02-27",
+        "endDate": "2025-03-19",
+        "startTimestamp": 1740618000,
+        "endTimestamp": 1742381999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"42001\",\"2025-02-27\",\"2025-03-19\",[\"10373\"],1740618000,1742381999]",
+          "poolId": "42001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10373"
+          ],
+          "displayName": "軍備提升｜流羽白英",
+          "startDate": "2025-02-27",
+          "endDate": "2025-03-19",
+          "startTimestamp": 1740618000,
+          "endTimestamp": 1742381999
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "37001",
+      "featuredItemId": "1034",
+      "comparisonStatus": "D",
+      "source_start": "2025-03-20 08:00:00",
+      "source_end": "2025-04-10 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"37001\",\"2025-03-20\",\"2025-04-09\",[\"1034\"],1742432400,1744196399]",
+        "poolId": "37001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1034"
+        ],
+        "displayName": "定向採購｜瑪綺朵",
+        "startDate": "2025-03-20",
+        "endDate": "2025-04-09",
+        "startTimestamp": 1742432400,
+        "endTimestamp": 1744196399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"37001\",\"2025-03-20\",\"2025-04-09\",[\"1034\"],1742432400,1744196399]",
+          "poolId": "37001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1034"
+          ],
+          "displayName": "定向採購｜瑪綺朵",
+          "startDate": "2025-03-20",
+          "endDate": "2025-04-09",
+          "startTimestamp": 1742432400,
+          "endTimestamp": 1744196399
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "43001",
+      "featuredItemId": "1052",
+      "comparisonStatus": "D",
+      "source_start": "2025-03-20 08:00:00",
+      "source_end": "2025-04-10 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"43001\",\"2025-03-20\",\"2025-04-09\",[\"1052\"],1742432400,1744196399]",
+        "poolId": "43001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1052"
+        ],
+        "displayName": "定向採購｜可露凱",
+        "startDate": "2025-03-20",
+        "endDate": "2025-04-09",
+        "startTimestamp": 1742432400,
+        "endTimestamp": 1744196399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"43001\",\"2025-03-20\",\"2025-04-09\",[\"1052\"],1742432400,1744196399]",
+          "poolId": "43001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1052"
+          ],
+          "displayName": "定向採購｜可露凱",
+          "startDate": "2025-03-20",
+          "endDate": "2025-04-09",
+          "startTimestamp": 1742432400,
+          "endTimestamp": 1744196399
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "38001",
+      "featuredItemId": "10343",
+      "comparisonStatus": "D",
+      "source_start": "2025-03-20 08:00:00",
+      "source_end": "2025-04-10 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"38001\",\"2025-03-20\",\"2025-04-09\",[\"10343\"],1742432400,1744196399]",
+        "poolId": "38001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10343"
+        ],
+        "displayName": "軍備提升｜苦澀焦糖",
+        "startDate": "2025-03-20",
+        "endDate": "2025-04-09",
+        "startTimestamp": 1742432400,
+        "endTimestamp": 1744196399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"38001\",\"2025-03-20\",\"2025-04-09\",[\"10343\"],1742432400,1744196399]",
+          "poolId": "38001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10343"
+          ],
+          "displayName": "軍備提升｜苦澀焦糖",
+          "startDate": "2025-03-20",
+          "endDate": "2025-04-09",
+          "startTimestamp": 1742432400,
+          "endTimestamp": 1744196399
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "44001",
+      "featuredItemId": "10523",
+      "comparisonStatus": "D",
+      "source_start": "2025-03-20 08:00:00",
+      "source_end": "2025-04-10 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"44001\",\"2025-03-20\",\"2025-04-09\",[\"10523\"],1742432400,1744196399]",
+        "poolId": "44001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10523"
+        ],
+        "displayName": "軍備提升｜斯庫拉",
+        "startDate": "2025-03-20",
+        "endDate": "2025-04-09",
+        "startTimestamp": 1742432400,
+        "endTimestamp": 1744196399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"44001\",\"2025-03-20\",\"2025-04-09\",[\"10523\"],1742432400,1744196399]",
+          "poolId": "44001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10523"
+          ],
+          "displayName": "軍備提升｜斯庫拉",
+          "startDate": "2025-03-20",
+          "endDate": "2025-04-09",
+          "startTimestamp": 1742432400,
+          "endTimestamp": 1744196399
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "15001",
+      "featuredItemId": "1032",
+      "comparisonStatus": "D",
+      "source_start": "2025-04-10 08:00:00",
+      "source_end": "2025-05-01 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"15001\",\"2025-04-10\",\"2025-04-30\",[\"1032\"],1744246800,1746010799]",
+        "poolId": "15001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1032"
+        ],
+        "displayName": "定向採購｜黛煙",
+        "startDate": "2025-04-10",
+        "endDate": "2025-04-30",
+        "startTimestamp": 1744246800,
+        "endTimestamp": 1746010799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"15001\",\"2025-04-10\",\"2025-04-30\",[\"1032\"],1744246800,1746010799]",
+          "poolId": "15001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1032"
+          ],
+          "displayName": "定向採購｜黛煙",
+          "startDate": "2025-04-10",
+          "endDate": "2025-04-30",
+          "startTimestamp": 1744246800,
+          "endTimestamp": 1746010799
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "47001",
+      "featuredItemId": "1051",
+      "comparisonStatus": "D",
+      "source_start": "2025-04-10 08:00:00",
+      "source_end": "2025-05-01 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"47001\",\"2025-04-10\",\"2025-04-30\",[\"1051\"],1744246800,1746010799]",
+        "poolId": "47001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1051"
+        ],
+        "displayName": "定向採購｜米什緹",
+        "startDate": "2025-04-10",
+        "endDate": "2025-04-30",
+        "startTimestamp": 1744246800,
+        "endTimestamp": 1746010799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"47001\",\"2025-04-10\",\"2025-04-30\",[\"1051\"],1744246800,1746010799]",
+          "poolId": "47001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1051"
+          ],
+          "displayName": "定向採購｜米什緹",
+          "startDate": "2025-04-10",
+          "endDate": "2025-04-30",
+          "startTimestamp": 1744246800,
+          "endTimestamp": 1746010799
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "16001",
+      "featuredItemId": "11053",
+      "comparisonStatus": "D",
+      "source_start": "2025-04-10 08:00:00",
+      "source_end": "2025-05-01 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"16001\",\"2025-04-10\",\"2025-04-30\",[\"11053\"],1744246800,1746010799]",
+        "poolId": "16001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "11053"
+        ],
+        "displayName": "軍備提升｜重弦",
+        "startDate": "2025-04-10",
+        "endDate": "2025-04-30",
+        "startTimestamp": 1744246800,
+        "endTimestamp": 1746010799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"16001\",\"2025-04-10\",\"2025-04-30\",[\"11053\"],1744246800,1746010799]",
+          "poolId": "16001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "11053"
+          ],
+          "displayName": "軍備提升｜重弦",
+          "startDate": "2025-04-10",
+          "endDate": "2025-04-30",
+          "startTimestamp": 1744246800,
+          "endTimestamp": 1746010799
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "48001",
+      "featuredItemId": "10513",
+      "comparisonStatus": "D",
+      "source_start": "2025-04-10 08:00:00",
+      "source_end": "2025-05-01 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"48001\",\"2025-04-10\",\"2025-04-30\",[\"10513\"],1744246800,1746010799]",
+        "poolId": "48001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10513"
+        ],
+        "displayName": "軍備提升｜白日夢",
+        "startDate": "2025-04-10",
+        "endDate": "2025-04-30",
+        "startTimestamp": 1744246800,
+        "endTimestamp": 1746010799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"48001\",\"2025-04-10\",\"2025-04-30\",[\"10513\"],1744246800,1746010799]",
+          "poolId": "48001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10513"
+          ],
+          "displayName": "軍備提升｜白日夢",
+          "startDate": "2025-04-10",
+          "endDate": "2025-04-30",
+          "startTimestamp": 1744246800,
+          "endTimestamp": 1746010799
+        }
+      ],
+      "dateDifference": {
+        "startDays": 0,
+        "endDays": 1
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "49001",
+      "featuredItemId": "1023",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-01 08:00:00",
+      "source_end": "2025-05-21 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"49001\",\"2025-05-01\",\"2025-05-21\",[\"1023\"],1746061200,1747825199]",
+        "poolId": "49001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1023"
+        ],
+        "displayName": "定向採購｜杜莎妮",
+        "startDate": "2025-05-01",
+        "endDate": "2025-05-21",
+        "startTimestamp": 1746061200,
+        "endTimestamp": 1747825199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"49001\",\"2025-05-01\",\"2025-05-21\",[\"1023\"],1746061200,1747825199]",
+          "poolId": "49001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1023"
+          ],
+          "displayName": "定向採購｜杜莎妮",
+          "startDate": "2025-05-01",
+          "endDate": "2025-05-21",
+          "startTimestamp": 1746061200,
+          "endTimestamp": 1747825199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "51001",
+      "featuredItemId": "1044",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-01 08:00:00",
+      "source_end": "2025-05-21 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"51001\",\"2025-05-01\",\"2025-05-21\",[\"1044\"],1746061200,1747825199]",
+        "poolId": "51001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1044"
+        ],
+        "displayName": "定向採購｜維克托",
+        "startDate": "2025-05-01",
+        "endDate": "2025-05-21",
+        "startTimestamp": 1746061200,
+        "endTimestamp": 1747825199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"51001\",\"2025-05-01\",\"2025-05-21\",[\"1044\"],1746061200,1747825199]",
+          "poolId": "51001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1044"
+          ],
+          "displayName": "定向採購｜維克托",
+          "startDate": "2025-05-01",
+          "endDate": "2025-05-21",
+          "startTimestamp": 1746061200,
+          "endTimestamp": 1747825199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "50001",
+      "featuredItemId": "10233",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-01 08:00:00",
+      "source_end": "2025-05-21 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"50001\",\"2025-05-01\",\"2025-05-21\",[\"10233\"],1746061200,1747825199]",
+        "poolId": "50001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10233"
+        ],
+        "displayName": "軍備提升｜傳頌之詩",
+        "startDate": "2025-05-01",
+        "endDate": "2025-05-21",
+        "startTimestamp": 1746061200,
+        "endTimestamp": 1747825199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"50001\",\"2025-05-01\",\"2025-05-21\",[\"10233\"],1746061200,1747825199]",
+          "poolId": "50001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10233"
+          ],
+          "displayName": "軍備提升｜傳頌之詩",
+          "startDate": "2025-05-01",
+          "endDate": "2025-05-21",
+          "startTimestamp": 1746061200,
+          "endTimestamp": 1747825199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "52001",
+      "featuredItemId": "10443",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-01 08:00:00",
+      "source_end": "2025-05-21 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"52001\",\"2025-05-01\",\"2025-05-21\",[\"10443\"],1746061200,1747825199]",
+        "poolId": "52001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10443"
+        ],
+        "displayName": "軍備提升｜報喪輕語",
+        "startDate": "2025-05-01",
+        "endDate": "2025-05-21",
+        "startTimestamp": 1746061200,
+        "endTimestamp": 1747825199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"52001\",\"2025-05-01\",\"2025-05-21\",[\"10443\"],1746061200,1747825199]",
+          "poolId": "52001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10443"
+          ],
+          "displayName": "軍備提升｜報喪輕語",
+          "startDate": "2025-05-01",
+          "endDate": "2025-05-21",
+          "startTimestamp": 1746061200,
+          "endTimestamp": 1747825199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "25001",
+      "featuredItemId": "1028",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-22 08:00:00",
+      "source_end": "2025-06-11 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"25001\",\"2025-05-22\",\"2025-06-11\",[\"1028\"],1747875600,1749639599]",
+        "poolId": "25001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1028"
+        ],
+        "displayName": "定向採購｜桑朵萊希",
+        "startDate": "2025-05-22",
+        "endDate": "2025-06-11",
+        "startTimestamp": 1747875600,
+        "endTimestamp": 1749639599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"25001\",\"2025-05-22\",\"2025-06-11\",[\"1028\"],1747875600,1749639599]",
+          "poolId": "25001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1028"
+          ],
+          "displayName": "定向採購｜桑朵萊希",
+          "startDate": "2025-05-22",
+          "endDate": "2025-06-11",
+          "startTimestamp": 1747875600,
+          "endTimestamp": 1749639599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "83001",
+      "featuredItemId": "1054",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-22 08:00:00",
+      "source_end": "2025-06-11 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"83001\",\"2025-05-22\",\"2025-06-11\",[\"1054\"],1747875600,1749639599]",
+        "poolId": "83001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1054"
+        ],
+        "displayName": "定向採購｜幼熙",
+        "startDate": "2025-05-22",
+        "endDate": "2025-06-11",
+        "startTimestamp": 1747875600,
+        "endTimestamp": 1749639599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"83001\",\"2025-05-22\",\"2025-06-11\",[\"1054\"],1747875600,1749639599]",
+          "poolId": "83001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1054"
+          ],
+          "displayName": "定向採購｜幼熙",
+          "startDate": "2025-05-22",
+          "endDate": "2025-06-11",
+          "startTimestamp": 1747875600,
+          "endTimestamp": 1749639599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "26001",
+      "featuredItemId": "11056",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-22 08:00:00",
+      "source_end": "2025-06-11 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"26001\",\"2025-05-22\",\"2025-06-11\",[\"11056\"],1747875600,1749639599]",
+        "poolId": "26001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "11056"
+        ],
+        "displayName": "軍備提升｜女僕準則",
+        "startDate": "2025-05-22",
+        "endDate": "2025-06-11",
+        "startTimestamp": 1747875600,
+        "endTimestamp": 1749639599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"26001\",\"2025-05-22\",\"2025-06-11\",[\"11056\"],1747875600,1749639599]",
+          "poolId": "26001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "11056"
+          ],
+          "displayName": "軍備提升｜女僕準則",
+          "startDate": "2025-05-22",
+          "endDate": "2025-06-11",
+          "startTimestamp": 1747875600,
+          "endTimestamp": 1749639599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "84001",
+      "featuredItemId": "10543",
+      "comparisonStatus": "S",
+      "source_start": "2025-05-22 08:00:00",
+      "source_end": "2025-06-11 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"84001\",\"2025-05-22\",\"2025-06-11\",[\"10543\"],1747875600,1749639599]",
+        "poolId": "84001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10543"
+        ],
+        "displayName": "軍備提升｜流光花火",
+        "startDate": "2025-05-22",
+        "endDate": "2025-06-11",
+        "startTimestamp": 1747875600,
+        "endTimestamp": 1749639599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"84001\",\"2025-05-22\",\"2025-06-11\",[\"10543\"],1747875600,1749639599]",
+          "poolId": "84001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10543"
+          ],
+          "displayName": "軍備提升｜流光花火",
+          "startDate": "2025-05-22",
+          "endDate": "2025-06-11",
+          "startTimestamp": 1747875600,
+          "endTimestamp": 1749639599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "39001",
+      "featuredItemId": "1050",
+      "comparisonStatus": "S",
+      "source_start": "2025-06-12 08:00:00",
+      "source_end": "2025-07-02 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"39001\",\"2025-06-12\",\"2025-07-02\",[\"1050\"],1749690000,1751453999]",
+        "poolId": "39001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1050"
+        ],
+        "displayName": "定向採購｜朝暉",
+        "startDate": "2025-06-12",
+        "endDate": "2025-07-02",
+        "startTimestamp": 1749690000,
+        "endTimestamp": 1751453999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"39001\",\"2025-06-12\",\"2025-07-02\",[\"1050\"],1749690000,1751453999]",
+          "poolId": "39001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1050"
+          ],
+          "displayName": "定向採購｜朝暉",
+          "startDate": "2025-06-12",
+          "endDate": "2025-07-02",
+          "startTimestamp": 1749690000,
+          "endTimestamp": 1751453999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "57001",
+      "featuredItemId": "1052",
+      "comparisonStatus": "S",
+      "source_start": "2025-06-12 08:00:00",
+      "source_end": "2025-07-02 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"57001\",\"2025-06-12\",\"2025-07-02\",[\"1052\"],1749690000,1751453999]",
+        "poolId": "57001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1052"
+        ],
+        "displayName": "定向採購｜可露凱",
+        "startDate": "2025-06-12",
+        "endDate": "2025-07-02",
+        "startTimestamp": 1749690000,
+        "endTimestamp": 1751453999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"57001\",\"2025-06-12\",\"2025-07-02\",[\"1052\"],1749690000,1751453999]",
+          "poolId": "57001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1052"
+          ],
+          "displayName": "定向採購｜可露凱",
+          "startDate": "2025-06-12",
+          "endDate": "2025-07-02",
+          "startTimestamp": 1749690000,
+          "endTimestamp": 1751453999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "40001",
+      "featuredItemId": "10503",
+      "comparisonStatus": "S",
+      "source_start": "2025-06-12 08:00:00",
+      "source_end": "2025-07-02 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"40001\",\"2025-06-12\",\"2025-07-02\",[\"10503\"],1749690000,1751453999]",
+        "poolId": "40001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10503"
+        ],
+        "displayName": "軍備提升｜不留行",
+        "startDate": "2025-06-12",
+        "endDate": "2025-07-02",
+        "startTimestamp": 1749690000,
+        "endTimestamp": 1751453999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"40001\",\"2025-06-12\",\"2025-07-02\",[\"10503\"],1749690000,1751453999]",
+          "poolId": "40001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10503"
+          ],
+          "displayName": "軍備提升｜不留行",
+          "startDate": "2025-06-12",
+          "endDate": "2025-07-02",
+          "startTimestamp": 1749690000,
+          "endTimestamp": 1751453999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "58001",
+      "featuredItemId": "10523",
+      "comparisonStatus": "S",
+      "source_start": "2025-06-12 08:00:00",
+      "source_end": "2025-07-02 06:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"58001\",\"2025-06-12\",\"2025-07-02\",[\"10523\"],1749690000,1751453999]",
+        "poolId": "58001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10523"
+        ],
+        "displayName": "軍備提升｜斯庫拉",
+        "startDate": "2025-06-12",
+        "endDate": "2025-07-02",
+        "startTimestamp": 1749690000,
+        "endTimestamp": 1751453999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"58001\",\"2025-06-12\",\"2025-07-02\",[\"10523\"],1749690000,1751453999]",
+          "poolId": "58001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10523"
+          ],
+          "displayName": "軍備提升｜斯庫拉",
+          "startDate": "2025-06-12",
+          "endDate": "2025-07-02",
+          "startTimestamp": 1749690000,
+          "endTimestamp": 1751453999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "61001",
+      "featuredItemId": "1051",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-03 08:00:00",
+      "source_end": "2025-07-23 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"61001\",\"2025-07-03\",\"2025-07-23\",[\"1051\"],1751504400,1753268399]",
+        "poolId": "61001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1051"
+        ],
+        "displayName": "定向採購｜米什緹",
+        "startDate": "2025-07-03",
+        "endDate": "2025-07-23",
+        "startTimestamp": 1751504400,
+        "endTimestamp": 1753268399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"61001\",\"2025-07-03\",\"2025-07-23\",[\"1051\"],1751504400,1753268399]",
+          "poolId": "61001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1051"
+          ],
+          "displayName": "定向採購｜米什緹",
+          "startDate": "2025-07-03",
+          "endDate": "2025-07-23",
+          "startTimestamp": 1751504400,
+          "endTimestamp": 1753268399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "65001",
+      "featuredItemId": "1047",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-03 08:00:00",
+      "source_end": "2025-07-23 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"65001\",\"2025-07-03\",\"2025-07-23\",[\"1047\"],1751504400,1753268399]",
+        "poolId": "65001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1047"
+        ],
+        "displayName": "定向採購｜春田",
+        "startDate": "2025-07-03",
+        "endDate": "2025-07-23",
+        "startTimestamp": 1751504400,
+        "endTimestamp": 1753268399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"65001\",\"2025-07-03\",\"2025-07-23\",[\"1047\"],1751504400,1753268399]",
+          "poolId": "65001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1047"
+          ],
+          "displayName": "定向採購｜春田",
+          "startDate": "2025-07-03",
+          "endDate": "2025-07-23",
+          "startTimestamp": 1751504400,
+          "endTimestamp": 1753268399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "71001",
+      "featuredItemId": "1053",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-03 08:00:00",
+      "source_end": "2025-07-23 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"71001\",\"2025-07-03\",\"2025-07-23\",[\"1053\"],1751504400,1753268399]",
+        "poolId": "71001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1053"
+        ],
+        "displayName": "定向採購｜佩莉",
+        "startDate": "2025-07-03",
+        "endDate": "2025-07-23",
+        "startTimestamp": 1751504400,
+        "endTimestamp": 1753268399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"71001\",\"2025-07-03\",\"2025-07-23\",[\"1053\"],1751504400,1753268399]",
+          "poolId": "71001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1053"
+          ],
+          "displayName": "定向採購｜佩莉",
+          "startDate": "2025-07-03",
+          "endDate": "2025-07-23",
+          "startTimestamp": 1751504400,
+          "endTimestamp": 1753268399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "62001",
+      "featuredItemId": "10513",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-03 08:00:00",
+      "source_end": "2025-07-23 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"62001\",\"2025-07-03\",\"2025-07-23\",[\"10513\"],1751504400,1753268399]",
+        "poolId": "62001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10513"
+        ],
+        "displayName": "軍備提升｜白日夢",
+        "startDate": "2025-07-03",
+        "endDate": "2025-07-23",
+        "startTimestamp": 1751504400,
+        "endTimestamp": 1753268399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"62001\",\"2025-07-03\",\"2025-07-23\",[\"10513\"],1751504400,1753268399]",
+          "poolId": "62001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10513"
+          ],
+          "displayName": "軍備提升｜白日夢",
+          "startDate": "2025-07-03",
+          "endDate": "2025-07-23",
+          "startTimestamp": 1751504400,
+          "endTimestamp": 1753268399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "66001",
+      "featuredItemId": "10473",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-03 08:00:00",
+      "source_end": "2025-07-23 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"66001\",\"2025-07-03\",\"2025-07-23\",[\"10473\"],1751504400,1753268399]",
+        "poolId": "66001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10473"
+        ],
+        "displayName": "軍備提升｜信仰棘光",
+        "startDate": "2025-07-03",
+        "endDate": "2025-07-23",
+        "startTimestamp": 1751504400,
+        "endTimestamp": 1753268399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"66001\",\"2025-07-03\",\"2025-07-23\",[\"10473\"],1751504400,1753268399]",
+          "poolId": "66001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10473"
+          ],
+          "displayName": "軍備提升｜信仰棘光",
+          "startDate": "2025-07-03",
+          "endDate": "2025-07-23",
+          "startTimestamp": 1751504400,
+          "endTimestamp": 1753268399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "72001",
+      "featuredItemId": "10533",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-03 08:00:00",
+      "source_end": "2025-07-23 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"72001\",\"2025-07-03\",\"2025-07-23\",[\"10533\"],1751504400,1753268399]",
+        "poolId": "72001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10533"
+        ],
+        "displayName": "軍備提升｜厄梅尼塔",
+        "startDate": "2025-07-03",
+        "endDate": "2025-07-23",
+        "startTimestamp": 1751504400,
+        "endTimestamp": 1753268399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"72001\",\"2025-07-03\",\"2025-07-23\",[\"10533\"],1751504400,1753268399]",
+          "poolId": "72001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10533"
+          ],
+          "displayName": "軍備提升｜厄梅尼塔",
+          "startDate": "2025-07-03",
+          "endDate": "2025-07-23",
+          "startTimestamp": 1751504400,
+          "endTimestamp": 1753268399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "67001",
+      "featuredItemId": "1044",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-24 08:00:00",
+      "source_end": "2025-08-13 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"67001\",\"2025-07-24\",\"2025-08-13\",[\"1044\"],1753318800,1755082799]",
+        "poolId": "67001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1044"
+        ],
+        "displayName": "定向採購｜維克托",
+        "startDate": "2025-07-24",
+        "endDate": "2025-08-13",
+        "startTimestamp": 1753318800,
+        "endTimestamp": 1755082799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"67001\",\"2025-07-24\",\"2025-08-13\",[\"1044\"],1753318800,1755082799]",
+          "poolId": "67001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1044"
+          ],
+          "displayName": "定向採購｜維克托",
+          "startDate": "2025-07-24",
+          "endDate": "2025-08-13",
+          "startTimestamp": 1753318800,
+          "endTimestamp": 1755082799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "77001",
+      "featuredItemId": "1048",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-24 08:00:00",
+      "source_end": "2025-08-13 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"77001\",\"2025-07-24\",\"2025-08-13\",[\"1048\"],1753318800,1755082799]",
+        "poolId": "77001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1048"
+        ],
+        "displayName": "定向採購｜秋樺",
+        "startDate": "2025-07-24",
+        "endDate": "2025-08-13",
+        "startTimestamp": 1753318800,
+        "endTimestamp": 1755082799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"77001\",\"2025-07-24\",\"2025-08-13\",[\"1048\"],1753318800,1755082799]",
+          "poolId": "77001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1048"
+          ],
+          "displayName": "定向採購｜秋樺",
+          "startDate": "2025-07-24",
+          "endDate": "2025-08-13",
+          "startTimestamp": 1753318800,
+          "endTimestamp": 1755082799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "68001",
+      "featuredItemId": "10443",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-24 08:00:00",
+      "source_end": "2025-08-13 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"68001\",\"2025-07-24\",\"2025-08-13\",[\"10443\"],1753318800,1755082799]",
+        "poolId": "68001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10443"
+        ],
+        "displayName": "軍備提升｜報喪輕語",
+        "startDate": "2025-07-24",
+        "endDate": "2025-08-13",
+        "startTimestamp": 1753318800,
+        "endTimestamp": 1755082799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"68001\",\"2025-07-24\",\"2025-08-13\",[\"10443\"],1753318800,1755082799]",
+          "poolId": "68001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10443"
+          ],
+          "displayName": "軍備提升｜報喪輕語",
+          "startDate": "2025-07-24",
+          "endDate": "2025-08-13",
+          "startTimestamp": 1753318800,
+          "endTimestamp": 1755082799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "78001",
+      "featuredItemId": "10483",
+      "comparisonStatus": "S",
+      "source_start": "2025-07-24 08:00:00",
+      "source_end": "2025-08-13 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"78001\",\"2025-07-24\",\"2025-08-13\",[\"10483\"],1753318800,1755082799]",
+        "poolId": "78001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10483"
+        ],
+        "displayName": "軍備提升｜逐光",
+        "startDate": "2025-07-24",
+        "endDate": "2025-08-13",
+        "startTimestamp": 1753318800,
+        "endTimestamp": 1755082799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"78001\",\"2025-07-24\",\"2025-08-13\",[\"10483\"],1753318800,1755082799]",
+          "poolId": "78001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10483"
+          ],
+          "displayName": "軍備提升｜逐光",
+          "startDate": "2025-07-24",
+          "endDate": "2025-08-13",
+          "startTimestamp": 1753318800,
+          "endTimestamp": 1755082799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "100001",
+      "featuredItemId": "1055",
+      "comparisonStatus": "S",
+      "source_start": "2025-08-14 08:00:00",
+      "source_end": "2025-09-03 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"100001\",\"2025-08-14\",\"2025-09-03\",[\"1055\"],1755133200,1756897199]",
+        "poolId": "100001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1055"
+        ],
+        "displayName": "定向採購｜妮基塔",
+        "startDate": "2025-08-14",
+        "endDate": "2025-09-03",
+        "startTimestamp": 1755133200,
+        "endTimestamp": 1756897199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"100001\",\"2025-08-14\",\"2025-09-03\",[\"1055\"],1755133200,1756897199]",
+          "poolId": "100001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1055"
+          ],
+          "displayName": "定向採購｜妮基塔",
+          "startDate": "2025-08-14",
+          "endDate": "2025-09-03",
+          "startTimestamp": 1755133200,
+          "endTimestamp": 1756897199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "114001",
+      "featuredItemId": "1054",
+      "comparisonStatus": "S",
+      "source_start": "2025-08-14 08:00:00",
+      "source_end": "2025-09-03 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"114001\",\"2025-08-14\",\"2025-09-03\",[\"1054\"],1755133200,1756897199]",
+        "poolId": "114001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1054"
+        ],
+        "displayName": "定向採購｜幼熙",
+        "startDate": "2025-08-14",
+        "endDate": "2025-09-03",
+        "startTimestamp": 1755133200,
+        "endTimestamp": 1756897199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"114001\",\"2025-08-14\",\"2025-09-03\",[\"1054\"],1755133200,1756897199]",
+          "poolId": "114001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1054"
+          ],
+          "displayName": "定向採購｜幼熙",
+          "startDate": "2025-08-14",
+          "endDate": "2025-09-03",
+          "startTimestamp": 1755133200,
+          "endTimestamp": 1756897199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "101001",
+      "featuredItemId": "10553",
+      "comparisonStatus": "S",
+      "source_start": "2025-08-14 08:00:00",
+      "source_end": "2025-09-03 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"101001\",\"2025-08-14\",\"2025-09-03\",[\"10553\"],1755133200,1756897199]",
+        "poolId": "101001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10553"
+        ],
+        "displayName": "軍備提升｜護夢銀翼",
+        "startDate": "2025-08-14",
+        "endDate": "2025-09-03",
+        "startTimestamp": 1755133200,
+        "endTimestamp": 1756897199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"101001\",\"2025-08-14\",\"2025-09-03\",[\"10553\"],1755133200,1756897199]",
+          "poolId": "101001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10553"
+          ],
+          "displayName": "軍備提升｜護夢銀翼",
+          "startDate": "2025-08-14",
+          "endDate": "2025-09-03",
+          "startTimestamp": 1755133200,
+          "endTimestamp": 1756897199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "115001",
+      "featuredItemId": "10543",
+      "comparisonStatus": "S",
+      "source_start": "2025-08-14 08:00:00",
+      "source_end": "2025-09-03 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"115001\",\"2025-08-14\",\"2025-09-03\",[\"10543\"],1755133200,1756897199]",
+        "poolId": "115001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10543"
+        ],
+        "displayName": "軍備提升｜流光花火",
+        "startDate": "2025-08-14",
+        "endDate": "2025-09-03",
+        "startTimestamp": 1755133200,
+        "endTimestamp": 1756897199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"115001\",\"2025-08-14\",\"2025-09-03\",[\"10543\"],1755133200,1756897199]",
+          "poolId": "115001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10543"
+          ],
+          "displayName": "軍備提升｜流光花火",
+          "startDate": "2025-08-14",
+          "endDate": "2025-09-03",
+          "startTimestamp": 1755133200,
+          "endTimestamp": 1756897199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "53001",
+      "featuredItemId": "1050",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-04 08:00:00",
+      "source_end": "2025-09-24 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"53001\",\"2025-09-04\",\"2025-09-24\",[\"1050\"],1756947600,1758711599]",
+        "poolId": "53001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1050"
+        ],
+        "displayName": "定向採購｜朝暉",
+        "startDate": "2025-09-04",
+        "endDate": "2025-09-24",
+        "startTimestamp": 1756947600,
+        "endTimestamp": 1758711599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"53001\",\"2025-09-04\",\"2025-09-24\",[\"1050\"],1756947600,1758711599]",
+          "poolId": "53001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1050"
+          ],
+          "displayName": "定向採購｜朝暉",
+          "startDate": "2025-09-04",
+          "endDate": "2025-09-24",
+          "startTimestamp": 1756947600,
+          "endTimestamp": 1758711599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "55001",
+      "featuredItemId": "1045",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-04 08:00:00",
+      "source_end": "2025-09-24 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"55001\",\"2025-09-04\",\"2025-09-24\",[\"1045\"],1756947600,1758711599]",
+        "poolId": "55001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1045"
+        ],
+        "displayName": "定向採購｜比悠卡",
+        "startDate": "2025-09-04",
+        "endDate": "2025-09-24",
+        "startTimestamp": 1756947600,
+        "endTimestamp": 1758711599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"55001\",\"2025-09-04\",\"2025-09-24\",[\"1045\"],1756947600,1758711599]",
+          "poolId": "55001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1045"
+          ],
+          "displayName": "定向採購｜比悠卡",
+          "startDate": "2025-09-04",
+          "endDate": "2025-09-24",
+          "startTimestamp": 1756947600,
+          "endTimestamp": 1758711599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "59001",
+      "featuredItemId": "1042",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-04 08:00:00",
+      "source_end": "2025-09-24 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"59001\",\"2025-09-04\",\"2025-09-24\",[\"1042\"],1756947600,1758711599]",
+        "poolId": "59001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1042"
+        ],
+        "displayName": "定向採購｜安朵絲",
+        "startDate": "2025-09-04",
+        "endDate": "2025-09-24",
+        "startTimestamp": 1756947600,
+        "endTimestamp": 1758711599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"59001\",\"2025-09-04\",\"2025-09-24\",[\"1042\"],1756947600,1758711599]",
+          "poolId": "59001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1042"
+          ],
+          "displayName": "定向採購｜安朵絲",
+          "startDate": "2025-09-04",
+          "endDate": "2025-09-24",
+          "startTimestamp": 1756947600,
+          "endTimestamp": 1758711599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "54001",
+      "featuredItemId": "10503",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-04 08:00:00",
+      "source_end": "2025-09-24 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"54001\",\"2025-09-04\",\"2025-09-24\",[\"10503\"],1756947600,1758711599]",
+        "poolId": "54001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10503"
+        ],
+        "displayName": "軍備提升｜不留行",
+        "startDate": "2025-09-04",
+        "endDate": "2025-09-24",
+        "startTimestamp": 1756947600,
+        "endTimestamp": 1758711599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"54001\",\"2025-09-04\",\"2025-09-24\",[\"10503\"],1756947600,1758711599]",
+          "poolId": "54001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10503"
+          ],
+          "displayName": "軍備提升｜不留行",
+          "startDate": "2025-09-04",
+          "endDate": "2025-09-24",
+          "startTimestamp": 1756947600,
+          "endTimestamp": 1758711599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "56001",
+      "featuredItemId": "10453",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-04 08:00:00",
+      "source_end": "2025-09-24 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"56001\",\"2025-09-04\",\"2025-09-24\",[\"10453\"],1756947600,1758711599]",
+        "poolId": "56001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10453"
+        ],
+        "displayName": "軍備提升｜林野精靈",
+        "startDate": "2025-09-04",
+        "endDate": "2025-09-24",
+        "startTimestamp": 1756947600,
+        "endTimestamp": 1758711599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"56001\",\"2025-09-04\",\"2025-09-24\",[\"10453\"],1756947600,1758711599]",
+          "poolId": "56001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10453"
+          ],
+          "displayName": "軍備提升｜林野精靈",
+          "startDate": "2025-09-04",
+          "endDate": "2025-09-24",
+          "startTimestamp": 1756947600,
+          "endTimestamp": 1758711599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "60001",
+      "featuredItemId": "10423",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-04 08:00:00",
+      "source_end": "2025-09-24 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"60001\",\"2025-09-04\",\"2025-09-24\",[\"10423\"],1756947600,1758711599]",
+        "poolId": "60001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10423"
+        ],
+        "displayName": "軍備提升｜阿格萊亞",
+        "startDate": "2025-09-04",
+        "endDate": "2025-09-24",
+        "startTimestamp": 1756947600,
+        "endTimestamp": 1758711599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"60001\",\"2025-09-04\",\"2025-09-24\",[\"10423\"],1756947600,1758711599]",
+          "poolId": "60001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10423"
+          ],
+          "displayName": "軍備提升｜阿格萊亞",
+          "startDate": "2025-09-04",
+          "endDate": "2025-09-24",
+          "startTimestamp": 1756947600,
+          "endTimestamp": 1758711599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "17001",
+      "featuredItemId": "1035",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-25 08:00:00",
+      "source_end": "2025-10-15 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"17001\",\"2025-09-25\",\"2025-10-15\",[\"1035\"],1758762000,1760525999]",
+        "poolId": "17001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1035"
+        ],
+        "displayName": "定向採購｜絳雨",
+        "startDate": "2025-09-25",
+        "endDate": "2025-10-15",
+        "startTimestamp": 1758762000,
+        "endTimestamp": 1760525999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"17001\",\"2025-09-25\",\"2025-10-15\",[\"1035\"],1758762000,1760525999]",
+          "poolId": "17001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1035"
+          ],
+          "displayName": "定向採購｜絳雨",
+          "startDate": "2025-09-25",
+          "endDate": "2025-10-15",
+          "startTimestamp": 1758762000,
+          "endTimestamp": 1760525999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "85001",
+      "featuredItemId": "1047",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-25 08:00:00",
+      "source_end": "2025-10-15 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"85001\",\"2025-09-25\",\"2025-10-15\",[\"1047\"],1758762000,1760525999]",
+        "poolId": "85001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1047"
+        ],
+        "displayName": "定向採購｜春田",
+        "startDate": "2025-09-25",
+        "endDate": "2025-10-15",
+        "startTimestamp": 1758762000,
+        "endTimestamp": 1760525999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"85001\",\"2025-09-25\",\"2025-10-15\",[\"1047\"],1758762000,1760525999]",
+          "poolId": "85001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1047"
+          ],
+          "displayName": "定向採購｜春田",
+          "startDate": "2025-09-25",
+          "endDate": "2025-10-15",
+          "startTimestamp": 1758762000,
+          "endTimestamp": 1760525999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "18001",
+      "featuredItemId": "10353",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-25 08:00:00",
+      "source_end": "2025-10-15 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"18001\",\"2025-09-25\",\"2025-10-15\",[\"10353\"],1758762000,1760525999]",
+        "poolId": "18001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10353"
+        ],
+        "displayName": "軍備提升｜躍虎",
+        "startDate": "2025-09-25",
+        "endDate": "2025-10-15",
+        "startTimestamp": 1758762000,
+        "endTimestamp": 1760525999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"18001\",\"2025-09-25\",\"2025-10-15\",[\"10353\"],1758762000,1760525999]",
+          "poolId": "18001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10353"
+          ],
+          "displayName": "軍備提升｜躍虎",
+          "startDate": "2025-09-25",
+          "endDate": "2025-10-15",
+          "startTimestamp": 1758762000,
+          "endTimestamp": 1760525999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "86001",
+      "featuredItemId": "10473",
+      "comparisonStatus": "S",
+      "source_start": "2025-09-25 08:00:00",
+      "source_end": "2025-10-15 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"86001\",\"2025-09-25\",\"2025-10-15\",[\"10473\"],1758762000,1760525999]",
+        "poolId": "86001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10473"
+        ],
+        "displayName": "軍備提升｜信仰棘光",
+        "startDate": "2025-09-25",
+        "endDate": "2025-10-15",
+        "startTimestamp": 1758762000,
+        "endTimestamp": 1760525999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"86001\",\"2025-09-25\",\"2025-10-15\",[\"10473\"],1758762000,1760525999]",
+          "poolId": "86001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10473"
+          ],
+          "displayName": "軍備提升｜信仰棘光",
+          "startDate": "2025-09-25",
+          "endDate": "2025-10-15",
+          "startTimestamp": 1758762000,
+          "endTimestamp": 1760525999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "108001",
+      "featuredItemId": "1048",
+      "comparisonStatus": "S",
+      "source_start": "2025-10-16 08:00:00",
+      "source_end": "2025-11-05 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"108001\",\"2025-10-16\",\"2025-11-05\",[\"1048\"],1760576400,1762340399]",
+        "poolId": "108001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1048"
+        ],
+        "displayName": "定向採購｜秋樺",
+        "startDate": "2025-10-16",
+        "endDate": "2025-11-05",
+        "startTimestamp": 1760576400,
+        "endTimestamp": 1762340399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"108001\",\"2025-10-16\",\"2025-11-05\",[\"1048\"],1760576400,1762340399]",
+          "poolId": "108001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1048"
+          ],
+          "displayName": "定向採購｜秋樺",
+          "startDate": "2025-10-16",
+          "endDate": "2025-11-05",
+          "startTimestamp": 1760576400,
+          "endTimestamp": 1762340399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "124001",
+      "featuredItemId": "1064",
+      "comparisonStatus": "S",
+      "source_start": "2025-10-16 08:00:00",
+      "source_end": "2025-11-05 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"124001\",\"2025-10-16\",\"2025-11-05\",[\"1064\"],1760576400,1762340399]",
+        "poolId": "124001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1064"
+        ],
+        "displayName": "定向採購｜芙洛倫",
+        "startDate": "2025-10-16",
+        "endDate": "2025-11-05",
+        "startTimestamp": 1760576400,
+        "endTimestamp": 1762340399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"124001\",\"2025-10-16\",\"2025-11-05\",[\"1064\"],1760576400,1762340399]",
+          "poolId": "124001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1064"
+          ],
+          "displayName": "定向採購｜芙洛倫",
+          "startDate": "2025-10-16",
+          "endDate": "2025-11-05",
+          "startTimestamp": 1760576400,
+          "endTimestamp": 1762340399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "109001",
+      "featuredItemId": "10483",
+      "comparisonStatus": "S",
+      "source_start": "2025-10-16 08:00:00",
+      "source_end": "2025-11-05 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"109001\",\"2025-10-16\",\"2025-11-05\",[\"10483\"],1760576400,1762340399]",
+        "poolId": "109001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10483"
+        ],
+        "displayName": "軍備提升｜逐光",
+        "startDate": "2025-10-16",
+        "endDate": "2025-11-05",
+        "startTimestamp": 1760576400,
+        "endTimestamp": 1762340399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"109001\",\"2025-10-16\",\"2025-11-05\",[\"10483\"],1760576400,1762340399]",
+          "poolId": "109001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10483"
+          ],
+          "displayName": "軍備提升｜逐光",
+          "startDate": "2025-10-16",
+          "endDate": "2025-11-05",
+          "startTimestamp": 1760576400,
+          "endTimestamp": 1762340399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "125001",
+      "featuredItemId": "10643",
+      "comparisonStatus": "S",
+      "source_start": "2025-10-16 08:00:00",
+      "source_end": "2025-11-05 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"125001\",\"2025-10-16\",\"2025-11-05\",[\"10643\"],1760576400,1762340399]",
+        "poolId": "125001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10643"
+        ],
+        "displayName": "軍備提升｜伊阿索",
+        "startDate": "2025-10-16",
+        "endDate": "2025-11-05",
+        "startTimestamp": 1760576400,
+        "endTimestamp": 1762340399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"125001\",\"2025-10-16\",\"2025-11-05\",[\"10643\"],1760576400,1762340399]",
+          "poolId": "125001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10643"
+          ],
+          "displayName": "軍備提升｜伊阿索",
+          "startDate": "2025-10-16",
+          "endDate": "2025-11-05",
+          "startTimestamp": 1760576400,
+          "endTimestamp": 1762340399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "120001",
+      "featuredItemId": "1055",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-06 08:00:00",
+      "source_end": "2025-11-26 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"120001\",\"2025-11-06\",\"2025-11-26\",[\"1055\"],1762390800,1764154799]",
+        "poolId": "120001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1055"
+        ],
+        "displayName": "定向採購｜妮基塔",
+        "startDate": "2025-11-06",
+        "endDate": "2025-11-26",
+        "startTimestamp": 1762390800,
+        "endTimestamp": 1764154799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"120001\",\"2025-11-06\",\"2025-11-26\",[\"1055\"],1762390800,1764154799]",
+          "poolId": "120001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1055"
+          ],
+          "displayName": "定向採購｜妮基塔",
+          "startDate": "2025-11-06",
+          "endDate": "2025-11-26",
+          "startTimestamp": 1762390800,
+          "endTimestamp": 1764154799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "130001",
+      "featuredItemId": "1059",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-06 08:00:00",
+      "source_end": "2025-11-26 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"130001\",\"2025-11-06\",\"2025-11-26\",[\"1059\"],1762390800,1764154799]",
+        "poolId": "130001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1059"
+        ],
+        "displayName": "定向採購｜琳德",
+        "startDate": "2025-11-06",
+        "endDate": "2025-11-26",
+        "startTimestamp": 1762390800,
+        "endTimestamp": 1764154799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"130001\",\"2025-11-06\",\"2025-11-26\",[\"1059\"],1762390800,1764154799]",
+          "poolId": "130001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1059"
+          ],
+          "displayName": "定向採購｜琳德",
+          "startDate": "2025-11-06",
+          "endDate": "2025-11-26",
+          "startTimestamp": 1762390800,
+          "endTimestamp": 1764154799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "121001",
+      "featuredItemId": "10553",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-06 08:00:00",
+      "source_end": "2025-11-26 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"121001\",\"2025-11-06\",\"2025-11-26\",[\"10553\"],1762390800,1764154799]",
+        "poolId": "121001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10553"
+        ],
+        "displayName": "軍備提升｜護夢銀翼",
+        "startDate": "2025-11-06",
+        "endDate": "2025-11-26",
+        "startTimestamp": 1762390800,
+        "endTimestamp": 1764154799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"121001\",\"2025-11-06\",\"2025-11-26\",[\"10553\"],1762390800,1764154799]",
+          "poolId": "121001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10553"
+          ],
+          "displayName": "軍備提升｜護夢銀翼",
+          "startDate": "2025-11-06",
+          "endDate": "2025-11-26",
+          "startTimestamp": 1762390800,
+          "endTimestamp": 1764154799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "131001",
+      "featuredItemId": "10593",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-06 08:00:00",
+      "source_end": "2025-11-26 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"131001\",\"2025-11-06\",\"2025-11-26\",[\"10593\"],1762390800,1764154799]",
+        "poolId": "131001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10593"
+        ],
+        "displayName": "軍備提升｜刺棘法則",
+        "startDate": "2025-11-06",
+        "endDate": "2025-11-26",
+        "startTimestamp": 1762390800,
+        "endTimestamp": 1764154799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"131001\",\"2025-11-06\",\"2025-11-26\",[\"10593\"],1762390800,1764154799]",
+          "poolId": "131001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10593"
+          ],
+          "displayName": "軍備提升｜刺棘法則",
+          "startDate": "2025-11-06",
+          "endDate": "2025-11-26",
+          "startTimestamp": 1762390800,
+          "endTimestamp": 1764154799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "13001",
+      "featuredItemId": "1013",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"13001\",\"2025-11-27\",\"2025-12-17\",[\"1013\"],1764205200,1765969199]",
+        "poolId": "13001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1013"
+        ],
+        "displayName": "定向採購｜萊娜",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"13001\",\"2025-11-27\",\"2025-12-17\",[\"1013\"],1764205200,1765969199]",
+          "poolId": "13001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1013"
+          ],
+          "displayName": "定向採購｜萊娜",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "79001",
+      "featuredItemId": "1042",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"79001\",\"2025-11-27\",\"2025-12-17\",[\"1042\"],1764205200,1765969199]",
+        "poolId": "79001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1042"
+        ],
+        "displayName": "定向採購｜安朵絲",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"79001\",\"2025-11-27\",\"2025-12-17\",[\"1042\"],1764205200,1765969199]",
+          "poolId": "79001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1042"
+          ],
+          "displayName": "定向採購｜安朵絲",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "81001",
+      "featuredItemId": "1051",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"81001\",\"2025-11-27\",\"2025-12-17\",[\"1051\"],1764205200,1765969199]",
+        "poolId": "81001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1051"
+        ],
+        "displayName": "定向採購｜米什緹",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"81001\",\"2025-11-27\",\"2025-12-17\",[\"1051\"],1764205200,1765969199]",
+          "poolId": "81001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1051"
+          ],
+          "displayName": "定向採購｜米什緹",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "126001",
+      "featuredItemId": "1056",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"126001\",\"2025-11-27\",\"2025-12-17\",[\"1056\"],1764205200,1765969199]",
+        "poolId": "126001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1056"
+        ],
+        "displayName": "定向採購｜萊婭",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"126001\",\"2025-11-27\",\"2025-12-17\",[\"1056\"],1764205200,1765969199]",
+          "poolId": "126001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1056"
+          ],
+          "displayName": "定向採購｜萊婭",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "14001",
+      "featuredItemId": "10133",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"14001\",\"2025-11-27\",\"2025-12-17\",[\"10133\"],1764205200,1765969199]",
+        "poolId": "14001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10133"
+        ],
+        "displayName": "軍備提升｜幼獅",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"14001\",\"2025-11-27\",\"2025-12-17\",[\"10133\"],1764205200,1765969199]",
+          "poolId": "14001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10133"
+          ],
+          "displayName": "軍備提升｜幼獅",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "80001",
+      "featuredItemId": "10423",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"80001\",\"2025-11-27\",\"2025-12-17\",[\"10423\"],1764205200,1765969199]",
+        "poolId": "80001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10423"
+        ],
+        "displayName": "軍備提升｜阿格萊亞",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"80001\",\"2025-11-27\",\"2025-12-17\",[\"10423\"],1764205200,1765969199]",
+          "poolId": "80001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10423"
+          ],
+          "displayName": "軍備提升｜阿格萊亞",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "82001",
+      "featuredItemId": "10513",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"82001\",\"2025-11-27\",\"2025-12-17\",[\"10513\"],1764205200,1765969199]",
+        "poolId": "82001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10513"
+        ],
+        "displayName": "軍備提升｜白日夢",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"82001\",\"2025-11-27\",\"2025-12-17\",[\"10513\"],1764205200,1765969199]",
+          "poolId": "82001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10513"
+          ],
+          "displayName": "軍備提升｜白日夢",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "127001",
+      "featuredItemId": "10563",
+      "comparisonStatus": "S",
+      "source_start": "2025-11-27 08:00:00",
+      "source_end": "2025-12-17 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"127001\",\"2025-11-27\",\"2025-12-17\",[\"10563\"],1764205200,1765969199]",
+        "poolId": "127001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10563"
+        ],
+        "displayName": "軍備提升｜狡狐",
+        "startDate": "2025-11-27",
+        "endDate": "2025-12-17",
+        "startTimestamp": 1764205200,
+        "endTimestamp": 1765969199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"127001\",\"2025-11-27\",\"2025-12-17\",[\"10563\"],1764205200,1765969199]",
+          "poolId": "127001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10563"
+          ],
+          "displayName": "軍備提升｜狡狐",
+          "startDate": "2025-11-27",
+          "endDate": "2025-12-17",
+          "startTimestamp": 1764205200,
+          "endTimestamp": 1765969199
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "33001",
+      "featuredItemId": "1035",
+      "comparisonStatus": "S",
+      "source_start": "2025-12-18 08:00:00",
+      "source_end": "2026-01-07 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"33001\",\"2025-12-18\",\"2026-01-07\",[\"1035\"],1766019600,1767783599]",
+        "poolId": "33001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1035"
+        ],
+        "displayName": "定向採購｜絳雨",
+        "startDate": "2025-12-18",
+        "endDate": "2026-01-07",
+        "startTimestamp": 1766019600,
+        "endTimestamp": 1767783599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"33001\",\"2025-12-18\",\"2026-01-07\",[\"1035\"],1766019600,1767783599]",
+          "poolId": "33001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1035"
+          ],
+          "displayName": "定向採購｜絳雨",
+          "startDate": "2025-12-18",
+          "endDate": "2026-01-07",
+          "startTimestamp": 1766019600,
+          "endTimestamp": 1767783599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "73001",
+      "featuredItemId": "1045",
+      "comparisonStatus": "S",
+      "source_start": "2025-12-18 08:00:00",
+      "source_end": "2026-01-07 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"73001\",\"2025-12-18\",\"2026-01-07\",[\"1045\"],1766019600,1767783599]",
+        "poolId": "73001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1045"
+        ],
+        "displayName": "定向採購｜比悠卡",
+        "startDate": "2025-12-18",
+        "endDate": "2026-01-07",
+        "startTimestamp": 1766019600,
+        "endTimestamp": 1767783599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"73001\",\"2025-12-18\",\"2026-01-07\",[\"1045\"],1766019600,1767783599]",
+          "poolId": "73001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1045"
+          ],
+          "displayName": "定向採購｜比悠卡",
+          "startDate": "2025-12-18",
+          "endDate": "2026-01-07",
+          "startTimestamp": 1766019600,
+          "endTimestamp": 1767783599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "132001",
+      "featuredItemId": "1057",
+      "comparisonStatus": "S",
+      "source_start": "2025-12-18 08:00:00",
+      "source_end": "2026-01-07 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"132001\",\"2025-12-18\",\"2026-01-07\",[\"1057\"],1766019600,1767783599]",
+        "poolId": "132001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1057"
+        ],
+        "displayName": "定向採購｜洛貝拉",
+        "startDate": "2025-12-18",
+        "endDate": "2026-01-07",
+        "startTimestamp": 1766019600,
+        "endTimestamp": 1767783599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"132001\",\"2025-12-18\",\"2026-01-07\",[\"1057\"],1766019600,1767783599]",
+          "poolId": "132001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1057"
+          ],
+          "displayName": "定向採購｜洛貝拉",
+          "startDate": "2025-12-18",
+          "endDate": "2026-01-07",
+          "startTimestamp": 1766019600,
+          "endTimestamp": 1767783599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "34001",
+      "featuredItemId": "10353",
+      "comparisonStatus": "S",
+      "source_start": "2025-12-18 08:00:00",
+      "source_end": "2026-01-07 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"34001\",\"2025-12-18\",\"2026-01-07\",[\"10353\"],1766019600,1767783599]",
+        "poolId": "34001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10353"
+        ],
+        "displayName": "軍備提升｜躍虎",
+        "startDate": "2025-12-18",
+        "endDate": "2026-01-07",
+        "startTimestamp": 1766019600,
+        "endTimestamp": 1767783599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"34001\",\"2025-12-18\",\"2026-01-07\",[\"10353\"],1766019600,1767783599]",
+          "poolId": "34001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10353"
+          ],
+          "displayName": "軍備提升｜躍虎",
+          "startDate": "2025-12-18",
+          "endDate": "2026-01-07",
+          "startTimestamp": 1766019600,
+          "endTimestamp": 1767783599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "74001",
+      "featuredItemId": "10453",
+      "comparisonStatus": "S",
+      "source_start": "2025-12-18 08:00:00",
+      "source_end": "2026-01-07 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"74001\",\"2025-12-18\",\"2026-01-07\",[\"10453\"],1766019600,1767783599]",
+        "poolId": "74001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10453"
+        ],
+        "displayName": "軍備提升｜林野精靈",
+        "startDate": "2025-12-18",
+        "endDate": "2026-01-07",
+        "startTimestamp": 1766019600,
+        "endTimestamp": 1767783599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"74001\",\"2025-12-18\",\"2026-01-07\",[\"10453\"],1766019600,1767783599]",
+          "poolId": "74001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10453"
+          ],
+          "displayName": "軍備提升｜林野精靈",
+          "startDate": "2025-12-18",
+          "endDate": "2026-01-07",
+          "startTimestamp": 1766019600,
+          "endTimestamp": 1767783599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "133001",
+      "featuredItemId": "10573",
+      "comparisonStatus": "S",
+      "source_start": "2025-12-18 08:00:00",
+      "source_end": "2026-01-07 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"133001\",\"2025-12-18\",\"2026-01-07\",[\"10573\"],1766019600,1767783599]",
+        "poolId": "133001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10573"
+        ],
+        "displayName": "軍備提升｜流浪者讚歌",
+        "startDate": "2025-12-18",
+        "endDate": "2026-01-07",
+        "startTimestamp": 1766019600,
+        "endTimestamp": 1767783599
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"133001\",\"2025-12-18\",\"2026-01-07\",[\"10573\"],1766019600,1767783599]",
+          "poolId": "133001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10573"
+          ],
+          "displayName": "軍備提升｜流浪者讚歌",
+          "startDate": "2025-12-18",
+          "endDate": "2026-01-07",
+          "startTimestamp": 1766019600,
+          "endTimestamp": 1767783599
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "144001",
+      "featuredItemId": "1064",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-08 08:00:00",
+      "source_end": "2026-01-28 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"144001\",\"2026-01-08\",\"2026-01-28\",[\"1064\"],1767834000,1769597999]",
+        "poolId": "144001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1064"
+        ],
+        "displayName": "定向採購｜芙洛倫",
+        "startDate": "2026-01-08",
+        "endDate": "2026-01-28",
+        "startTimestamp": 1767834000,
+        "endTimestamp": 1769597999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"144001\",\"2026-01-08\",\"2026-01-28\",[\"1064\"],1767834000,1769597999]",
+          "poolId": "144001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1064"
+          ],
+          "displayName": "定向採購｜芙洛倫",
+          "startDate": "2026-01-08",
+          "endDate": "2026-01-28",
+          "startTimestamp": 1767834000,
+          "endTimestamp": 1769597999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "154001",
+      "featuredItemId": "1062",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-08 08:00:00",
+      "source_end": "2026-01-28 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"154001\",\"2026-01-08\",\"2026-01-28\",[\"1062\"],1767834000,1769597999]",
+        "poolId": "154001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1062"
+        ],
+        "displayName": "定向採購｜路易士",
+        "startDate": "2026-01-08",
+        "endDate": "2026-01-28",
+        "startTimestamp": 1767834000,
+        "endTimestamp": 1769597999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"154001\",\"2026-01-08\",\"2026-01-28\",[\"1062\"],1767834000,1769597999]",
+          "poolId": "154001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1062"
+          ],
+          "displayName": "定向採購｜路易士",
+          "startDate": "2026-01-08",
+          "endDate": "2026-01-28",
+          "startTimestamp": 1767834000,
+          "endTimestamp": 1769597999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "158001",
+      "featuredItemId": "1053",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-08 08:00:00",
+      "source_end": "2026-01-28 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"158001\",\"2026-01-08\",\"2026-01-28\",[\"1053\"],1767834000,1769597999]",
+        "poolId": "158001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1053"
+        ],
+        "displayName": "定向採購｜佩莉",
+        "startDate": "2026-01-08",
+        "endDate": "2026-01-28",
+        "startTimestamp": 1767834000,
+        "endTimestamp": 1769597999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"158001\",\"2026-01-08\",\"2026-01-28\",[\"1053\"],1767834000,1769597999]",
+          "poolId": "158001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1053"
+          ],
+          "displayName": "定向採購｜佩莉",
+          "startDate": "2026-01-08",
+          "endDate": "2026-01-28",
+          "startTimestamp": 1767834000,
+          "endTimestamp": 1769597999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "145001",
+      "featuredItemId": "10643",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-08 08:00:00",
+      "source_end": "2026-01-28 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"145001\",\"2026-01-08\",\"2026-01-28\",[\"10643\"],1767834000,1769597999]",
+        "poolId": "145001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10643"
+        ],
+        "displayName": "軍備提升｜伊阿索",
+        "startDate": "2026-01-08",
+        "endDate": "2026-01-28",
+        "startTimestamp": 1767834000,
+        "endTimestamp": 1769597999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"145001\",\"2026-01-08\",\"2026-01-28\",[\"10643\"],1767834000,1769597999]",
+          "poolId": "145001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10643"
+          ],
+          "displayName": "軍備提升｜伊阿索",
+          "startDate": "2026-01-08",
+          "endDate": "2026-01-28",
+          "startTimestamp": 1767834000,
+          "endTimestamp": 1769597999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "155001",
+      "featuredItemId": "10623",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-08 08:00:00",
+      "source_end": "2026-01-28 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"155001\",\"2026-01-08\",\"2026-01-28\",[\"10623\"],1767834000,1769597999]",
+        "poolId": "155001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10623"
+        ],
+        "displayName": "軍備提升｜玩具匠",
+        "startDate": "2026-01-08",
+        "endDate": "2026-01-28",
+        "startTimestamp": 1767834000,
+        "endTimestamp": 1769597999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"155001\",\"2026-01-08\",\"2026-01-28\",[\"10623\"],1767834000,1769597999]",
+          "poolId": "155001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10623"
+          ],
+          "displayName": "軍備提升｜玩具匠",
+          "startDate": "2026-01-08",
+          "endDate": "2026-01-28",
+          "startTimestamp": 1767834000,
+          "endTimestamp": 1769597999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "159001",
+      "featuredItemId": "10533",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-08 08:00:00",
+      "source_end": "2026-01-28 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"159001\",\"2026-01-08\",\"2026-01-28\",[\"10533\"],1767834000,1769597999]",
+        "poolId": "159001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10533"
+        ],
+        "displayName": "軍備提升｜厄梅尼塔",
+        "startDate": "2026-01-08",
+        "endDate": "2026-01-28",
+        "startTimestamp": 1767834000,
+        "endTimestamp": 1769597999
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"159001\",\"2026-01-08\",\"2026-01-28\",[\"10533\"],1767834000,1769597999]",
+          "poolId": "159001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10533"
+          ],
+          "displayName": "軍備提升｜厄梅尼塔",
+          "startDate": "2026-01-08",
+          "endDate": "2026-01-28",
+          "startTimestamp": 1767834000,
+          "endTimestamp": 1769597999
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "152001",
+      "featuredItemId": "1044",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-29 08:00:00",
+      "source_end": "2026-02-18 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"152001\",\"2026-01-29\",\"2026-02-18\",[\"1044\"],1769648400,1771412399]",
+        "poolId": "152001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1044"
+        ],
+        "displayName": "定向採購｜維克托",
+        "startDate": "2026-01-29",
+        "endDate": "2026-02-18",
+        "startTimestamp": 1769648400,
+        "endTimestamp": 1771412399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"152001\",\"2026-01-29\",\"2026-02-18\",[\"1044\"],1769648400,1771412399]",
+          "poolId": "152001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1044"
+          ],
+          "displayName": "定向採購｜維克托",
+          "startDate": "2026-01-29",
+          "endDate": "2026-02-18",
+          "startTimestamp": 1769648400,
+          "endTimestamp": 1771412399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "156001",
+      "featuredItemId": "1059",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-29 08:00:00",
+      "source_end": "2026-02-18 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"156001\",\"2026-01-29\",\"2026-02-18\",[\"1059\"],1769648400,1771412399]",
+        "poolId": "156001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1059"
+        ],
+        "displayName": "定向採購｜琳德",
+        "startDate": "2026-01-29",
+        "endDate": "2026-02-18",
+        "startTimestamp": 1769648400,
+        "endTimestamp": 1771412399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"156001\",\"2026-01-29\",\"2026-02-18\",[\"1059\"],1769648400,1771412399]",
+          "poolId": "156001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1059"
+          ],
+          "displayName": "定向採購｜琳德",
+          "startDate": "2026-01-29",
+          "endDate": "2026-02-18",
+          "startTimestamp": 1769648400,
+          "endTimestamp": 1771412399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "174001",
+      "featuredItemId": "1068",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-29 08:00:00",
+      "source_end": "2026-02-18 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"174001\",\"2026-01-29\",\"2026-02-18\",[\"1068\"],1769648400,1771412399]",
+        "poolId": "174001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1068"
+        ],
+        "displayName": "定向採購｜櫻花",
+        "startDate": "2026-01-29",
+        "endDate": "2026-02-18",
+        "startTimestamp": 1769648400,
+        "endTimestamp": 1771412399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"174001\",\"2026-01-29\",\"2026-02-18\",[\"1068\"],1769648400,1771412399]",
+          "poolId": "174001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1068"
+          ],
+          "displayName": "定向採購｜櫻花",
+          "startDate": "2026-01-29",
+          "endDate": "2026-02-18",
+          "startTimestamp": 1769648400,
+          "endTimestamp": 1771412399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "153001",
+      "featuredItemId": "10443",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-29 08:00:00",
+      "source_end": "2026-02-18 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"153001\",\"2026-01-29\",\"2026-02-18\",[\"10443\"],1769648400,1771412399]",
+        "poolId": "153001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10443"
+        ],
+        "displayName": "軍備提升｜報喪輕語",
+        "startDate": "2026-01-29",
+        "endDate": "2026-02-18",
+        "startTimestamp": 1769648400,
+        "endTimestamp": 1771412399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"153001\",\"2026-01-29\",\"2026-02-18\",[\"10443\"],1769648400,1771412399]",
+          "poolId": "153001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10443"
+          ],
+          "displayName": "軍備提升｜報喪輕語",
+          "startDate": "2026-01-29",
+          "endDate": "2026-02-18",
+          "startTimestamp": 1769648400,
+          "endTimestamp": 1771412399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "157001",
+      "featuredItemId": "10593",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-29 08:00:00",
+      "source_end": "2026-02-18 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"157001\",\"2026-01-29\",\"2026-02-18\",[\"10593\"],1769648400,1771412399]",
+        "poolId": "157001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10593"
+        ],
+        "displayName": "軍備提升｜刺棘法則",
+        "startDate": "2026-01-29",
+        "endDate": "2026-02-18",
+        "startTimestamp": 1769648400,
+        "endTimestamp": 1771412399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"157001\",\"2026-01-29\",\"2026-02-18\",[\"10593\"],1769648400,1771412399]",
+          "poolId": "157001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10593"
+          ],
+          "displayName": "軍備提升｜刺棘法則",
+          "startDate": "2026-01-29",
+          "endDate": "2026-02-18",
+          "startTimestamp": 1769648400,
+          "endTimestamp": 1771412399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "175001",
+      "featuredItemId": "10683",
+      "comparisonStatus": "S",
+      "source_start": "2026-01-29 08:00:00",
+      "source_end": "2026-02-18 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"175001\",\"2026-01-29\",\"2026-02-18\",[\"10683\"],1769648400,1771412399]",
+        "poolId": "175001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10683"
+        ],
+        "displayName": "軍備提升｜緋紅契約",
+        "startDate": "2026-01-29",
+        "endDate": "2026-02-18",
+        "startTimestamp": 1769648400,
+        "endTimestamp": 1771412399
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"175001\",\"2026-01-29\",\"2026-02-18\",[\"10683\"],1769648400,1771412399]",
+          "poolId": "175001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10683"
+          ],
+          "displayName": "軍備提升｜緋紅契約",
+          "startDate": "2026-01-29",
+          "endDate": "2026-02-18",
+          "startTimestamp": 1769648400,
+          "endTimestamp": 1771412399
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "29001",
+      "featuredItemId": "1013",
+      "comparisonStatus": "S",
+      "source_start": "2026-02-19 08:00:00",
+      "source_end": "2026-03-11 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"29001\",\"2026-02-19\",\"2026-03-11\",[\"1013\"],1771462800,1773226799]",
+        "poolId": "29001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1013"
+        ],
+        "displayName": "定向採購｜萊娜",
+        "startDate": "2026-02-19",
+        "endDate": "2026-03-11",
+        "startTimestamp": 1771462800,
+        "endTimestamp": 1773226799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"29001\",\"2026-02-19\",\"2026-03-11\",[\"1013\"],1771462800,1773226799]",
+          "poolId": "29001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1013"
+          ],
+          "displayName": "定向採購｜萊娜",
+          "startDate": "2026-02-19",
+          "endDate": "2026-03-11",
+          "startTimestamp": 1771462800,
+          "endTimestamp": 1773226799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "106001",
+      "featuredItemId": "1056",
+      "comparisonStatus": "S",
+      "source_start": "2026-02-19 08:00:00",
+      "source_end": "2026-03-11 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"106001\",\"2026-02-19\",\"2026-03-11\",[\"1056\"],1771462800,1773226799]",
+        "poolId": "106001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1056"
+        ],
+        "displayName": "定向採購｜萊婭",
+        "startDate": "2026-02-19",
+        "endDate": "2026-03-11",
+        "startTimestamp": 1771462800,
+        "endTimestamp": 1773226799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"106001\",\"2026-02-19\",\"2026-03-11\",[\"1056\"],1771462800,1773226799]",
+          "poolId": "106001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1056"
+          ],
+          "displayName": "定向採購｜萊婭",
+          "startDate": "2026-02-19",
+          "endDate": "2026-03-11",
+          "startTimestamp": 1771462800,
+          "endTimestamp": 1773226799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "136001",
+      "featuredItemId": "1065",
+      "comparisonStatus": "S",
+      "source_start": "2026-02-19 08:00:00",
+      "source_end": "2026-03-11 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"136001\",\"2026-02-19\",\"2026-03-11\",[\"1065\"],1771462800,1773226799]",
+        "poolId": "136001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1065"
+        ],
+        "displayName": "定向採購｜埃芙",
+        "startDate": "2026-02-19",
+        "endDate": "2026-03-11",
+        "startTimestamp": 1771462800,
+        "endTimestamp": 1773226799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"136001\",\"2026-02-19\",\"2026-03-11\",[\"1065\"],1771462800,1773226799]",
+          "poolId": "136001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1065"
+          ],
+          "displayName": "定向採購｜埃芙",
+          "startDate": "2026-02-19",
+          "endDate": "2026-03-11",
+          "startTimestamp": 1771462800,
+          "endTimestamp": 1773226799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "30001",
+      "featuredItemId": "10133",
+      "comparisonStatus": "S",
+      "source_start": "2026-02-19 08:00:00",
+      "source_end": "2026-03-11 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"30001\",\"2026-02-19\",\"2026-03-11\",[\"10133\"],1771462800,1773226799]",
+        "poolId": "30001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10133"
+        ],
+        "displayName": "軍備提升｜幼獅",
+        "startDate": "2026-02-19",
+        "endDate": "2026-03-11",
+        "startTimestamp": 1771462800,
+        "endTimestamp": 1773226799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"30001\",\"2026-02-19\",\"2026-03-11\",[\"10133\"],1771462800,1773226799]",
+          "poolId": "30001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10133"
+          ],
+          "displayName": "軍備提升｜幼獅",
+          "startDate": "2026-02-19",
+          "endDate": "2026-03-11",
+          "startTimestamp": 1771462800,
+          "endTimestamp": 1773226799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "107001",
+      "featuredItemId": "10563",
+      "comparisonStatus": "S",
+      "source_start": "2026-02-19 08:00:00",
+      "source_end": "2026-03-11 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"107001\",\"2026-02-19\",\"2026-03-11\",[\"10563\"],1771462800,1773226799]",
+        "poolId": "107001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10563"
+        ],
+        "displayName": "軍備提升｜狡狐",
+        "startDate": "2026-02-19",
+        "endDate": "2026-03-11",
+        "startTimestamp": 1771462800,
+        "endTimestamp": 1773226799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"107001\",\"2026-02-19\",\"2026-03-11\",[\"10563\"],1771462800,1773226799]",
+          "poolId": "107001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10563"
+          ],
+          "displayName": "軍備提升｜狡狐",
+          "startDate": "2026-02-19",
+          "endDate": "2026-03-11",
+          "startTimestamp": 1771462800,
+          "endTimestamp": 1773226799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 4,
+      "poolId": "137001",
+      "featuredItemId": "10653",
+      "comparisonStatus": "S",
+      "source_start": "2026-02-19 08:00:00",
+      "source_end": "2026-03-11 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"137001\",\"2026-02-19\",\"2026-03-11\",[\"10653\"],1771462800,1773226799]",
+        "poolId": "137001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10653"
+        ],
+        "displayName": "軍備提升｜6P33",
+        "startDate": "2026-02-19",
+        "endDate": "2026-03-11",
+        "startTimestamp": 1771462800,
+        "endTimestamp": 1773226799
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"137001\",\"2026-02-19\",\"2026-03-11\",[\"10653\"],1771462800,1773226799]",
+          "poolId": "137001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10653"
+          ],
+          "displayName": "軍備提升｜6P33",
+          "startDate": "2026-02-19",
+          "endDate": "2026-03-11",
+          "startTimestamp": 1771462800,
+          "endTimestamp": 1773226799
+        }
+      ],
+      "dateDifference": null
+    },
+    {
+      "poolType": 3,
+      "poolId": "69001",
+      "featuredItemId": "1034",
+      "comparisonStatus": "D",
+      "source_start": "2026-03-11 08:00:00",
+      "source_end": "2026-04-01 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"69001\",\"2026-03-12\",\"2026-04-01\",[\"1034\"],1773277200,1775041199]",
+        "poolId": "69001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1034"
+        ],
+        "displayName": "定向採購｜瑪綺朵",
+        "startDate": "2026-03-12",
+        "endDate": "2026-04-01",
+        "startTimestamp": 1773277200,
+        "endTimestamp": 1775041199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"69001\",\"2026-03-12\",\"2026-04-01\",[\"1034\"],1773277200,1775041199]",
+          "poolId": "69001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1034"
+          ],
+          "displayName": "定向採購｜瑪綺朵",
+          "startDate": "2026-03-12",
+          "endDate": "2026-04-01",
+          "startTimestamp": 1773277200,
+          "endTimestamp": 1775041199
+        }
+      ],
+      "dateDifference": {
+        "startDays": -1,
+        "endDays": 0
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "112001",
+      "featuredItemId": "1057",
+      "comparisonStatus": "D",
+      "source_start": "2026-03-11 08:00:00",
+      "source_end": "2026-04-01 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"112001\",\"2026-03-12\",\"2026-04-01\",[\"1057\"],1773277200,1775041199]",
+        "poolId": "112001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1057"
+        ],
+        "displayName": "定向採購｜洛貝拉",
+        "startDate": "2026-03-12",
+        "endDate": "2026-04-01",
+        "startTimestamp": 1773277200,
+        "endTimestamp": 1775041199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"112001\",\"2026-03-12\",\"2026-04-01\",[\"1057\"],1773277200,1775041199]",
+          "poolId": "112001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1057"
+          ],
+          "displayName": "定向採購｜洛貝拉",
+          "startDate": "2026-03-12",
+          "endDate": "2026-04-01",
+          "startTimestamp": 1773277200,
+          "endTimestamp": 1775041199
+        }
+      ],
+      "dateDifference": {
+        "startDays": -1,
+        "endDays": 0
+      }
+    },
+    {
+      "poolType": 3,
+      "poolId": "142001",
+      "featuredItemId": "1066",
+      "comparisonStatus": "D",
+      "source_start": "2026-03-11 08:00:00",
+      "source_end": "2026-04-01 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",3,\"142001\",\"2026-03-12\",\"2026-04-01\",[\"1066\"],1773277200,1775041199]",
+        "poolId": "142001",
+        "poolType": 3,
+        "featuredItemIds": [
+          "1066"
+        ],
+        "displayName": "定向採購｜威瑪西娜",
+        "startDate": "2026-03-12",
+        "endDate": "2026-04-01",
+        "startTimestamp": 1773277200,
+        "endTimestamp": 1775041199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",3,\"142001\",\"2026-03-12\",\"2026-04-01\",[\"1066\"],1773277200,1775041199]",
+          "poolId": "142001",
+          "poolType": 3,
+          "featuredItemIds": [
+            "1066"
+          ],
+          "displayName": "定向採購｜威瑪西娜",
+          "startDate": "2026-03-12",
+          "endDate": "2026-04-01",
+          "startTimestamp": 1773277200,
+          "endTimestamp": 1775041199
+        }
+      ],
+      "dateDifference": {
+        "startDays": -1,
+        "endDays": 0
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "70001",
+      "featuredItemId": "10343",
+      "comparisonStatus": "D",
+      "source_start": "2026-03-11 08:00:00",
+      "source_end": "2026-04-01 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"70001\",\"2026-03-12\",\"2026-04-01\",[\"10343\"],1773277200,1775041199]",
+        "poolId": "70001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10343"
+        ],
+        "displayName": "軍備提升｜苦澀焦糖",
+        "startDate": "2026-03-12",
+        "endDate": "2026-04-01",
+        "startTimestamp": 1773277200,
+        "endTimestamp": 1775041199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"70001\",\"2026-03-12\",\"2026-04-01\",[\"10343\"],1773277200,1775041199]",
+          "poolId": "70001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10343"
+          ],
+          "displayName": "軍備提升｜苦澀焦糖",
+          "startDate": "2026-03-12",
+          "endDate": "2026-04-01",
+          "startTimestamp": 1773277200,
+          "endTimestamp": 1775041199
+        }
+      ],
+      "dateDifference": {
+        "startDays": -1,
+        "endDays": 0
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "113001",
+      "featuredItemId": "10573",
+      "comparisonStatus": "D",
+      "source_start": "2026-03-11 08:00:00",
+      "source_end": "2026-04-01 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"113001\",\"2026-03-12\",\"2026-04-01\",[\"10573\"],1773277200,1775041199]",
+        "poolId": "113001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10573"
+        ],
+        "displayName": "軍備提升｜流浪者讚歌",
+        "startDate": "2026-03-12",
+        "endDate": "2026-04-01",
+        "startTimestamp": 1773277200,
+        "endTimestamp": 1775041199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"113001\",\"2026-03-12\",\"2026-04-01\",[\"10573\"],1773277200,1775041199]",
+          "poolId": "113001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10573"
+          ],
+          "displayName": "軍備提升｜流浪者讚歌",
+          "startDate": "2026-03-12",
+          "endDate": "2026-04-01",
+          "startTimestamp": 1773277200,
+          "endTimestamp": 1775041199
+        }
+      ],
+      "dateDifference": {
+        "startDays": -1,
+        "endDays": 0
+      }
+    },
+    {
+      "poolType": 4,
+      "poolId": "143001",
+      "featuredItemId": "10663",
+      "comparisonStatus": "D",
+      "source_start": "2026-03-11 08:00:00",
+      "source_end": "2026-04-01 17:59:59",
+      "source": {
+        "sourceId": "exilium-tracker-banner-rules",
+        "url": "https://raw.githubusercontent.com/Alb11747/GFL2PullTracker/HEAD/backend/banner_rules.json",
+        "server": "dw-us",
+        "timezone": null,
+        "upstreamSha256": "66dbaabc637bd03daf5d1cf5c78e40935bfeadfc2abc5f54ec5ae59c5a6821d8",
+        "sourceReviewedAt": "2026-09-24"
+      },
+      "table": {
+        "periodId": "[\"unspecified\",4,\"143001\",\"2026-03-12\",\"2026-04-01\",[\"10663\"],1773277200,1775041199]",
+        "poolId": "143001",
+        "poolType": 4,
+        "featuredItemIds": [
+          "10663"
+        ],
+        "displayName": "軍備提升｜6P71",
+        "startDate": "2026-03-12",
+        "endDate": "2026-04-01",
+        "startTimestamp": 1773277200,
+        "endTimestamp": 1775041199
+      },
+      "tableMatches": [
+        {
+          "periodId": "[\"unspecified\",4,\"143001\",\"2026-03-12\",\"2026-04-01\",[\"10663\"],1773277200,1775041199]",
+          "poolId": "143001",
+          "poolType": 4,
+          "featuredItemIds": [
+            "10663"
+          ],
+          "displayName": "軍備提升｜6P71",
+          "startDate": "2026-03-12",
+          "endDate": "2026-04-01",
+          "startTimestamp": 1773277200,
+          "endTimestamp": 1775041199
+        }
+      ],
+      "dateDifference": {
+        "startDays": -1,
+        "endDays": 0
+      }
+    }
+  ]
+}

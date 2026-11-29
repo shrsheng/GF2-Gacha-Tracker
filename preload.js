@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("gf2API", {
   loadRecords: () => ipcRenderer.invoke("load-records"),
+  loadAccountSnapshot: () => ipcRenderer.invoke("load-account-snapshot"),
   listAccounts: () => ipcRenderer.invoke("list-accounts"),
   createAccount: (account) => ipcRenderer.invoke("create-account", account),
   updateActiveAccount: (account) => ipcRenderer.invoke("update-active-account", account),
@@ -14,15 +15,21 @@ contextBridge.exposeInMainWorld("gf2API", {
   loadWeaponArtMap: () => ipcRenderer.invoke("load-weapon-art-map"),
   loadOutfitPoolMap: () => ipcRenderer.invoke("load-outfit-pool-map"),
   loadPoolMap: () => ipcRenderer.invoke("load-pool-map"),
-  saveRecords: (records) => ipcRenderer.invoke("save-records", records),
+  saveRecords: (records, expected, entries) => ipcRenderer.invoke("save-records", records, expected, entries),
   loadExternalAcquisitions: () => ipcRenderer.invoke("load-external-acquisitions"),
-  saveExternalAcquisitions: (entries) => ipcRenderer.invoke("save-external-acquisitions", entries),
+  saveExternalAcquisitions: (entries, expected) => ipcRenderer.invoke("save-external-acquisitions", entries, expected),
   exportRecords: () => ipcRenderer.invoke("export-records"),
   importRecords: () => ipcRenderer.invoke("import-records"),
   backupRecordsBeforeImport: () => ipcRenderer.invoke("backup-records-before-import"),
-  syncPool: (params) => ipcRenderer.invoke("sync-pool", params),
+  syncAccount: (params) => ipcRenderer.invoke("sync-account", params),
+  cancelSync: () => ipcRenderer.invoke("cancel-sync"),
+  onSyncProgress: (callback) => {
+    const listener = (_event, progress) => callback(progress);
+    ipcRenderer.on("sync-progress", listener);
+    return () => ipcRenderer.removeListener("sync-progress", listener);
+  },
   loadConfig: () => ipcRenderer.invoke("load-config"),
-  saveConfig: (config) => ipcRenderer.invoke("save-config", config),
+  saveConfig: (config, expected) => ipcRenderer.invoke("save-config", config, expected),
   updateItemMap: () => ipcRenderer.invoke("update-item-map"),
   checkAppUpdate: () => ipcRenderer.invoke("check-app-update"),
   openExternalUrl: (url) => ipcRenderer.invoke("open-external-url", url),

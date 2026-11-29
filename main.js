@@ -3,6 +3,11 @@ const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
 const { pathToFileURL } = require("url");
+const poolResolver = require("./src/pool-resolver");
+const syncService = require("./src/sync-service");
+let activeSync = null;
+let pendingIdentityConfirmation = null;
+let activeCatalogUpdate=false;
 
 
 let dataDir;
@@ -47,20 +52,14 @@ function ensureDataFile() {
     fs.mkdirSync(dataDir, { recursive: true });
   }
 
+  recoverCatalogUpdate();
+
   if (!fs.existsSync(dataFile)) {
-    fs.writeFileSync(
-      dataFile,
-      JSON.stringify({ version: 1, records: [] }, null, 2),
-      "utf-8"
-    );
+    writeJsonAtomic(dataFile, {version:1,records:[]});
   }
 
   if (!fs.existsSync(configFile)) {
-    fs.writeFileSync(
-      configFile,
-      JSON.stringify({ gachaUrl: "", accessToken: "" }, null, 2),
-      "utf-8"
-    );
+    writeJsonAtomic(configFile, {gachaUrl:"",accessToken:""});
   }
 
   ensureAccountStore();
@@ -68,11 +67,11 @@ function ensureDataFile() {
   // 新版以 accounts.json 保存多帳號；同時鏡像目前帳號到舊格式，
   // 讓使用者若暫時退回舊版，仍可讀取最近使用帳號的紀錄與設定。
   if (!legacyMirrorInitialized) {
-    const store = readJsonFile(accountsFile, { activeAccountId: "", accounts: [] });
+    const store = readAccountStore();
     const account = Array.isArray(store.accounts)
       ? store.accounts.find(item => item.id === store.activeAccountId) || store.accounts[0]
       : null;
-    writeLegacyCompatibilityFiles(account);
+    try {writeLegacyCompatibilityFiles(account);} catch(error){console.warn("舊版相容檔更新失敗",error.code||"IO");}
     legacyMirrorInitialized = true;
   }
 }
@@ -83,6 +82,11 @@ function makeAccountKey(server, uid) {
 
 function ensureAccountStore() {
   if (fs.existsSync(accountsFile)) return;
+  if (fs.existsSync(accountsFile + ".bak")) {
+    const restored = validateAccountStore(readJsonFile(accountsFile + ".bak", null));
+    writeJsonAtomic(accountsFile, restored);
+    return;
+  }
   const legacyData = readJsonFile(dataFile, { records: [] });
   const legacyConfig = readJsonFile(configFile, { gachaUrl: "", accessToken: "" });
   const account = {
@@ -95,40 +99,110 @@ function ensureAccountStore() {
     config: legacyConfig || { gachaUrl: "", accessToken: "" },
     createdAt: new Date().toISOString()
   };
-  fs.writeFileSync(accountsFile, JSON.stringify({ version: 1, activeAccountId: account.id, accounts: [account] }, null, 2), "utf-8");
+  writeJsonAtomic(accountsFile, {version:1,activeAccountId:account.id,accounts:[account]});
+}
+
+function writeFileAtomic(filePath, content) {
+  const temporary = filePath + "." + crypto.randomUUID() + ".tmp";
+  let handle;
+  try {
+    handle = fs.openSync(temporary, "wx", 0o600);
+    fs.writeFileSync(handle,content);
+    fs.fsyncSync(handle);
+    fs.closeSync(handle);
+    handle = undefined;
+    fs.renameSync(temporary,filePath);
+  } finally {
+    if (handle !== undefined) fs.closeSync(handle);
+    if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+  }
+}
+
+function writeJsonAtomic(filePath,value) {
+  writeFileAtomic(filePath,JSON.stringify(value,null,2));
+}
+
+function validateAccountStore(store) {
+  if (!store || !Array.isArray(store.accounts) || !store.accounts.length ||
+      store.accounts.some(account=>!account || typeof account.id!=="string" || !Array.isArray(account.records)) ||
+      new Set(store.accounts.map(account=>account.id)).size!==store.accounts.length ||
+      !store.accounts.some(account=>account.id===store.activeAccountId)) {
+    throw new Error("帳號資料格式異常。請保留 accounts.json 與 accounts.json.bak 後進行恢復。");
+  }
+  return store;
+}
+
+function readAccountStore() {
+  try {return validateAccountStore(readJsonFile(accountsFile,null));}
+  catch (_) {throw new Error("無法讀取帳號資料。請保留 accounts.json 與 accounts.json.bak，避免覆蓋原始紀錄。");}
 }
 
 function loadAccountStore() {
   ensureDataFile();
-  const store = readJsonFile(accountsFile, { version: 1, activeAccountId: "", accounts: [] });
-  if (!Array.isArray(store.accounts)) store.accounts = [];
+  const store = readAccountStore();
   store.accounts.forEach(account => {
     if (!Array.isArray(account.externalAcquisitions)) account.externalAcquisitions = [];
+    if (!Number.isInteger(account.revision)) account.revision=0;
   });
   return store;
 }
 
 function saveAccountStore(store) {
-  fs.writeFileSync(accountsFile, JSON.stringify(store, null, 2), "utf-8");
+  validateAccountStore(store);
+  if (fs.existsSync(accountsFile)) {
+    const previous=readAccountStore();
+    writeJsonAtomic(accountsFile + ".bak",{...previous,accounts:previous.accounts.map(account=>({
+      ...account,config:{gachaUrl:"",accessToken:""}
+    }))});
+  }
+  writeJsonAtomic(accountsFile,store);
 }
 
 function writeLegacyCompatibilityFiles(account) {
   if (!account || !dataFile || !configFile) return;
-  fs.writeFileSync(
-    dataFile,
-    JSON.stringify({ version: 1, records: Array.isArray(account.records) ? account.records : [] }, null, 2),
-    "utf-8"
-  );
-  fs.writeFileSync(
-    configFile,
-    JSON.stringify(account.config || { gachaUrl: "", accessToken: "" }, null, 2),
-    "utf-8"
-  );
+  writeJsonAtomic(dataFile,{version:1,records:account.records});
+  writeJsonAtomic(configFile,account.config || {gachaUrl:"",accessToken:""});
 }
 
 function saveAccountStoreAndMirror(store) {
   saveAccountStore(store);
-  writeLegacyCompatibilityFiles(getActiveAccount(store));
+  // The authoritative account store has committed. A legacy mirror failure
+  // must not turn a successful commit into an ambiguous apparent failure.
+  try {writeLegacyCompatibilityFiles(getActiveAccount(store));}
+  catch(error){console.warn("舊版相容檔更新失敗",error.code||"IO");}
+}
+
+function assertNoSync() {
+  if(activeSync) throw new Error("同步進行中，請等待或取消同步後再操作。");
+  if(activeCatalogUpdate) throw new Error("資料表更新中，請稍後再操作。");
+}
+
+function requireExpectedAccount(store, expected) {
+  const account=getActiveAccount(store);
+  if(!account) throw new Error("尚未建立帳號");
+  if(!expected || account.id!==expected.accountId || account.revision!==expected.revision) {
+    throw new Error("帳號或資料已變更，請重新載入後再操作。");
+  }
+  return account;
+}
+
+function markAccountChanged(account) {
+  account.revision=(account.revision||0)+1;
+  delete account.syncState;
+}
+
+function syncEndpointKey(url) {
+  return crypto.createHash("sha256").update(String(url||"")).digest("hex");
+}
+
+function validateRecordArray(records) {
+  if (!Array.isArray(records) || records.some(record=>!record || typeof record!=="object" ||
+    Array.isArray(record) || typeof record.time!=="string" || typeof record.source!=="string" || !record.source ||
+    !Number.isFinite(Date.parse(record.time)) ||
+    ["name","rarity","type"].some(key=>record[key]!=null && typeof record[key]!=="string") ||
+    (record.summaryOnly && (!Number.isInteger(Number(record.pullCount)) || Number(record.pullCount)<=0)))) {
+    throw new Error("抽卡紀錄格式錯誤，原有資料已保留。");
+  }
 }
 
 function getActiveAccount(store = loadAccountStore()) {
@@ -144,11 +218,32 @@ function createWindow() {
     height: 700,
     icon: iconPath,
     webPreferences: {
-      preload: path.join(__dirname, "preload.js")
+      preload: path.join(__dirname, "preload.js"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true
     }
   });
 
+  win.webContents.setWindowOpenHandler(() => ({action:"deny"}));
+  win.webContents.on("will-navigate", event => event.preventDefault());
   win.loadFile(path.join(__dirname, "src", "index.html"));
+}
+
+function compareCatalogVersions(left, right) {
+  const parse = value => /^\d+(?:\.\d+)*$/.test(String(value || "")) ? String(value).split(".").map(Number) : null;
+  const a = parse(left), b = parse(right);
+  if (!a || !b) return null;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0) ? 1 : -1;
+  }
+  return 0;
+}
+
+function preferManagedUserCatalog() {
+  const installed=readJsonFile(dataUpdateStateFile,null);
+  const bundled=readJsonFile(path.join(__dirname,"data-update-manifest.json"),null);
+  return !!installed && (compareCatalogVersions(installed.version, bundled?.version) ?? -1) >= 0;
 }
 
 function loadItemMap() {
@@ -161,8 +256,7 @@ function loadItemMap() {
 
   // 使用者資料夾可能留有舊版 itemMap。保留線上更新內容，同時補入新版程式
   // 隨附但舊表缺少的物件，避免升級後仍顯示「未知道具」。
-  const hasManagedUpdate = dataUpdateStateFile && fs.existsSync(dataUpdateStateFile);
-  return hasManagedUpdate
+  return preferManagedUserCatalog()
     ? { ...bundledMap, ...userMap }
     : { ...userMap, ...bundledMap };
 }
@@ -172,37 +266,57 @@ function readJsonFile(filePath, fallback) {
   return JSON.parse(fs.readFileSync(filePath, "utf-8"));
 }
 
+function poolArchivePath(relativePath) {
+  return path.join(__dirname, relativePath);
+}
+
+function mergeStoredPoolArchive(relativePath, incoming = null) {
+  const bundled = readJsonFile(poolArchivePath(relativePath), {pools: []});
+  const user = readJsonFile(path.join(dataDir, relativePath), {pools: []});
+  return poolResolver.mergePools(bundled, user, incoming);
+}
+
+function savePoolArchive(relativePath, archive) {
+  const destination = path.join(dataDir, relativePath);
+  const content = JSON.stringify(archive, null, 2);
+  if (fs.existsSync(destination) && fs.readFileSync(destination, "utf8") === content) return;
+  writeFileAtomic(destination,content);
+}
+
 function mergeDataMap(bundledFile, userFile, nestedKeys = []) {
   const bundled = readJsonFile(bundledFile, {});
   const user = readJsonFile(userFile, {});
-  const merged = { ...bundled, ...user };
+  const preferUser=preferManagedUserCatalog();
+  const merged = preferUser?{...bundled,...user}:{...user,...bundled};
   nestedKeys.forEach(key => {
     const bundledGroup = bundled[key] || {};
     const userGroup = user[key] || {};
-    merged[key] = { ...bundledGroup, ...userGroup };
+    merged[key] = preferUser?{...bundledGroup,...userGroup}:{...userGroup,...bundledGroup};
     Object.keys(merged[key]).forEach(entryKey => {
       const bundledEntry = bundledGroup[entryKey];
       const userEntry = userGroup[entryKey];
       if (bundledEntry && userEntry && typeof bundledEntry === "object" && typeof userEntry === "object" && !Array.isArray(bundledEntry) && !Array.isArray(userEntry)) {
-        merged[key][entryKey] = { ...bundledEntry, ...userEntry };
+        merged[key][entryKey] = preferUser?{...bundledEntry,...userEntry}:{...userEntry,...bundledEntry};
       }
     });
   });
   return merged;
 }
 
-function resolveDownloadedAsset(assetPath) {
+function resolveDownloadedAsset(assetPath, preferUser) {
   if (typeof assetPath !== "string" || !assetPath.startsWith("../assets/")) return assetPath;
   const relativePath = assetPath.slice("../assets/".length);
   const downloadedPath = path.join(dataDir, "assets", relativePath);
-  return fs.existsSync(downloadedPath) ? pathToFileURL(downloadedPath).href : assetPath;
+  const bundledPath = path.join(__dirname, "assets", relativePath);
+  return (preferUser || !fs.existsSync(bundledPath)) && fs.existsSync(downloadedPath)
+    ? pathToFileURL(downloadedPath).href : assetPath;
 }
 
-function resolveMapAssetPaths(value) {
-  if (Array.isArray(value)) return value.map(resolveMapAssetPaths);
-  if (!value || typeof value !== "object") return resolveDownloadedAsset(value);
+function resolveMapAssetPaths(value, preferUser = preferManagedUserCatalog()) {
+  if (Array.isArray(value)) return value.map(child => resolveMapAssetPaths(child, preferUser));
+  if (!value || typeof value !== "object") return resolveDownloadedAsset(value, preferUser);
   return Object.fromEntries(
-    Object.entries(value).map(([key, child]) => [key, resolveMapAssetPaths(child)])
+    Object.entries(value).map(([key, child]) => [key, resolveMapAssetPaths(child, preferUser)])
   );
 }
 
@@ -213,14 +327,98 @@ function validateUpdatePath(relativePath) {
       normalized.startsWith("../") || path.isAbsolute(normalized)) {
     throw new Error(`更新清單包含不安全路徑：${relativePath}`);
   }
-  if (!/\.(json|png|webp|jpe?g)$/i.test(normalized)) {
+  const mapFiles=new Set(["itemMap.json","signatureMap.json","characterArtMap.json","weaponArtMap.json",
+    "outfitPoolMap.json","poolMap.generated.json","poolHistory.json"]);
+  if (!mapFiles.has(normalized) && !(normalized.startsWith("assets/") && /\.(png|webp|jpe?g)$/i.test(normalized))) {
     throw new Error(`不支援的更新檔案格式：${relativePath}`);
   }
   return normalized;
 }
 
+function validateCatalogData(relativePath, data) {
+  const object = value => !!value && typeof value === "object" && !Array.isArray(value);
+  const string = value => typeof value === "string";
+  const optionalArray = value => value == null || Array.isArray(value);
+  let valid = object(data);
+  if (valid && relativePath === "itemMap.json") {
+    valid = Object.values(data).every(item => object(item) && string(item.name) &&
+      string(item.type) && string(item.rarity));
+  } else if (valid && relativePath === "signatureMap.json") {
+    valid = Object.values(data).every(string);
+  } else if (valid && relativePath === "characterArtMap.json") {
+    valid = object(data.roles) && Object.values(data.roles).every(role => object(role) &&
+      ["head","display","illustration"].every(field => role[field] == null || string(role[field]))) &&
+      (data.wallpapers == null || object(data.wallpapers));
+  } else if (valid && relativePath === "weaponArtMap.json") {
+    valid = object(data.weapons) && Object.values(data.weapons).every(string);
+  } else if (valid && relativePath === "outfitPoolMap.json") {
+    valid = object(data.pools) && Object.values(data.pools).every(pool => object(pool) && optionalArray(pool.rareItems));
+  } else if (valid && ["poolMap.generated.json","poolHistory.json"].includes(relativePath)) {
+    valid = Array.isArray(data.pools) && optionalArray(data.externalComparisons) &&
+      data.pools.every(pool => object(pool) && pool.poolId != null && String(pool.poolId) !== "" &&
+        Number.isInteger(Number(pool.poolType)) && Number(pool.poolType) > 0 &&
+        ["featuredFiveStar","featuredFourStar","selectionCandidates","sources","externalSchedules","periodAliases","scheduleRevisions"]
+          .every(field => optionalArray(pool[field])) &&
+        (pool.featuredFiveStar || []).every(object) &&
+        (pool.selectionCandidates || []).every(object));
+  }
+  if (!valid) throw new Error(`${relativePath} 資料表格式錯誤，現有資料已保留`);
+}
+
+function catalogUpdateJournalPath() {
+  return path.join(dataDir,"catalog-update-journal.json");
+}
+
+function recoverCatalogUpdate() {
+  const journalPath=catalogUpdateJournalPath();
+  if(!fs.existsSync(journalPath)) return;
+  const journal=readJsonFile(journalPath,null);
+  if(!journal || !/^catalog-rollback-[a-f0-9-]+$/.test(journal.directory) || !Array.isArray(journal.files)) {
+    throw new Error("資料表更新恢復資訊異常，請保留資料目錄。");
+  }
+  const rollback=path.join(dataDir,journal.directory);
+  journal.files.forEach((entry,index)=>{
+    const relative=entry.path==="data-update-state.json"?entry.path:validateUpdatePath(entry.path);
+    const destination=path.join(dataDir,relative);
+    if(entry.existed){
+      fs.mkdirSync(path.dirname(destination),{recursive:true});
+      writeFileAtomic(destination,fs.readFileSync(path.join(rollback,String(index))));
+    } else if(fs.existsSync(destination)) fs.unlinkSync(destination);
+  });
+  fs.unlinkSync(journalPath);
+  fs.rmSync(rollback,{recursive:true,force:true});
+}
+
+function commitCatalogUpdate(files,state) {
+  const changes=[...files,{relativePath:"data-update-state.json",buffer:Buffer.from(JSON.stringify(state,null,2))}];
+  const directory="catalog-rollback-"+crypto.randomUUID();
+  const rollback=path.join(dataDir,directory);
+  fs.mkdirSync(rollback);
+  const journal={directory,files:[]};
+  try {
+    changes.forEach((file,index)=>{
+      const destination=path.join(dataDir,file.relativePath);
+      const existed=fs.existsSync(destination);
+      if(existed) writeFileAtomic(path.join(rollback,String(index)),fs.readFileSync(destination));
+      journal.files.push({path:file.relativePath,existed});
+    });
+    writeJsonAtomic(catalogUpdateJournalPath(),journal);
+    for(const file of changes){
+      const destination=path.join(dataDir,file.relativePath);
+      fs.mkdirSync(path.dirname(destination),{recursive:true});
+      writeFileAtomic(destination,file.buffer);
+    }
+    fs.unlinkSync(catalogUpdateJournalPath());
+  } catch(error) {
+    if(fs.existsSync(catalogUpdateJournalPath())) recoverCatalogUpdate();
+    throw error;
+  } finally {
+    if(!fs.existsSync(catalogUpdateJournalPath())) fs.rmSync(rollback,{recursive:true,force:true});
+  }
+}
+
 async function downloadDataManifest() {
-  const response = await fetch(dataUpdateManifestUrl, { cache: "no-store" });
+  const response = await fetch(dataUpdateManifestUrl, { cache: "no-store", signal:AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`下載更新清單失敗（HTTP ${response.status}）`);
   const manifest = await response.json();
   if (!manifest || !Array.isArray(manifest.files)) throw new Error("更新清單格式錯誤");
@@ -229,14 +427,39 @@ async function downloadDataManifest() {
 
 function loadConfig() {
   const account = getActiveAccount();
-  return account?.config || { gachaUrl: "", accessToken: "" };
+  const config=account?.config||{};
+  return {gachaUrl:config.gachaUrl||"",hasAccessToken:!!config.accessToken,
+    verificationRequired:account?.syncVerificationRequired===true && account.records.length>0};
 }
 
-function saveConfig(config) {
+function saveConfig(config, expected) {
+  assertNoSync();
   const store = loadAccountStore();
-  const account = getActiveAccount(store);
-  if (!account) throw new Error("尚未建立帳號");
-  account.config = config;
+  const account = requireExpectedAccount(store,expected);
+  const previousUrl=account.config?.gachaUrl;
+  const previousToken=account.config?.accessToken;
+  const nextConfig = {...account.config,...config};
+  let syncUrl;
+  try {syncUrl = new URL(nextConfig.gachaUrl);} catch (_) {throw new Error("同步網址格式錯誤");}
+  if (syncUrl.protocol !== "https:") throw new Error("同步網址必須使用 HTTPS");
+  if (typeof nextConfig.accessToken !== "string" || !nextConfig.accessToken.trim()) throw new Error("請輸入有效的同步授權憑證");
+  account.config = nextConfig;
+  if(previousUrl!==account.config.gachaUrl || previousToken!==account.config.accessToken) {
+    const nextUrl=account.config.gachaUrl;
+    const previousRegion=poolResolver.serverKeyFromUrl(previousUrl);
+    const sameEndpoint=previousUrl===nextUrl ||
+      (previousRegion && previousRegion===poolResolver.serverKeyFromUrl(nextUrl));
+    // Credential changes do not invalidate known history when the endpoint
+    // remains in the same region. Treat the retained anchors as candidates
+    // until the new credential is checked against the server.
+    if(sameEndpoint && account.syncState?.endpoint===syncEndpointKey(previousUrl)) {
+      account.syncState.endpoint=syncEndpointKey(nextUrl);
+    } else {
+      delete account.syncState;
+    }
+    account.revision++;
+    account.syncVerificationRequired=account.records.length>0;
+  }
   saveAccountStoreAndMirror(store);
 }
 
@@ -253,11 +476,10 @@ function formatTime(timestamp) {
   );
 }
 
-function normalizeRemoteRecord(remote, poolType) {
-  const itemMap = loadItemMap();
+function normalizeRemoteRecord(remote, poolType, serverKey = null, itemMap = loadItemMap()) {
 
-  const itemId = String(remote.item_id || remote.item);
-  const timestamp = remote.gacha_timestamp || remote.time;
+  const itemId = String(remote.item_id ?? remote.item);
+  const timestamp = remote.gacha_timestamp ?? remote.timestamp ?? remote.time;
   const itemInfo = itemMap[itemId];
 
   const sourceMap = {
@@ -293,7 +515,11 @@ function normalizeRemoteRecord(remote, poolType) {
     poolId: remote.pool_id,
     poolType,
     itemNum: Number(remote.item_num ?? 1),
-    time: formatTime(timestamp),
+    rawTimestamp: timestamp,
+    serverKey,
+    ...(remote.selectedItemId != null || remote.selected_item_id != null
+      ? {selectedItemId: remote.selectedItemId ?? remote.selected_item_id} : {}),
+    time: formatTime(poolResolver.timestamp({rawTimestamp:timestamp})),
     source: sourceMap[poolType] || `卡池${poolType}`,
     type: itemType,
     name: itemName,
@@ -305,58 +531,66 @@ ipcMain.handle("load-config", () => {
   return loadConfig();
 });
 
-ipcMain.handle("save-config", (event, config) => {
-  saveConfig(config);
+ipcMain.handle("save-config", (event, config, expected) => {
+  saveConfig(config, expected);
   return true;
 });
 
 ipcMain.handle("update-item-map", async () => {
+  assertNoSync();
   ensureDataFile();
-  const manifest = await downloadDataManifest();
-  const baseUrl = String(manifest.baseUrl || new URL(".", dataUpdateManifestUrl).href);
-  const pendingFiles = [];
-  let totalBytes = 0;
-
-  for (const file of manifest.files) {
-    const relativePath = validateUpdatePath(file.path);
-    const fileUrl = file.url || new URL(relativePath, baseUrl).href;
-    const response = await fetch(fileUrl, { cache: "no-store" });
-    if (!response.ok) throw new Error(`下載 ${relativePath} 失敗（HTTP ${response.status}）`);
-    const buffer = Buffer.from(await response.arrayBuffer());
-    totalBytes += buffer.length;
-    if (buffer.length > 50 * 1024 * 1024 || totalBytes > 200 * 1024 * 1024) {
-      throw new Error("資料更新檔案超過安全大小限制");
+  activeCatalogUpdate=true;
+  try {
+    const manifest=await downloadDataManifest();
+    const bundledVersion=readJsonFile(path.join(__dirname,"data-update-manifest.json"),null)?.version;
+    const installedVersion=readJsonFile(dataUpdateStateFile,null)?.version;
+    if (compareCatalogVersions(manifest.version, manifest.version) === null) throw new Error("資料更新清單的版本格式錯誤");
+    if ([bundledVersion,installedVersion].some(version => compareCatalogVersions(manifest.version,version) === -1)) {
+      throw new Error("線上資料版本較舊，已保留目前的資料表");
     }
-
-    if (relativePath.endsWith(".json")) JSON.parse(buffer.toString("utf-8"));
-    if (file.sha256) {
-      const digest = crypto.createHash("sha256").update(buffer).digest("hex");
-      if (digest.toLowerCase() !== String(file.sha256).toLowerCase()) {
-        throw new Error(`${relativePath} 校驗失敗`);
+    const baseUrl=String(manifest.baseUrl||new URL(".",dataUpdateManifestUrl).href);
+    const pendingFiles=[],paths=new Set();
+    let totalBytes=0,unchangedCount=0;
+    for (const file of manifest.files) {
+      const relativePath=validateUpdatePath(file.path);
+      if(paths.has(relativePath)) throw new Error("資料更新清單含重複檔案");
+      paths.add(relativePath);
+      if(!/^[a-f0-9]{64}$/i.test(String(file.sha256||""))) throw new Error("資料更新清單缺少校驗值");
+      const destination=path.join(dataDir,relativePath);
+      const local=fs.existsSync(destination)?destination:path.join(__dirname,relativePath);
+      if(fs.existsSync(local)&&crypto.createHash("sha256").update(fs.readFileSync(local)).digest("hex")===file.sha256.toLowerCase()){
+        unchangedCount++;
+        continue;
       }
+      const fileUrl=new URL(file.url||relativePath,baseUrl);
+      if(fileUrl.protocol!=="https:") throw new Error("資料更新網址必須使用 HTTPS");
+      const response=await fetch(fileUrl.href,{cache:"no-store",signal:AbortSignal.timeout(30000)});
+      if(!response.ok) throw new Error(`下載 ${relativePath} 失敗（HTTP ${response.status}）`);
+      const buffer=Buffer.from(await response.arrayBuffer());
+      totalBytes+=buffer.length;
+      if(buffer.length>50*1024*1024||totalBytes>200*1024*1024) throw new Error("資料更新檔案超過大小限制");
+      if(crypto.createHash("sha256").update(buffer).digest("hex")!==file.sha256.toLowerCase()) throw new Error(`${relativePath} 校驗失敗`);
+      if(relativePath.endsWith(".json")) {
+        validateCatalogData(relativePath, JSON.parse(buffer.toString("utf8")));
+      }
+      pendingFiles.push({relativePath,buffer});
     }
-    pendingFiles.push({ relativePath, buffer });
+
+    // Validate every download before touching the active catalog. Periods
+    // retain their historical archive; a journal permits recovery after I/O
+    // failure or interruption during the multi-file commit.
+    for(const file of pendingFiles){
+      if(!["poolMap.generated.json","poolHistory.json"].includes(file.relativePath)) continue;
+      const incoming=JSON.parse(file.buffer.toString("utf8"));
+      if(!Array.isArray(incoming.pools)) throw new Error("卡池資料格式錯誤");
+      file.buffer=Buffer.from(JSON.stringify(mergeStoredPoolArchive(file.relativePath,incoming),null,2));
+    }
+    commitCatalogUpdate(pendingFiles,{version:manifest.version||"unknown",updatedAt:new Date().toISOString(),files:[...paths]});
+    return {version:manifest.version||"unknown",count:Object.keys(loadItemMap()).length,
+      fileCount:pendingFiles.length,unchangedCount,imageCount:pendingFiles.filter(file=>/\.(png|webp|jpe?g)$/i.test(file.relativePath)).length};
+  } finally {
+    activeCatalogUpdate=false;
   }
-
-  // 全部下載與驗證成功後才寫入，避免網路中斷留下半套資料。
-  pendingFiles.forEach(({ relativePath, buffer }) => {
-    const destination = path.join(dataDir, relativePath);
-    fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.writeFileSync(destination, buffer);
-  });
-  fs.writeFileSync(dataUpdateStateFile, JSON.stringify({
-    version: manifest.version || "unknown",
-    updatedAt: new Date().toISOString(),
-    files: pendingFiles.map(file => file.relativePath)
-  }, null, 2), "utf-8");
-
-  const itemMap = loadItemMap();
-  return {
-    version: manifest.version || "unknown",
-    count: Object.keys(itemMap).length,
-    fileCount: pendingFiles.length,
-    imageCount: pendingFiles.filter(file => /\.(png|webp|jpe?g)$/i.test(file.relativePath)).length
-  };
 });
 
 ipcMain.handle("load-records", () => {
@@ -379,6 +613,7 @@ ipcMain.handle("list-accounts", () => {
 });
 
 ipcMain.handle("create-account", (event, input) => {
+  assertNoSync();
   const server = String(input?.server || "").trim();
   const uid = String(input?.uid || "").trim();
   const name = String(input?.name || "").trim() || uid;
@@ -395,6 +630,7 @@ ipcMain.handle("create-account", (event, input) => {
 });
 
 ipcMain.handle("update-active-account", (event, input) => {
+  assertNoSync();
   const server = String(input?.server || "").trim();
   const uid = String(input?.uid || "").trim();
   const name = String(input?.name || "").trim() || uid;
@@ -406,6 +642,10 @@ ipcMain.handle("update-active-account", (event, input) => {
   if (!account) throw new Error("尚未建立帳號");
   const nextId = makeAccountKey(server, uid);
   if (store.accounts.some(item => item !== account && item.id === nextId)) throw new Error("此伺服器與 UID 已存在");
+  if(account.id!==nextId) {
+    markAccountChanged(account);
+    account.syncVerificationRequired=account.records.length>0;
+  }
   account.id = nextId;
   account.server = server;
   account.uid = uid;
@@ -416,6 +656,7 @@ ipcMain.handle("update-active-account", (event, input) => {
 });
 
 ipcMain.handle("update-account", (event, accountId, input) => {
+  assertNoSync();
   const server = String(input?.server || "").trim();
   const uid = String(input?.uid || "").trim();
   const name = String(input?.name || "").trim() || uid;
@@ -428,6 +669,10 @@ ipcMain.handle("update-account", (event, accountId, input) => {
   const nextId = makeAccountKey(server, uid);
   if (store.accounts.some(item => item !== account && item.id === nextId)) throw new Error("此伺服器與 UID 已存在");
   const wasActive = store.activeAccountId === account.id;
+  if(account.id!==nextId) {
+    markAccountChanged(account);
+    account.syncVerificationRequired=account.records.length>0;
+  }
   account.id = nextId;
   account.server = server;
   account.uid = uid;
@@ -438,6 +683,7 @@ ipcMain.handle("update-account", (event, accountId, input) => {
 });
 
 ipcMain.handle("delete-account", (event, accountId) => {
+  assertNoSync();
   const store = loadAccountStore();
   if (store.accounts.length <= 1) throw new Error("至少需要保留一個帳號");
   const index = store.accounts.findIndex(account => account.id === accountId);
@@ -450,6 +696,7 @@ ipcMain.handle("delete-account", (event, accountId) => {
 });
 
 ipcMain.handle("switch-account", (event, accountId) => {
+  assertNoSync();
   const store = loadAccountStore();
   if (!store.accounts.some(account => account.id === accountId)) throw new Error("找不到指定帳號");
   store.activeAccountId = accountId;
@@ -487,20 +734,35 @@ ipcMain.handle("load-outfit-pool-map", () => {
   ));
 });
 
-ipcMain.handle("load-pool-map", () => {
-  const bundled = readJsonFile(bundledPoolMapFile, { pools: [] });
-  const user = readJsonFile(userPoolMapFile, null);
-  return user && Array.isArray(user.pools) ? user : bundled;
+function loadPoolMapForAccount(account) {
+  const table = mergeStoredPoolArchive("poolMap.generated.json");
+  const history = mergeStoredPoolArchive("poolHistory.json");
+  savePoolArchive("poolMap.generated.json", table);
+  savePoolArchive("poolHistory.json", history);
+  return {...poolResolver.mergePools(table,history),
+    server:account?.server,serverKey:poolResolver.serverKeyFromUrl(account?.config?.gachaUrl)};
+}
+
+ipcMain.handle("load-pool-map",()=>loadPoolMapForAccount(getActiveAccount()));
+
+ipcMain.handle("load-account-snapshot",()=>{
+  const account=getActiveAccount();
+  return {accountId:account.id,revision:account.revision,records:account.records,
+    externalAcquisitions:account.externalAcquisitions,poolMap:loadPoolMapForAccount(account),
+    account:{server:account.server,uid:account.uid,name:account.name}};
 });
 
-ipcMain.handle("save-records", (event, records) => {
+ipcMain.handle("save-records", (event, records, expected, entries) => {
+  assertNoSync();
   const store = loadAccountStore();
-  const account = getActiveAccount(store);
-  if (!account) throw new Error("尚未建立帳號");
-  account.records = Array.isArray(records) ? records : [];
+  const account = requireExpectedAccount(store,expected);
+  validateRecordArray(records);
+  if(entries!==undefined && !Array.isArray(entries)) throw new Error("額外取得格式錯誤");
+  account.records = records;
+  if(entries!==undefined) account.externalAcquisitions=entries;
+  markAccountChanged(account);
   saveAccountStoreAndMirror(store);
-
-  return true;
+  return {accountId:account.id,revision:account.revision};
 });
 
 ipcMain.handle("load-external-acquisitions", () => {
@@ -508,17 +770,19 @@ ipcMain.handle("load-external-acquisitions", () => {
   return Array.isArray(account?.externalAcquisitions) ? account.externalAcquisitions : [];
 });
 
-ipcMain.handle("save-external-acquisitions", (event, entries) => {
+ipcMain.handle("save-external-acquisitions", (event, entries, expected) => {
+  assertNoSync();
   const store = loadAccountStore();
-  const account = getActiveAccount(store);
-  if (!account) throw new Error("尚未建立帳號");
-  account.externalAcquisitions = Array.isArray(entries) ? entries : [];
+  const account = requireExpectedAccount(store,expected);
+  if(!Array.isArray(entries)) throw new Error("額外取得格式錯誤");
+  account.externalAcquisitions = entries;
+  account.revision++;
   saveAccountStoreAndMirror(store);
-  return true;
+  return {accountId:account.id,revision:account.revision};
 });
 
 ipcMain.handle("export-records", async () => {
-  ensureDataFile();
+  const account=getActiveAccount();
 
   const result = await dialog.showSaveDialog({
     title: "匯出抽卡紀錄",
@@ -532,103 +796,243 @@ ipcMain.handle("export-records", async () => {
     return false;
   }
 
-  const account = getActiveAccount();
   fs.writeFileSync(result.filePath, JSON.stringify({ version: 3, account: { server: account.server, uid: account.uid, name: account.name }, records: account.records || [], externalAcquisitions: account.externalAcquisitions || [] }, null, 2), "utf-8");
 
   return true;
 });
 
-ipcMain.handle("sync-pool", async (event, params) => {
-  const { gachaUrl, accessToken, poolType } = params;
-
-  let next = "";
-  let pageOrder = 0;
-  const allRecords = [];
-
-
-  while (true) {
-    const body = new URLSearchParams();
-    body.set("type_id", String(poolType));
-
-    if (next) {
-      body.set("next", next);
-    }
-
-    const response = await fetch(gachaUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        "Authorization": accessToken
-      },
-      body: body.toString()
+ipcMain.handle("sync-account", async (event, {mode="quick",expected,confirmedIdentity=false}={}) => {
+  assertNoSync();
+  const store=loadAccountStore();
+  const account=requireExpectedAccount(store,expected);
+  const {gachaUrl,accessToken}=account.config||{};
+  if (!gachaUrl || !accessToken) throw new Error("請先完成同步設定");
+  let url;
+  try {url=new URL(gachaUrl);} catch (_) {throw new Error("同步網址格式錯誤");}
+  if (url.protocol!=="https:") throw new Error("同步網址必須使用 HTTPS");
+  const server=poolResolver.serverKeyFromUrl(gachaUrl)||account.server;
+  const endpoint=syncEndpointKey(gachaUrl);
+  const verificationRequired=account.syncVerificationRequired===true && account.records.length>0;
+  const manuallyConfirmed=verificationRequired && mode==="full" && confirmedIdentity===true &&
+    pendingIdentityConfirmation?.accountId===account.id &&
+    pendingIdentityConfirmation.revision===account.revision &&
+    pendingIdentityConfirmation.endpoint===endpoint;
+  if(confirmedIdentity===true && !manuallyConfirmed) throw new Error("請重新執行帳號驗證，再確認目前遊戲帳號。");
+  pendingIdentityConfirmation=null;
+  const controller=new AbortController();
+  activeSync={accountId:account.id,controller,userCancelled:false};
+  const started=Date.now();
+  const result={accountId:account.id,addedCount:0,skippedCount:0,updatedCount:0,suspectedExtraCount:0,pages:0,
+    networkMs:0,normalizeMs:0,saveMs:0,completed:[],failed:[],cancelled:false,stopReason:null,reusedPages:0,
+    verification:{status:verificationRequired?"pending":"not-required",pages:0,canExtend:false,matchedPoolType:null,probes:[]}};
+  const activePools=new Map();
+  const report=()=>{
+    if (!event?.sender?.isDestroyed?.()) event?.sender?.send?.("sync-progress",{
+      activePools:[...activePools.values()],completed:result.completed.length,failed:result.failed.length,
+      total:syncService.POOL_TYPES.length,verification:{...result.verification}
     });
-
-    const json = await response.json();
-
-    if (json.code !== 0) {
-      throw new Error(`${json.message} (Code ${json.code})`);
-    }
-
-    const data = json.data;
-
-    const recordList =
-      data.list ||
-      data.record_list ||
-      data.RecordList ||
-      [];
-
-
-
-
-
-
-    recordList.forEach((record, index) => {
-      allRecords.push({
-        ...record,
-        pageOrder,
-        pageIndex: index,
-        nextKey: next || "first"
-      });
-    });
-
-    pageOrder++;
-
-    next = data.next || data.Next || "";
-
-    if (!next) {
-      break;
-    }
-  }
-
-
-
-  const duplicateCounter = new Map();
-
-  const normalized = allRecords.map(record => {
-    const itemId = String(record.item_id || record.item);
-    const timestamp = record.gacha_timestamp || record.time;
-    const poolId = record.pool_id;
-
-    const baseKey = `${poolType}_${poolId}_${itemId}_${timestamp}`;
-    const drawIndex = duplicateCounter.get(baseKey) || 0;
-
-    duplicateCounter.set(baseKey, drawIndex + 1);
-
-    return normalizeRemoteRecord(
-      {
-        ...record,
-        drawIndex
-      },
-      poolType
-    );
-  });
-
-
-  return {
-    poolType,
-    count: normalized.length,
-    records: normalized
   };
+  const finish=()=>{
+    result.completed.sort((a,b)=>a.poolType-b.poolType);
+    result.failed.sort((a,b)=>a.poolType-b.poolType);
+    result.cancelled=activeSync.userCancelled;
+    result.elapsedMs=Date.now()-started;
+    return {...result,revision:account.revision,recordsChanged:!!(result.addedCount||result.updatedCount)};
+  };
+  try {
+    const catalogStart=Date.now();
+    const itemMap=loadItemMap();
+    result.catalogMs=Date.now()-catalogStart;
+    if(account.syncState?.endpoint!==endpoint) account.syncState={endpoint,pools:{}};
+    const states=account.syncState.pools||(account.syncState.pools={});
+    const plans=new Map();
+    const diagnostics=new Map();
+    const pageCaches=new Map();
+    for(const poolType of syncService.POOL_TYPES) {
+      const anchor=states[poolType]?.anchor;
+      const valid=Array.isArray(anchor) && anchor.length>=2 &&
+        syncService.validateAnchor(anchor,account.records.filter(record=>Number(record.poolType)===poolType),server);
+      plans.set(poolType,{anchor:valid?anchor:[],reason:valid?null:
+        anchor?.length>=2?"本機同步基準已變更":"尚無快速同步基準"});
+      diagnostics.set(poolType,{pages:0,elapsedMs:0});
+    }
+
+    // Independent pools have independent cursors. Both verification and data
+    // collection use the same bounded worker count.
+    async function runPools(types,task) {
+      let next=0;
+      async function worker() {
+        while(!controller.signal.aborted && next<types.length) {
+          const poolType=types[next++];
+          try {
+            await task(poolType);
+          } catch(error) {
+            controller.abort();
+            throw error;
+          } finally {
+            activePools.delete(poolType);
+            report();
+          }
+        }
+      }
+      const workers=Array.from({length:Math.min(syncService.POOL_CONCURRENCY,types.length)},()=>worker());
+      const settled=await Promise.allSettled(workers);
+      const rejected=settled.find(worker=>worker.status==="rejected");
+      if(rejected) throw rejected.reason;
+    }
+
+    async function fetchForPool(poolType,anchor,verificationOnly=false) {
+      const timing=diagnostics.get(poolType);
+      const started=Date.now();
+      const syncMode=verificationOnly?"verify":anchor.length?"quick":"full";
+      activePools.set(poolType,{poolType,pages:timing.pages,count:0,elapsedMs:timing.elapsedMs,mode:syncMode});
+      report();
+      try {
+        const fetched=await syncService.fetchPool({
+          fetchImpl:fetch,
+          url:gachaUrl,token:accessToken,poolType,signal:controller.signal,
+          anchor,verificationOnly,probeBudget:mode==="quick"?syncService.VERIFICATION_PROBE_PAGES:0,
+          pageCache:pageCaches.get(poolType),
+          normalize:(remote,type)=>normalizeRemoteRecord(remote,type,server,itemMap),
+          onRequest:duration=>{
+            result.pages++;
+            timing.pages++;
+            result.networkMs+=duration;
+            if(verificationOnly) result.verification.pages++;
+          },
+          onProgress:progress=>{
+            activePools.set(poolType,{...progress,pages:timing.pages,elapsedMs:timing.elapsedMs+progress.elapsedMs,mode:syncMode});
+            report();
+          }
+        });
+        result.normalizeMs+=fetched.normalizeMs;
+        result.reusedPages+=fetched.reusedPages;
+        return fetched;
+      } finally {
+        timing.elapsedMs+=Date.now()-started;
+      }
+    }
+
+    function recordFailure(poolType,error,failures) {
+      if(controller.signal.aborted) return;
+      const failure={poolType,message:syncService.errorMessage(error,controller.signal),kind:error.kind||"request"};
+      if(["authorization","rate-limit"].includes(error.kind)) {
+        result.failed.push(failure);
+        result.stopReason=failure;
+        controller.abort();
+      } else failures.push(failure);
+    }
+
+    const staged=new Map();
+    if(verificationRequired && !manuallyConfirmed) {
+      const candidates=syncService.POOL_TYPES.filter(type=>syncService.isVerificationAnchor(plans.get(type).anchor))
+        .sort((a,b)=>plans.get(b).anchor[0].time-plans.get(a).anchor[0].time);
+      const probeFailures=[];
+      result.verification.status="probing";
+      // Do not write any records or new anchors while the credential is
+      // unverified. A complete overlap provides evidence of the same history.
+      await runPools(candidates,async poolType=>{
+        pageCaches.set(poolType,new Map());
+        try {
+          staged.set(poolType,await fetchForPool(poolType,plans.get(poolType).anchor,true));
+        } catch(error) {
+          // Retry a failed probe from a clean cursor if another pool verifies.
+          pageCaches.delete(poolType);
+          recordFailure(poolType,error,probeFailures);
+        }
+      });
+      result.verification.probes=candidates.filter(type=>staged.has(type)).map(type=>{
+        const probe=staged.get(type);
+        const reason=probe.mode==="quick"?"歷史紀錄一致":
+          ({"probe-budget":"已達首次核對頁數","passed-boundary":"已超過原基準日期","unordered":"服務回傳順序異常"})[probe.verificationStop]||
+            "未找到相符的歷史紀錄";
+        return {poolType:type,pages:diagnostics.get(type).pages,reason};
+      });
+      if(controller.signal.aborted) {
+        result.verification.status="pending";
+        return finish();
+      }
+      const matchingPool=candidates.find(type=>staged.get(type)?.mode==="quick");
+      if(matchingPool===undefined) {
+        const canExtend=probeFailures.length>0 || [...staged.values()].some(pool=>pool.verificationStop==="probe-budget");
+        result.verification.status="pending";
+        result.verification.canExtend=canExtend;
+        result.failed.push(...probeFailures);
+        result.stopReason={kind:"identity-verification",message:!candidates.length
+          ?"缺少可核對的歷史紀錄，請確認遊戲帳號後同步。"
+          :canExtend?"暫未確認帳號一致，請繼續驗證。既有紀錄已保留。"
+          :"未找到相符的歷史紀錄，請核對遊戲伺服器與 UID 後確認帳號。"};
+        if(!canExtend) pendingIdentityConfirmation={accountId:account.id,revision:account.revision,endpoint};
+        return finish();
+      }
+      result.verification.status="verified-history";
+      result.verification.matchedPoolType=matchingPool;
+    } else if(manuallyConfirmed) {
+      result.verification.status="confirmed-user";
+    }
+
+    function commitPool(poolType,fetched,reason) {
+      if(fetched.verificationStop) throw new Error("帳號驗證分頁尚未完整，無法儲存");
+      // Commit synchronously using the latest shared account records. Workers
+      // never write from stale snapshots or interleave account-store writes.
+      const saveStart=Date.now();
+      const merged=fetched.records.length
+        ? poolResolver.mergeRecords(account.records,fetched.records,server,true)
+        : {records:account.records,addedCount:0,updatedCount:0,skippedCount:0,suspectedExtraCount:0};
+      const changed=merged.addedCount||merged.updatedCount;
+      const oldAnchor=states[poolType]?.anchor;
+      const verificationChanged=account.syncVerificationRequired===true;
+      states[poolType]={anchor:fetched.anchor,lastSuccess:new Date().toISOString()};
+      account.records=merged.records;
+      if(verificationChanged) account.syncVerificationRequired=false;
+      if(changed) account.revision++;
+      // Keep each completed pool durable, so a later failure or cancellation
+      // cannot discard successful pools. No unchanged record list is rewritten
+      // merely to update the displayed time.
+      if(changed || verificationChanged || JSON.stringify(oldAnchor)!==JSON.stringify(fetched.anchor)) saveAccountStoreAndMirror(store);
+      result.saveMs+=Date.now()-saveStart;
+      result.addedCount+=merged.addedCount;
+      result.skippedCount+=merged.skippedCount;
+      result.updatedCount+=merged.updatedCount;
+      result.suspectedExtraCount+=merged.suspectedExtraCount;
+      result.completed.push({poolType,mode:fetched.mode,count:fetched.count,reason,
+        ...diagnostics.get(poolType)});
+      pageCaches.delete(poolType);
+    }
+
+    await runPools(syncService.POOL_TYPES,async poolType=>{
+      const plan=plans.get(poolType);
+      const anchor=mode==="full"?[]:plan.anchor;
+      const probe=staged.get(poolType);
+      let fetched;
+      try {
+        if(probe && !probe.verificationStop && (mode!=="full" || probe.mode==="full")) {
+          fetched=probe;
+          result.reusedPages+=probe.pages;
+        } else {
+          fetched=await fetchForPool(poolType,anchor);
+        }
+      } catch(error) {
+        recordFailure(poolType,error,result.failed);
+        return;
+      }
+      if(controller.signal.aborted) return;
+      const reason=fetched.mode==="quick"?null:mode==="full"?"使用者指定完整校驗":
+        !fetched.count?"卡池無可讀取紀錄":plan.reason||
+        (fetched.ordered?"未找到相符的歷史紀錄":"服務回傳順序異常");
+      commitPool(poolType,fetched,reason);
+    });
+    return finish();
+  } finally {
+    activeSync=null;
+  }
+});
+
+ipcMain.handle("cancel-sync",()=>{
+  if(!activeSync || activeSync.controller.signal.aborted) return false;
+  activeSync.userCancelled=true;
+  activeSync.controller.abort();
+  return true;
 });
 
 ipcMain.handle("check-app-update", async () => {
@@ -639,7 +1043,8 @@ ipcMain.handle("check-app-update", async () => {
     {
       headers: {
         "User-Agent": "GF2-Gacha-Tracker"
-      }
+      },
+      signal: AbortSignal.timeout(15000)
     }
   );
 
@@ -663,22 +1068,33 @@ ipcMain.handle("check-app-update", async () => {
 });
 
 ipcMain.handle("open-external-url", async (event, url) => {
-  await shell.openExternal(url);
+  let release;
+  try {release = new URL(url);} catch (_) {throw new Error("更新連結格式錯誤");}
+  if (release.protocol !== "https:" || release.hostname !== "github.com" ||
+      !/^\/shrsheng\/GF2-Gacha-Tracker\/releases(?:\/|$)/i.test(release.pathname)) {
+    throw new Error("更新連結並非 GF2GT 官方專案的 GitHub Releases");
+  }
+  await shell.openExternal(release.href);
   return true;
 });
 
 function isNewerVersion(latest, current) {
-  const latestParts = latest.split(".").map(Number);
-  const currentParts = current.split(".").map(Number);
-
-  for (let i = 0; i < 3; i++) {
-    const latestNum = latestParts[i] || 0;
-    const currentNum = currentParts[i] || 0;
-
-    if (latestNum > currentNum) return true;
-    if (latestNum < currentNum) return false;
+  const parse=value=>String(value).match(/^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/);
+  const a=parse(latest),b=parse(current);
+  if(!a||!b) return false;
+  for(let i=1;i<=3;i++){
+    if(Number(a[i])!==Number(b[i])) return Number(a[i])>Number(b[i]);
   }
-
+  if(!a[4]||!b[4]) return !a[4]&&!!b[4];
+  const left=a[4].split("."),right=b[4].split(".");
+  for(let i=0;i<Math.max(left.length,right.length);i++){
+    if(left[i]===right[i]) continue;
+    if(left[i]===undefined||right[i]===undefined) return left[i]!==undefined;
+    const ln=/^\d+$/.test(left[i]),rn=/^\d+$/.test(right[i]);
+    if(ln&&rn) return Number(left[i])>Number(right[i]);
+    if(ln!==rn) return rn;
+    return left[i]>right[i];
+  }
   return false;
 }
 
@@ -710,7 +1126,8 @@ ipcMain.handle("backup-records-before-import", () => {
     `records-before-import-${stamp}.json`
   );
 
-  fs.copyFileSync(accountsFile, backupPath);
+  const store=loadAccountStore();
+  writeJsonAtomic(backupPath,{...store,accounts:store.accounts.map(({config,syncState,...account})=>account)});
   return backupPath;
 });
 
@@ -770,13 +1187,28 @@ ipcMain.handle("import-manual-records", async () => {
   return JSON.parse(raw);
 });
 
-app.whenReady().then(() => {
+const hasInstanceLock=typeof app.requestSingleInstanceLock!=="function" || app.requestSingleInstanceLock();
+if(!hasInstanceLock) app.quit();
+if(hasInstanceLock) app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
 
-  initDataPaths();
-  ensureDataFile();
+  try {
+    initDataPaths();
+    ensureDataFile();
+    createWindow();
+  } catch(error) {
+    dialog.showErrorBox("GF2GT 資料載入失敗",error.message);
+    app.quit();
+  }
+});
 
-  createWindow();
+app.on("second-instance", () => {
+  const win = BrowserWindow.getAllWindows()[0];
+  if (win) {
+    if (win.isMinimized()) win.restore();
+    win.show();
+    win.focus();
+  }
 });
 
 app.on("window-all-closed", () => {

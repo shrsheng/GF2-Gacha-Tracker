@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const html = fs.readFileSync("src/index.html", "utf8");
 const css = fs.readFileSync("src/style.css", "utf8");
 const renderer = fs.readFileSync("src/renderer.js", "utf8");
+const resolver = fs.readFileSync("src/pool-resolver.js", "utf8");
 const outfitPoolMap = JSON.parse(fs.readFileSync("outfitPoolMap.json", "utf8"));
 
 assert.equal((html.match(/data-analysis-category=/g) || []).length, 4,
@@ -21,7 +22,7 @@ assert.match(html, /id="advancedAnalysisDetails"/);
 assert.doesNotMatch(html, /id="analysisSampleInfo"/,
   "卡池選擇列不得重複顯示菁英數與總抽數");
 assert.match(html, /id="recruitmentCompositionChart"/,
-  "進階分析左側必須提供招募結果圓餅圖");
+  "進階分析左側必須提供招募結果比例長條圖");
 assert.match(html, /id="pullDistributionChart"/);
 assert.equal((html.match(/data-distribution-view=/g) || []).length, 2,
   "抽數分布必須可切換菁英出貨與 UP 取得成本");
@@ -42,7 +43,7 @@ assert.match(renderer, /normalizedType\.includes\("weapon"\)/,
 assert.match(renderer, /limited: \["定向採購", "軍備提升"\]/);
 assert.match(renderer, /standard: \["常規採購", "新手採購"\]/);
 assert.match(renderer, /special: \["新裝採購", "神秘箱"\]/);
-assert.match(renderer, /missing:\$\{createRecordId\(record\)\}:\$\{index\}/,
+assert.match(resolver, /\["missing", region, recordType\(record\), record\.id/,
   "缺少 pool_id 的紀錄必須使用逐筆唯一分組鍵");
 assert.match(renderer, /getCompletedUpDetails\(poolName\)/);
 assert.match(renderer, /\["常規採購", "新手採購"\]\.includes\(poolName\)/);
@@ -60,10 +61,12 @@ assert.match(renderer, /displayEvents\.map\(timelineButton\)/,
 assert.doesNotMatch(renderer, /event\.time \|\| "日期未知"\}\) · POOL/,
   "詳細時間軸不應顯示無助於閱讀的 pool_id");
 assert.match(renderer, /compositionDefinitions/);
-assert.match(renderer, /class="composition-segment"/,
-  "圓餅圖必須使用可獨立互動的 SVG 分區");
-assert.match(renderer, /segment\.dataset\.count/,
-  "滑鼠移入圓餅分區時必須顯示數量");
+assert.match(renderer, /class="composition-row"/,
+  "招募結果必須使用可獨立互動的比例長條");
+assert.match(renderer, /row\.dataset\.count/,
+  "滑鼠移入比例長條時必須顯示數量");
+assert.match(renderer, /class="distribution-summary"/);
+assert.match(renderer, /class="distribution-insight"/);
 assert.match(renderer, /菁英人形/);
 assert.match(renderer, /紫色武器/);
 assert.match(renderer, /distributionValues = recruitmentAnalysisState\.distributionView === "up"/,
@@ -74,12 +77,12 @@ assert.match(renderer, /const upDistributionRanges = Array\.from\(\{ length: 8 \
   "UP 取得成本必須以每 20 抽一組呈現至 160 抽");
 assert.doesNotMatch(renderer, /label: "81\+"/,
   "菁英 80 抽必保底，不得顯示 81+ 區間");
-assert.match(renderer, /definition\?\.displayName/,
+assert.match(renderer, /const periodName = getRecordPoolName\(group\.records\[0\]\)/,
   "各期卡池履歷必須優先顯示正式卡池名稱");
 assert.doesNotMatch(renderer, /POOL \/\/ \$\{escapeHtml\(group\.poolId\)\}/,
   "各期卡池履歷不得向使用者顯示 pool_id");
-assert.match(renderer, /noUpMechanic \? "is-neutral" : event\.isOffRate \? "is-off" : "is-up"/,
-  "長條圖必須區分無 UP、歪與命中三種狀態");
+assert.match(renderer, /event\.upStatus === "up" \? "is-up" : event\.upStatus === "off" \? "is-off" : "is-neutral"/,
+  "長條圖必須區分未知或無 UP、歪與命中狀態");
 assert.match(renderer, /const isolateByPool = poolName\.startsWith\("自選"\)/,
   "自選池出貨間隔必須依 pool_id 獨立計算");
 assert.match(renderer, /countByPool\.set\(poolKey, 0\)/,
@@ -120,9 +123,9 @@ assert.match(css, /\.elite-bar-event \{[^}]*min-height: 60px/,
   "時間條與文字必須保持足夠高度");
 assert.match(css, /\.elite-bar-event\.is-weapon \.elite-bar-avatar img \{[^}]*brightness\(1\.18\)/,
   "深色武器圖片必須提升辨識度");
-assert.match(css, /\.composition-donut/);
-assert.match(css, /\.composition-segment:hover/,
-  "圓餅分區必須支援滑鼠凸顯");
+assert.match(css, /\.composition-bar-track/);
+assert.match(css, /\.composition-row:hover/,
+  "比例長條必須支援滑鼠凸顯");
 assert.match(css, /\.composition-tooltip/);
 assert.match(css, /\.distribution-view-tabs/);
 assert.match(css, /\.pull-distribution-chart/);
@@ -153,4 +156,19 @@ assert.match(css, /@media \(max-width: 900px\)/);
 assert.doesNotMatch(html + renderer + fs.readFileSync("src/progress-v12.js", "utf8"), /完成區間|UP 區間|取得區間|區間抽數/,
   "使用者介面不應再以區間描述 UP 取得成本");
 
+assert.match(html, /id="eliteTimelineScale"/, "時間軸應提供共同抽數刻度");
+assert.match(renderer, /largestInterval = history\.reduce/, "時間軸尺度必須依完整卡池歷史，避免切換篩選時改變");
+assert.match(renderer, /Math\.max\(0, Math\.min\(100, event\.count \/ barScaleMax \* 100\)\)/, "時間軸長度必須忠實反映抽數");
+assert.match(renderer, /height = item\.count \/ axisMax \* 100/, "分布柱高應使用共同縱軸比例");
+assert.match(renderer, /class="distribution-y-axis"/, "分布圖必須明確標示出貨次數");
+assert.match(renderer, /data-range="\\?\$\{item\.label\}"/, "每組抽數範圍必須可獨立查看");
+assert.match(css, /img\[data-art-name\].*object-view-box/, "應使用原圖的可見範圍改善美術呈現");
+assert.match(renderer, /renderVisualArt\(/, "角色與武器圖片應共用缺圖處理");
+
+assert.match(css,/--portrait-avatar: 72px/);
+assert.match(css,/--portrait-rows: 3/);
+assert.doesNotMatch(html + renderer + fs.readFileSync("src/progress-v12.js", "utf8"),/依紀錄/,
+  "移除容易混淆的提示文字，保留統計核心的可信度欄位");
+assert.match(css,/\.elite-avatar::after \{[^}]*border: 3px solid var\(--portrait-ring\)/);
+assert.doesNotMatch(renderer,/（推定）|次推定/);
 console.log("recruitment analysis UI tests passed");

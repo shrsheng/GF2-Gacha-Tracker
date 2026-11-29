@@ -9,7 +9,7 @@ const recordsPage = html.match(/<section id="recordsPage"[\s\S]*?<\/section>/)?.
 assert.doesNotMatch(recordsPage, /<h2>資料中心<\/h2>/, "資料中心內容區不得重複頂部頁面標題");
 assert.match(html, /搜尋人形、武器或卡池名稱/);
 assert.match(css, /\.page-heading p\{font-size:13px\}/, "頁面副標應提高可讀性");
-assert.match(css, /\.data-action-grid small\{font-size:11px/, "資料中心操作說明不可過小");
+assert.match(css, /\.data-action-grid small \{ font-size: 12px/, "資料中心操作說明不可過小");
 
 assert.match(html, /class="kpi-grid"/);
 assert.match(html, /assets\/logos\/GF2GT_02_Ash_Hood\.png/);
@@ -50,8 +50,8 @@ assert.match(css, /container: appmain \/ inline-size/);
 assert.match(css, /scroll-snap-type: x mandatory/);
 assert.match(css, /--visible-cards: 3/);
 assert.match(css, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
-assert.match(css, /#overviewPage \.kpi-card:nth-child\(4\) \.metric-info::after/);
-assert.match(css, /font: 12px\/1\.6 "Microsoft JhengHei"/,
+assert.match(css, /\.metric-info-tooltip \{ position: fixed/);
+assert.match(css, /font: 13px\/1\.6 "Microsoft JhengHei"/,
   "資訊提示文字必須提高至可閱讀字級");
 assert.match(css, /\.overview-custom-panel/);
 assert.match(css, /\.overview-custom-chevron/);

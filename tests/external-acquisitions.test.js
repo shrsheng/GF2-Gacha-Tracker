@@ -27,10 +27,34 @@ assert.match(html, /<select id="externalItemName" required>/, "名稱必須使�
 assert.match(renderer, /saveExternalAcquisitions/);
 assert.match(renderer, /parsedData\?\.externalAcquisitions/);
 
-assert.match(progress, /ownedCount=stat\.upCount\+externalCount/, "持有進度應合併正式 UP 與額外取得");
+assert.match(progress, /ownedCount=recordedCount\+externalCount/, "持有進度應合併所有正式取得與額外取得");
 assert.match(progress, /completed:character\.ownedCount>=7&&signature\.ownedCount>=1/);
 assert.match(progress, /sixSix:character\.ownedCount>=7&&signature\.ownedCount>=6/);
 assert.match(progress, /function metricValuesV12\(item\)\{const completedCost=item\.acquisitionPulls/, "統計分母仍須使用正式抽卡成本");
 assert.doesNotMatch(renderer, /records\.push\([^)]*external/i, "額外取得不得寫入原始抽卡紀錄");
 
 console.log("external acquisitions isolation tests passed");
+
+
+// The actual import merge must remain idempotent for old backups without IDs.
+const vm = require("node:vm");
+const context = vm.createContext({window:{}, console,
+  itemMap: require("../itemMap.json"),
+  signatureMap: require("../signatureMap.json"),
+  characterArtMap: require("../characterArtMap.json"),
+  weaponArtMap: require("../weaponArtMap.json"),
+  records: [], externalAcquisitions: [], externalSourceLabels:{event_gift:"活動贈送",other:"其他"}});
+vm.runInContext(renderer.slice(renderer.indexOf("function getExternalItemNames("), renderer.indexOf("function refreshExternalItemOptions(")),context);
+const run = code => vm.runInContext(code,context);
+assert.ok(run('getExternalItemNames("weapon").includes("妙爾尼爾")'));
+assert.ok(run('!getExternalItemNames("character").includes("洛塔")'));
+assert.ok(run('!getExternalItemNames("character").includes("火控演化禮盒")'));
+assert.ok(run('!getExternalItemNames("character",[{source:"定向採購",itemId:"1041",name:"洛塔",rarity:"橙色"}]).includes("洛塔")'));
+assert.ok(run('!getExternalItemNames("character",[{source:"定向採購",itemId:"1067",name:"錯誤名稱",rarity:"橙色"}]).includes("錯誤名稱")'));
+context.entry={itemType:"character",itemName:"海倫",quantity:2,sourceType:"event_gift",acquiredAt:"2026-11-29"};
+assert.equal(run("mergeImportedExternalAcquisitions([entry],[]).added"),1);
+run("externalAcquisitions=mergeImportedExternalAcquisitions([entry],[]).entries");
+assert.equal(run("mergeImportedExternalAcquisitions([entry],[]).added"),0);
+assert.equal(run("mergeImportedExternalAcquisitions([{...entry,id:'another-acquisition'}],[]).added"),1);
+assert.equal(run("mergeImportedExternalAcquisitions([{...entry,itemName:'火控演化禮盒'}],[]).added"),0);
+console.log("Legacy ownership import deduplication and elite whitelist passed");

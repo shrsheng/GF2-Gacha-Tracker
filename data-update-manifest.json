@@ -1,7 +1,15 @@
 {
-  "version": "2026.11.21.1",
+  "version": "2026.11.28.3",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
+    {
+      "path": "poolHistory.json",
+      "sha256": "dc8db0abdfc671f0f31e5f91063d11a5eb4be7bd6fec78987e823eb75914bc0a"
+    },
+    {
+      "path": "poolMap.generated.json",
+      "sha256": "5ddb6f848a636201ce303216feefc6701c88e588bedb6bc4c8db20f1cdbe4337"
+    },
     {
       "path": "itemMap.json",
       "sha256": "2a4b8f0da9a0311db55240a44443615917aa71122dbe02bc8675581016895705"

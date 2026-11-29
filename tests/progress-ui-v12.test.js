@@ -28,6 +28,11 @@ assert.match(css,/\.combined-loadout-body \{ grid-template-columns: minmax\(150p
 assert.match(css,/#progressPage \.loadout-card-header\{min-height:150px/,"頂部角色主視覺不得被壓縮");
 assert.match(css,/\.combined-drawer-hero > img:not\(\.drawer-weapon-art\)/,"合併詳情的人形應重新置中");
 assert.match(css,/\.combined-drawer-hero \.drawer-weapon-art/,"合併詳情的專武應使用右下獨立框");
+assert.match(js,/characterDrawerClassV12\(art,item\).*combined-drawer-hero/,"人形與專武詳情應使用依立繪構圖調整的主視覺");
+assert.match(css,/\.drawer-hero\.character-drawer-hero \{[^}]*--drawer-art-row: clamp\(265px,42vh,292px\);/,"角色立繪應維持放大後的展示高度");
+assert.match(css,/\.drawer-hero\.character-drawer-hero > \.drawer-character-art \{[^}]*grid-row: 1;/);
+assert.match(css,/\.drawer-hero\.character-drawer-hero > \.drawer-weapon-art \{[^}]*grid-row: var\(--drawer-info-row\);/,"專武應依構圖維持右下角");
+assert.match(css,/\.drawer-hero\.character-drawer-hero\.has-art-footer \{[^}]*--drawer-info-row: 2;/,"寬幅立繪應保留資訊所需空間");
 assert.match(html,/<th>卡池名稱<\/th>/,"資料中心應顯示卡池名稱");
 assert.doesNotMatch(html,/<th>池 ID<\/th>/,"資料中心不得再顯示池 ID 欄名");
 assert.match(renderer,/function getRecordPoolName\(/,"資料中心應透過統一對照取得卡池名稱");

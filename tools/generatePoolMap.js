@@ -1,14 +1,13 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const protobuf = require("protobufjs/minimal");
+const { mergePools, serverKey } = require("../src/pool-resolver");
 
-function tableBody(filePath) {
-  const file = fs.readFileSync(filePath);
-  if (file.length < 4) throw new Error(`${filePath} 不是有效的資料表`);
-  const bodyOffset = 4 + file.readUInt32LE(0);
-  if (bodyOffset >= file.length) throw new Error(`${filePath} 的索引長度異常`);
-  return file.subarray(bodyOffset);
-}
+const FORMAT_FIELDS = {
+  old: {characterUp:29, weaponUp:28, allItems:[21,22]},
+  new: {characterUp:27, weaponUp:29, allItems:[22,23]}
+};
+const REGION_DIR = {"dw-cn":"", "dw-us":"us", "hao-asia":"tw", "hao-intl":"intl", "hao-jp":"jp", "hao-kr":"kr"};
 
 function decodeFields(buffer) {
   const reader = protobuf.Reader.create(buffer);
@@ -18,7 +17,11 @@ function decodeFields(buffer) {
     const field = tag >>> 3;
     const wireType = tag & 7;
     let value;
-    if (wireType === 0) value = Number(reader.uint64().toString());
+    if (wireType === 0) {
+      const raw = reader.uint64().toString();
+      const number = Number(raw);
+      value = Number.isSafeInteger(number) ? number : raw;
+    }
     else if (wireType === 2) value = Buffer.from(reader.bytes());
     else {
       reader.skipType(wireType);
@@ -29,19 +32,32 @@ function decodeFields(buffer) {
   return result;
 }
 
-function decodeRows(filePath) {
-  const reader = protobuf.Reader.create(tableBody(filePath));
+function decodeRowBody(body) {
+  const reader = protobuf.Reader.create(body);
   const rows = [];
   while (reader.pos < reader.len) {
     const tag = reader.uint32();
+    if (!(tag >>> 3)) throw new Error("無效的 Protobuf 標籤");
     if ((tag >>> 3) === 1 && (tag & 7) === 2) rows.push(decodeFields(reader.bytes()));
     else reader.skipType(tag & 7);
   }
+  if (!rows.length || rows.some(row => row[1]?.[0] == null)) throw new Error("資料表缺少有效列");
   return rows;
 }
 
+function decodeRows(filePath, containerFormat = "auto") {
+  const file = fs.readFileSync(filePath);
+  const offset = file.length >= 4 ? 4 + file.readUInt32LE(0) : -1;
+  if (containerFormat !== "raw" && offset >= 4 && offset < file.length) {
+    try { return decodeRowBody(file.subarray(offset)); }
+    catch (error) { if (containerFormat === "indexed") throw error; }
+  }
+  if (containerFormat === "indexed") throw new Error(`${filePath} 的索引長度異常`);
+  return decodeRowBody(file);
+}
+
 function nestedVarint(buffer) {
-  return Buffer.isBuffer(buffer) ? decodeFields(buffer)?.[1]?.[0] ?? null : null;
+  return Buffer.isBuffer(buffer) ? decodeFields(buffer)?.[1]?.[0] ?? null : buffer ?? null;
 }
 
 function text(value) {
@@ -56,10 +72,37 @@ function parseRarityItems(value, itemMap) {
   const result = {};
   for (const part of text(value).split(",")) {
     const [rarity, ...ids] = part.split(":");
-    if (!rarity || !ids.length) continue;
-    result[rarity] = ids.map(id => ({ id, name: itemMap.get(id)?.name || null })).filter(item => item.id);
+    if (!/^[1-5]$/.test(rarity) || !ids.length || ids.some(id => !/^\d+$/.test(id))) continue;
+    (result[rarity] ||= []).push(...ids.map(id => ({id,name:itemMap.get(id)?.name || null})));
   }
   return result;
+}
+
+function detectGachaFormat(rows, itemMap, requested = "auto") {
+  if (requested !== "auto") {
+    if (!FORMAT_FIELDS[requested]) throw new Error("格式必須為 auto、old 或 new");
+    return requested;
+  }
+  const scores = Object.entries(FORMAT_FIELDS).map(([format, fields]) => {
+    let score = 0;
+    for (const row of rows) {
+      const type = Number(row[4]?.[0]);
+      if (![3,4].includes(type)) continue;
+      const field = type === 3 ? fields.characterUp : fields.weaponUp;
+      const expected = type === 3 ? "Character" : "Weapon";
+      const featured = parseRarityItems(row[field]?.[0], itemMap)[5] || [];
+      for (const item of featured) {
+        const kind = itemMap.get(item.id)?.kind;
+        if (kind === expected) score += 2;
+        else if (kind === "Character" || kind === "Weapon") score -= 3;
+      }
+    }
+    return {format,score};
+  }).sort((a,b)=>b.score-a.score);
+  if (scores[0].score <= 0 || scores[0].score === scores[1].score) {
+    throw new Error("無法自動識別 GachaData 新舊格式，請指定 old 或 new");
+  }
+  return scores[0].format;
 }
 
 function stageNumber(asset) {
@@ -67,7 +110,7 @@ function stageNumber(asset) {
 }
 
 function packedVarints(buffer) {
-  if (!Buffer.isBuffer(buffer)) return [];
+  if (!Buffer.isBuffer(buffer)) return buffer == null ? [] : [buffer];
   const reader = protobuf.Reader.create(buffer);
   const values = [];
   while (reader.pos < reader.len) values.push(reader.uint32());
@@ -79,13 +122,22 @@ function csvCell(value) {
   return `"${String(source).replaceAll('"', '""')}"`;
 }
 
-function generate(dataDir) {
+function generate(dataDir, server = "", languageTable = "LangPackageTableZhtcData.bytes", requestedFormat = "auto", containerFormat = "auto") {
+  const region = server ? serverKey(server) : null;
+  if (server && !region) throw new Error("請使用 dw-cn、dw-us、hao-asia、hao-intl、hao-jp 或 hao-kr");
+  const regionalDir = region ? path.join(dataDir,REGION_DIR[region]) : dataDir;
+  if (region && REGION_DIR[region] && !fs.existsSync(path.join(regionalDir,"GachaData.bytes")) &&
+      Object.values(REGION_DIR).filter(Boolean).some(dir=>fs.existsSync(path.join(dataDir,dir,"GachaData.bytes")))) {
+    throw new Error(`資料表根目錄缺少 ${region} 的 ${REGION_DIR[region]} 子目錄`);
+  }
+  const tableDir = fs.existsSync(path.join(regionalDir,"GachaData.bytes")) ? regionalDir : dataDir;
+  const dataPath = name => fs.existsSync(path.join(tableDir,name)) ? path.join(tableDir,name) : path.join(dataDir,name);
   const lang = new Map(
-    decodeRows(path.join(dataDir, "LangPackageTableZhtcData.bytes"))
+    decodeRows(dataPath(languageTable),containerFormat)
       .map(row => [row[1]?.[0], text(row[2]?.[0])])
   );
   const itemMap = new Map(
-    decodeRows(path.join(dataDir, "ItemData.bytes")).map(row => [
+    decodeRows(dataPath("ItemData.bytes"),containerFormat).map(row => [
       String(row[1]?.[0]),
       {
         name: lang.get(nestedVarint(row[2]?.[0])) || text(row[5]?.[0]) || null,
@@ -95,8 +147,9 @@ function generate(dataDir) {
       }
     ])
   );
+  const clothesFile = dataPath("GachaClothesData.bytes");
   const clothes = new Map(
-    decodeRows(path.join(dataDir, "GachaClothesData.bytes")).map(row => [
+    (fs.existsSync(clothesFile) ? decodeRows(clothesFile,containerFormat) : []).map(row => [
       String(row[1]?.[0]),
       {
         name: lang.get(nestedVarint(row[2]?.[0])) || null,
@@ -118,14 +171,18 @@ function generate(dataDir) {
     9: "新裝採購"
   };
 
-  const pools = decodeRows(path.join(dataDir, "GachaData.bytes")).map(row => {
+  const rows = decodeRows(path.join(tableDir,"GachaData.bytes"),containerFormat);
+  const tableFormat = detectGachaFormat(rows,itemMap,requestedFormat);
+  const fields = FORMAT_FIELDS[tableFormat];
+  const pools = rows.map(row => {
     const poolId = String(row[1]?.[0] ?? "");
-    const poolType = row[4]?.[0] ?? null;
+    const poolType = Number(row[4]?.[0] ?? 0) || null;
     const categoryName = lang.get(nestedVarint(row[9]?.[0])) || typeNames[poolType] || `未知類型 ${poolType}`;
-    const characterRateUp = parseRarityItems(row[27]?.[0], itemMap);
-    const weaponRateUp = parseRarityItems(row[29]?.[0], itemMap);
+    const characterRateUp = parseRarityItems(row[fields.characterUp]?.[0], itemMap);
+    const weaponRateUp = parseRarityItems(row[fields.weaponUp]?.[0], itemMap);
     const clothesInfo = clothes.get(poolId);
-    const directFeaturedId = text(row[30]?.[0]) || clothesInfo?.featuredItemId || "";
+    const directValue = text(row[30]?.[0]);
+    const directFeaturedId = (tableFormat === "new" && /^\d+$/.test(directValue) ? directValue : "") || clothesInfo?.featuredItemId || "";
     const directFeatured = directFeaturedId ? itemMap.get(directFeaturedId) : null;
     const featuredFiveStar = [
       ...(characterRateUp[5] || []),
@@ -136,7 +193,7 @@ function generate(dataDir) {
     ];
     const featuredFourStar = [...(characterRateUp[4] || []), ...(weaponRateUp[4] || [])];
     const featuredNames = featuredFiveStar.map(item => item.name).filter(Boolean);
-    const selectionCandidates = packedVarints(row[36]?.[0]).map(id => ({
+    const selectionCandidates = (row[36] || []).flatMap(packedVarints).map(id => ({
       id: String(id),
       name: itemMap.get(String(id))?.name || null
     }));
@@ -144,16 +201,22 @@ function generate(dataDir) {
     const phase = stageNumber(row[35]?.[0]);
     let displayName = clothesInfo?.name || categoryName;
     if (!clothesInfo && [3, 4].includes(poolType) && featuredNames.length) displayName = `${categoryName}｜${featuredNames.join("／")}`;
-    else if ([6, 7].includes(poolType) && phase) displayName = `${typeNames[poolType]}｜第 ${phase} 期`;
 
     return {
       poolId,
       poolType,
+      ...(region ? {server:region} : {}),
+      sources: ["GachaData.bytes"],
+      verificationStatus: region ? "regional-table" : "table-region-unspecified",
+      tableFormat,
+      allItemFields: Object.fromEntries(fields.allItems.map(field => [field,(row[field] || []).map(text)])),
       categoryName: typeNames[poolType] || categoryName,
       sourceTitle: categoryName,
       displayName,
       startDate: isoDate(row[7]?.[0]),
       endDate: isoDate(row[8]?.[0]),
+      startTimestamp: Number(row[7]?.[0]) || null,
+      endTimestamp: Number(row[8]?.[0]) || null,
       featuredFiveStar,
       featuredFourStar,
       featuredItemId: directFeaturedId || null,
@@ -171,23 +234,29 @@ function generate(dataDir) {
 
   return {
     schemaVersion: 1,
+    tableFormat,
+    ...(region ? {sourceServer:region}:{}),
     generatedAt: new Date().toISOString(),
-    source: "GachaData.bytes + GachaClothesData.bytes + ItemData.bytes + LangPackageTableZhtcData.bytes",
+    source: `GachaData.bytes + GachaClothesData.bytes + ItemData.bytes + ${languageTable}`,
     poolTypeNames: typeNames,
     poolCount: pools.length,
     pools
   };
 }
 
-const [dataDir, jsonOutput = "poolMap.generated.json", csvOutput = "poolMap.generated.csv"] = process.argv.slice(2);
+function runCli() {
+const [dataDir, jsonOutput = "poolMap.generated.json", csvOutput = "poolMap.generated.csv", server = "", languageTable = "LangPackageTableZhtcData.bytes", format = "auto", containerFormat = "auto"] = process.argv.slice(2);
 if (!dataDir) {
-  console.error("用法：node tools/generatePoolMap.js <資料表目錄> [JSON 輸出] [CSV 輸出]");
+  console.error("用法：node tools/generatePoolMap.js <資料表目錄> [JSON 輸出] [CSV 輸出] [伺服器] [語系表檔名] [auto|old|new] [auto|indexed|raw]");
   process.exit(1);
 }
 
-const result = generate(path.resolve(dataDir));
+const generated = generate(path.resolve(dataDir), server, languageTable, format, containerFormat);
+const existing = fs.existsSync(jsonOutput) ? JSON.parse(fs.readFileSync(jsonOutput, "utf8")) : {pools: []};
+const result = {...generated, ...mergePools(existing, generated)};
 fs.writeFileSync(jsonOutput, `${JSON.stringify(result, null, 2)}\n`, "utf8");
-const headers = ["pool_id", "pool_type", "卡池分類", "顯示名稱", "開始日期", "結束日期", "五星UP", "四星UP", "主視覺資源"];
+const headers = ["pool_id", "pool_type", "卡池分類", "顯示名稱", "開始日期", "結束日期", "五星UP", "四星UP", "主視覺資源",
+  "伺服器", "開始Unix時間戳", "結束Unix時間戳", "Table格式", "驗證狀態"];
 const csvRows = result.pools.map(pool => [
   pool.poolId,
   pool.poolType,
@@ -195,9 +264,18 @@ const csvRows = result.pools.map(pool => [
   pool.displayName,
   pool.startDate,
   pool.endDate,
-  pool.featuredFiveStar.map(item => item.name || item.id),
-  pool.featuredFourStar.map(item => item.name || item.id),
-  pool.bannerAsset
+  (pool.featuredFiveStar || []).map(item => item.name || item.id),
+  (pool.featuredFourStar || []).map(item => item.name || item.id),
+  pool.bannerAsset,
+  pool.server,
+  pool.startTimestamp,
+  pool.endTimestamp,
+  pool.tableFormat,
+  pool.verificationStatus
 ].map(csvCell).join(","));
 fs.writeFileSync(csvOutput, `\uFEFF${headers.map(csvCell).join(",")}\n${csvRows.join("\n")}\n`, "utf8");
 console.log(`卡池對照表完成：${result.poolCount} 筆 → ${jsonOutput}、${csvOutput}`);
+}
+
+if (require.main === module) runCli();
+module.exports = {generate,decodeRows,detectGachaFormat,parseRarityItems,FORMAT_FIELDS,REGION_DIR};
