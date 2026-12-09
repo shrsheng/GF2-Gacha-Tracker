@@ -1,7 +1,23 @@
 {
   "source": "https://gf2.pde.tw/roleinfo/?role=55",
   "generatedAt": "2026-11-18T07:55:00.000Z",
+  "catalogPreviews": {
+    "莉絲貝特": {
+      "path": "../assets/catalog/previews/cn-lisbeth.webp",
+      "source": "https://www.taptap.cn/moment/878693230151991992"
+    },
+    "江小愛": {
+      "path": "../assets/catalog/previews/cn-jiang-xiaoai.webp",
+      "source": "https://www.taptap.cn/moment/878358068767754191"
+    }
+  },
   "roles": {
+    "卡蘿": {
+      "illustration": "../assets/roles/illustrations/cn-1089.webp",
+      "display": "../assets/roles/displays/cn-1089.webp",
+      "officialId": 1089,
+      "head": "../assets/roles/heads/1089.png"
+    },
     "伊格蕾塔": {
       "illustration": "../assets/roles/illustrations/cn-1081.webp",
       "display": "../assets/roles/displays/cn-1081.webp",
@@ -427,5 +443,1715 @@
   "sources": [
     "https://gf2.pde.tw/roleinfo/",
     "https://gf2.sunborngame.com/main/roleInfo"
-  ]
+  ],
+  "profiles": {
+    "checkedOn": "2026-11-29",
+    "squadSource": "https://iopwiki.com/wiki/Crew_Deck",
+    "professions": {
+      "bulwark": {
+        "name": "防衛",
+        "icon": "../assets/roles/professions/GFL2_Icon_Bulwark.png"
+      },
+      "sentinel": {
+        "name": "火力",
+        "icon": "../assets/roles/professions/GFL2_Icon_Sentinel.png"
+      },
+      "support": {
+        "name": "支援",
+        "icon": "../assets/roles/professions/GFL2_Icon_Support.png"
+      },
+      "vanguard": {
+        "name": "尖兵",
+        "icon": "../assets/roles/professions/GFL2_Icon_Vanguard.png"
+      }
+    },
+    "teams": {
+      "elmo-combined": {
+        "name": "艾莫號·綜合梯隊",
+        "logo": "../assets/roles/squads/GFL2_Team_Elmo_Combined_Echelon.png",
+        "inset": "inset(17.1875% 0.0000% 15.8203% 0.0000%)"
+      },
+      "elmo-groza": {
+        "name": "艾莫號·閃電小隊",
+        "logo": "../assets/roles/squads/GFL2_Team_Groza.png",
+        "inset": "inset(19.5312% 0.0000% 17.1875% 0.0000%)"
+      },
+      "elmo-third": {
+        "name": "艾莫號·三代人形小隊",
+        "logo": "../assets/roles/squads/GFL2_Team_3RD.png",
+        "inset": "inset(20.8984% 12.5000% 20.3125% 10.9375%)"
+      },
+      "elmo-sangvis": {
+        "name": "艾莫號·鐵血工造梯隊",
+        "logo": "../assets/roles/squads/Sangvis_Ferri_Logo_EN.png",
+        "inset": "inset(0.0000% 0.0000% 0.0000% 2.8409%)"
+      },
+      "elmo-sparkle": {
+        "name": "艾莫號·火花小隊",
+        "logo": "../assets/roles/squads/GFL2_Team_Sparkle.png",
+        "inset": "inset(25.0000% 10.9375% 25.5859% 0.0000%)"
+      },
+      "404-a": {
+        "name": "404一隊",
+        "logo": "../assets/roles/squads/GFL2_Team_404.png",
+        "inset": "inset(15.0391% 0.0000% 12.5000% 0.0000%)"
+      },
+      "404-b": {
+        "name": "404二隊",
+        "logo": "../assets/roles/squads/GFL2_Team_404_B.png",
+        "inset": "inset(14.8438% 14.8438% 12.3047% 0.0000%)"
+      },
+      "404-hq": {
+        "name": "H.I.D.E.404",
+        "logo": "../assets/roles/squads/GFL2_Team_404.png",
+        "inset": "inset(15.0391% 0.0000% 12.5000% 0.0000%)"
+      },
+      "defy": {
+        "name": "忤逆小隊",
+        "logo": "../assets/roles/squads/GFL2_Team_DEFY.png",
+        "inset": "inset(18.7500% 19.3359% 25.7812% 19.3359%)"
+      },
+      "ar": {
+        "name": "AR小隊",
+        "logo": "../assets/roles/squads/GFL2_Team_AR.png",
+        "inset": "inset(39.8438% 0.0000% 37.5000% 0.0000%)"
+      },
+      "frostfall": {
+        "name": "霜降小隊",
+        "logo": "../assets/roles/squads/GFL2_Team_Frostfall.png",
+        "inset": "inset(11.7188% 9.3750% 2.7344% 10.9375%)"
+      },
+      "monsoon": {
+        "name": "季風小隊",
+        "logo": "../assets/roles/squads/GFL2_Team_Monsoon.png",
+        "inset": "inset(10.9375% 0.0000% 10.9375% 30.4688%)"
+      },
+      "community": {
+        "name": "人形社區",
+        "logo": "../assets/roles/squads/GFL2_Team_Doll_Community.png",
+        "inset": "inset(21.8750% 20.3125% 19.9219% 20.3125%)"
+      },
+      "zucchero": {
+        "name": "方糖咖啡館",
+        "logo": "../assets/roles/squads/GFL2_Team_Zucchero.png",
+        "inset": "inset(24.2188% 5.2734% 21.8750% 0.0000%)"
+      },
+      "pol03": {
+        "name": "POL-03治安管理部門",
+        "logo": "../assets/roles/squads/GFL2_Team_POL03.png",
+        "inset": "inset(35.9375% 0.0000% 36.1328% 7.0312%)"
+      },
+      "statesec": {
+        "name": "國安局",
+        "logo": "../assets/roles/squads/GFL2_Team_SSAOU.png",
+        "inset": "inset(4.6875% 0.0000% 2.9297% 0.0000%)"
+      },
+      "16lab": {
+        "name": "16LAB",
+        "logo": "../assets/roles/squads/GFL2_Team_16LAB.png",
+        "inset": "inset(21.8750% 0.0000% 19.5312% 0.0000%)"
+      }
+    },
+    "roles": {
+      "1001": {
+        "name": "克羅麗科",
+        "profession": "vanguard",
+        "team": "elmo-groza",
+        "source": "https://iopwiki.com/wiki/Krolik",
+        "sourceName": "Krolik",
+        "sourceAffiliation": "Groza's Team"
+      },
+      "1008": {
+        "name": "納美西絲",
+        "profession": "sentinel",
+        "team": "elmo-groza",
+        "source": "https://iopwiki.com/wiki/Nemesis",
+        "sourceName": "Nemesis",
+        "sourceAffiliation": "Groza's Team"
+      },
+      "1009": {
+        "name": "寇爾芙",
+        "profession": "support",
+        "team": "elmo-groza",
+        "source": "https://iopwiki.com/wiki/Colphne",
+        "sourceName": "Colphne",
+        "sourceAffiliation": "Groza's Team"
+      },
+      "1013": {
+        "name": "萊娜",
+        "profession": "support",
+        "team": "404-hq",
+        "source": "https://iopwiki.com/wiki/Lenna",
+        "sourceName": "Lenna",
+        "sourceAffiliation": "H.I.D.E. 404",
+        "note": "H.I.D.E.404成員，現借調至非軍事力量管理局。活動層小隊徽章與404一隊共用。",
+        "supplementarySource": "https://iopwiki.com/wiki/Crew_Deck"
+      },
+      "1015": {
+        "name": "維普蕾",
+        "profession": "vanguard",
+        "team": "elmo-groza",
+        "source": "https://iopwiki.com/wiki/Vepley",
+        "sourceName": "Vepley",
+        "sourceAffiliation": "Groza's Team"
+      },
+      "1017": {
+        "name": "閃電",
+        "profession": "bulwark",
+        "team": "elmo-groza",
+        "source": "https://iopwiki.com/wiki/Groza",
+        "sourceName": "Groza",
+        "sourceAffiliation": "Groza's Team"
+      },
+      "1021": {
+        "name": "佩里緹亞",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Peritya",
+        "sourceName": "Peritya",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1022": {
+        "name": "夏克里",
+        "profession": "sentinel",
+        "team": "zucchero",
+        "source": "https://iopwiki.com/wiki/Sharkry",
+        "sourceName": "Sharkry",
+        "sourceAffiliation": "Zucchero Café"
+      },
+      "1023": {
+        "name": "杜莎妮",
+        "profession": "support",
+        "team": "community",
+        "source": "https://iopwiki.com/wiki/Dushevnaya_%28GFL2%29",
+        "sourceName": "Dushevnaya",
+        "sourceAffiliation": "Doll Community, Mangi Security (formerly)"
+      },
+      "1024": {
+        "name": "奇塔",
+        "profession": "support",
+        "team": "frostfall",
+        "source": "https://iopwiki.com/wiki/Cheeta",
+        "sourceName": "Cheeta",
+        "sourceAffiliation": "G&K \"Frostfall\" Team"
+      },
+      "1025": {
+        "name": "托洛洛",
+        "profession": "sentinel",
+        "team": "frostfall",
+        "source": "https://iopwiki.com/wiki/Tololo",
+        "sourceName": "Tololo",
+        "sourceAffiliation": "Frostfall Squad"
+      },
+      "1026": {
+        "name": "納甘",
+        "profession": "support",
+        "team": "pol03",
+        "source": "https://iopwiki.com/wiki/Nagant",
+        "sourceName": "Nagant",
+        "sourceAffiliation": "POL-03 Public Security Management Department"
+      },
+      "1027": {
+        "name": "瓊玖",
+        "profession": "sentinel",
+        "team": "frostfall",
+        "source": "https://iopwiki.com/wiki/Qiongjiu",
+        "sourceName": "Qiongjiu",
+        "sourceAffiliation": "Frostfall Squad"
+      },
+      "1028": {
+        "name": "桑朵萊希",
+        "profession": "support",
+        "team": "zucchero",
+        "source": "https://iopwiki.com/wiki/Centaureissi_%28GFL2%29",
+        "sourceName": "Centaureissi",
+        "sourceAffiliation": "Zucchero Café"
+      },
+      "1029": {
+        "name": "塞布麗娜",
+        "profession": "bulwark",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Sabrina",
+        "sourceName": "Sabrina",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1032": {
+        "name": "黛煙",
+        "profession": "vanguard",
+        "team": "monsoon",
+        "source": "https://iopwiki.com/wiki/Daiyan_%28GFL2%29",
+        "sourceName": "Daiyan",
+        "sourceAffiliation": "Monsoon Squad"
+      },
+      "1033": {
+        "name": "莫辛納甘",
+        "profession": "sentinel",
+        "team": "pol03",
+        "source": "https://iopwiki.com/wiki/Mosin-Nagant_%28GFL2%29",
+        "sourceName": "Mosin-Nagant",
+        "sourceAffiliation": "POL-03 Security Management Department"
+      },
+      "1034": {
+        "name": "瑪綺朵",
+        "profession": "sentinel",
+        "team": "zucchero",
+        "source": "https://iopwiki.com/wiki/Makiatto",
+        "sourceName": "Makiatto",
+        "sourceAffiliation": "Zucchero Café"
+      },
+      "1035": {
+        "name": "絳雨",
+        "profession": "support",
+        "team": "monsoon",
+        "source": "https://iopwiki.com/wiki/Jiangyu_%28GFL2%29",
+        "sourceName": "Jiangyu",
+        "sourceAffiliation": "Monsoon Squad"
+      },
+      "1036": {
+        "name": "科謝尼婭",
+        "profession": "support",
+        "team": "pol03",
+        "source": "https://iopwiki.com/wiki/Ksenia_%28GFL2%29",
+        "sourceName": "Ksenia",
+        "sourceAffiliation": "POL-03 Security Management Department"
+      },
+      "1037": {
+        "name": "烏爾麗德",
+        "profession": "vanguard",
+        "team": "community",
+        "source": "https://iopwiki.com/wiki/Ullrid",
+        "sourceName": "Ullrid",
+        "sourceAffiliation": "Doll Community"
+      },
+      "1038": {
+        "name": "莉塔拉",
+        "profession": "sentinel",
+        "team": "community",
+        "source": "https://iopwiki.com/wiki/Littara",
+        "sourceName": "Littara",
+        "sourceAffiliation": "Doll Community"
+      },
+      "1039": {
+        "name": "索米",
+        "profession": "support",
+        "team": "community",
+        "source": "https://iopwiki.com/wiki/Suomi_%28GFL2%29",
+        "sourceName": "Suomi",
+        "sourceAffiliation": "Doll Community"
+      },
+      "1040": {
+        "name": "波波沙",
+        "profession": "sentinel",
+        "team": "pol03",
+        "source": "https://iopwiki.com/wiki/Papasha",
+        "sourceName": "Papasha",
+        "sourceAffiliation": "POL-03 Security Management Department"
+      },
+      "1041": {
+        "name": "洛塔",
+        "profession": "sentinel",
+        "team": "community",
+        "source": "https://iopwiki.com/wiki/Lotta",
+        "sourceName": "Lotta",
+        "sourceAffiliation": "Doll Community"
+      },
+      "1042": {
+        "name": "安朵絲",
+        "profession": "bulwark",
+        "team": "404-a",
+        "source": "https://iopwiki.com/wiki/Andoris",
+        "sourceName": "Andoris",
+        "sourceAffiliation": "H.I.D.E. 404 Team A"
+      },
+      "1043": {
+        "name": "緋",
+        "profession": "vanguard",
+        "team": "monsoon",
+        "source": "https://iopwiki.com/wiki/Faye",
+        "sourceName": "Faye",
+        "sourceAffiliation": "Monsoon Squad"
+      },
+      "1044": {
+        "name": "維克托",
+        "profession": "support",
+        "team": "404-b",
+        "source": "https://iopwiki.com/wiki/Vector_%28GFL2%29",
+        "sourceName": "Vector",
+        "sourceAffiliation": "H.I.D.E. 404 Team B"
+      },
+      "1045": {
+        "name": "比悠卡",
+        "profession": "vanguard",
+        "team": "404-a",
+        "source": "https://iopwiki.com/wiki/Belka",
+        "sourceName": "Belka",
+        "sourceAffiliation": "H.I.D.E. 404 Team A"
+      },
+      "1047": {
+        "name": "春田",
+        "profession": "support",
+        "team": "zucchero",
+        "source": "https://iopwiki.com/wiki/Springfield_%28GFL2%29",
+        "sourceName": "Springfield",
+        "sourceAffiliation": "Zucchero Café"
+      },
+      "1048": {
+        "name": "秋樺",
+        "profession": "vanguard",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Qiuhua",
+        "sourceName": "Qiuhua",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1049": {
+        "name": "哈卜茜",
+        "profession": "vanguard",
+        "team": "404-b",
+        "source": "https://iopwiki.com/wiki/Harpsy",
+        "sourceName": "Harpsy",
+        "sourceAffiliation": "H.I.D.E. 404 Team B"
+      },
+      "1050": {
+        "name": "朝暉",
+        "profession": "vanguard",
+        "team": "monsoon",
+        "source": "https://iopwiki.com/wiki/Zhaohui",
+        "sourceName": "Zhaohui",
+        "sourceAffiliation": "Monsoon Squad"
+      },
+      "1051": {
+        "name": "米什緹",
+        "profession": "support",
+        "team": "404-a",
+        "source": "https://iopwiki.com/wiki/Mechty",
+        "sourceName": "Mechty",
+        "sourceAffiliation": "H.I.D.E. 404 Team A"
+      },
+      "1052": {
+        "name": "可露凱",
+        "profession": "sentinel",
+        "team": "404-a",
+        "source": "https://iopwiki.com/wiki/Klukai",
+        "sourceName": "Klukai",
+        "sourceAffiliation": "H.I.D.E. 404 Team A"
+      },
+      "1053": {
+        "name": "佩莉",
+        "profession": "bulwark",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Peri",
+        "sourceName": "Peri",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1054": {
+        "name": "幼熙",
+        "profession": "support",
+        "team": "elmo-sparkle",
+        "source": "https://iopwiki.com/wiki/Yoohee",
+        "sourceName": "Yoohee",
+        "sourceAffiliation": "Elmo - Sparkle Squad",
+        "supplementarySource": "https://wiki.biligame.com/gf2/幼熙"
+      },
+      "1055": {
+        "name": "妮基塔",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Nikketa",
+        "sourceName": "Nikketa",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1056": {
+        "name": "萊婭",
+        "profession": "sentinel",
+        "team": "404-hq",
+        "source": "https://iopwiki.com/wiki/Leva",
+        "sourceName": "Leva",
+        "sourceAffiliation": "H.I.D.E. 404",
+        "note": "H.I.D.E.404成員，現借調至非軍事力量管理局。活動層小隊徽章與404一隊共用。",
+        "supplementarySource": "https://iopwiki.com/wiki/Crew_Deck"
+      },
+      "1057": {
+        "name": "洛貝拉",
+        "profession": "sentinel",
+        "team": "ar",
+        "source": "https://iopwiki.com/wiki/Robella",
+        "sourceName": "Robella",
+        "sourceAffiliation": "AR Team"
+      },
+      "1058": {
+        "name": "萊妮",
+        "profession": "sentinel",
+        "team": "16lab",
+        "source": "https://iopwiki.com/wiki/Lainie",
+        "sourceName": "Lainie",
+        "sourceAffiliation": "16LAB"
+      },
+      "1059": {
+        "name": "琳德",
+        "profession": "sentinel",
+        "team": "frostfall",
+        "source": "https://iopwiki.com/wiki/Lind_%28GFL2%29",
+        "sourceName": "Lind",
+        "sourceAffiliation": "Frostfall Squad"
+      },
+      "1060": {
+        "name": "翡圖薩",
+        "profession": "sentinel",
+        "team": "community",
+        "source": "https://iopwiki.com/wiki/Phaetusa",
+        "sourceName": "Phaetusa",
+        "sourceAffiliation": "Doll Community"
+      },
+      "1061": {
+        "name": "巴希達",
+        "profession": "support",
+        "team": "community",
+        "source": "https://iopwiki.com/wiki/Balthilde",
+        "sourceName": "Balthilde",
+        "sourceAffiliation": "Doll Community"
+      },
+      "1062": {
+        "name": "路易士",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Lewis_%28GFL2%29",
+        "sourceName": "Lewis",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1063": {
+        "name": "維爾德",
+        "profession": "bulwark",
+        "team": "404-b",
+        "source": "https://iopwiki.com/wiki/Welrod",
+        "sourceName": "Welrod",
+        "sourceAffiliation": "H.I.D.E. 404 Team B"
+      },
+      "1064": {
+        "name": "芙洛倫",
+        "profession": "support",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Florence_%28GFL2%29",
+        "sourceName": "Florence",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1065": {
+        "name": "埃芙",
+        "profession": "support",
+        "team": "defy",
+        "source": "https://iopwiki.com/wiki/Alva",
+        "sourceName": "Alva",
+        "sourceAffiliation": "Task Force DEFY"
+      },
+      "1066": {
+        "name": "威瑪西娜",
+        "profession": "sentinel",
+        "team": "defy",
+        "source": "https://iopwiki.com/wiki/Voymastina",
+        "sourceName": "Voymastina",
+        "sourceAffiliation": "Task Force DEFY"
+      },
+      "1067": {
+        "name": "海倫",
+        "profession": "bulwark",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Helen",
+        "sourceName": "Helen",
+        "sourceAffiliation": "Elmo - Combined Echelon, Mangi Security (formerly)"
+      },
+      "1068": {
+        "name": "櫻花",
+        "profession": "vanguard",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Sakura_%28GFL2%29",
+        "sourceName": "Sakura",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1069": {
+        "name": "羅蕾萊",
+        "profession": "support",
+        "team": "statesec",
+        "source": "https://iopwiki.com/wiki/Loreley",
+        "sourceName": "Loreley",
+        "sourceAffiliation": "Statesec",
+        "supplementarySource": "https://wiki.biligame.com/gf2/罗蕾莱"
+      },
+      "1070": {
+        "name": "夏安",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Cheyanne",
+        "sourceName": "Cheyanne",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1071": {
+        "name": "貝絲蒂",
+        "profession": "support",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Basti",
+        "sourceName": "Basti",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1072": {
+        "name": "劉蒔",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Liushih",
+        "sourceName": "Liushih",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1073": {
+        "name": "六分儀",
+        "profession": "support",
+        "team": "elmo-third",
+        "source": "https://iopwiki.com/wiki/Sextans_ELMO",
+        "sourceName": "Sextans",
+        "sourceAffiliation": "Elmo - Third-Gen Doll Echelon"
+      },
+      "1074": {
+        "name": "OTs-14",
+        "profession": "sentinel",
+        "team": "elmo-third",
+        "source": "https://iopwiki.com/wiki/OTs-14_%28GFL2%29",
+        "sourceName": "OTs-14",
+        "sourceAffiliation": "Elmo - Third-Gen Doll Echelon"
+      },
+      "1075": {
+        "name": "納美西絲·衍光",
+        "profession": "sentinel",
+        "team": "elmo-groza",
+        "source": "https://iopwiki.com/wiki/Nemesis_Gnosis",
+        "sourceName": "Nemesis Gnosis",
+        "sourceAffiliation": "Groza's Team"
+      },
+      "1076": {
+        "name": "索普",
+        "profession": "sentinel",
+        "team": "ar",
+        "source": "https://iopwiki.com/wiki/Soppo",
+        "sourceName": "Soppo",
+        "sourceAffiliation": "AR Team"
+      },
+      "1077": {
+        "name": "米蒂爾",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Mityl",
+        "sourceName": "Mityl",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1078": {
+        "name": "芙鈴",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Faelynn",
+        "sourceName": "Faelynn",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1079": {
+        "name": "克萊妲",
+        "profession": "vanguard",
+        "team": "defy",
+        "source": "https://iopwiki.com/wiki/Koleda_%28GFL2%29",
+        "sourceName": "Koleda",
+        "sourceAffiliation": "Task Force DEFY"
+      },
+      "1080": {
+        "name": "阿斯緹亞",
+        "profession": "support",
+        "team": "ar",
+        "source": "https://iopwiki.com/wiki/Asteria",
+        "sourceName": "Asteria",
+        "sourceAffiliation": "AR Team"
+      },
+      "1081": {
+        "name": "伊格蕾塔",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Eagletta",
+        "sourceName": "Eagletta",
+        "sourceAffiliation": "Elmo - Combined Echelon"
+      },
+      "1082": {
+        "name": "希麗雅",
+        "profession": "sentinel",
+        "team": "zucchero",
+        "source": "https://iopwiki.com/wiki/Cecilia",
+        "sourceName": "Cecilia",
+        "sourceAffiliation": "Zucchero Café"
+      },
+      "1083": {
+        "name": "代理人",
+        "profession": "sentinel",
+        "team": "elmo-sangvis",
+        "source": "https://iopwiki.com/wiki/Agent_%28GFL2%29",
+        "sourceName": "Agent",
+        "sourceAffiliation": "Elmo - Sangvis Ferri Manufacturing"
+      },
+      "1084": {
+        "name": "寇爾芙·鏡刻",
+        "profession": "support",
+        "team": "elmo-groza",
+        "source": "https://iopwiki.com/wiki/Colphne_Doppelganger",
+        "sourceName": "Colphne Doppelganger",
+        "sourceAffiliation": "Groza's Team"
+      },
+      "1085": {
+        "name": "針",
+        "profession": "support",
+        "team": "elmo-third",
+        "source": "https://iopwiki.com/wiki/Igla_ELMO",
+        "sourceName": "Igla",
+        "sourceAffiliation": "Elmo - Third-Gen Doll Echelon"
+      },
+      "1088": {
+        "name": "破壞者",
+        "profession": "sentinel",
+        "team": "elmo-sangvis",
+        "source": "https://iopwiki.com/wiki/Destroyer_%28GFL2%29",
+        "sourceName": "Destroyer",
+        "sourceAffiliation": "Elmo - Sangvis Ferri Manufacturing"
+      },
+      "1089": {
+        "name": "卡蘿",
+        "profession": "sentinel",
+        "team": "elmo-combined",
+        "source": "https://iopwiki.com/wiki/Kuro_%28GFL2%29",
+        "sourceName": "Kuro",
+        "sourceAffiliation": "Elmo - Combined Echelon",
+        "supplementarySource": "https://www.taptap.cn/moment/872536722976539953"
+      }
+    }
+  },
+  "presentation": {
+    "../assets/roles/displays/000.webp": {
+      "inset": "inset(16.00% 15.45% 13.89% 0.63%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/001.webp": {
+      "inset": "inset(15.78% 19.35% 13.89% 19.47%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/002.webp": {
+      "inset": "inset(17.56% 18.72% 13.56% 17.71%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/003.webp": {
+      "inset": "inset(19.89% 21.36% 13.11% 16.08%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/004.webp": {
+      "inset": "inset(16.22% 8.04% 13.78% 8.79%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/005.webp": {
+      "inset": "inset(15.78% 14.82% 13.89% 18.97%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/006.webp": {
+      "inset": "inset(22.89% 14.07% 12.44% 9.92%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/007.webp": {
+      "inset": "inset(17.22% 20.85% 13.67% 0.00%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/008.webp": {
+      "inset": "inset(17.00% 4.40% 13.67% 10.43%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/009.webp": {
+      "inset": "inset(18.78% 18.97% 13.33% 20.85%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/010.webp": {
+      "inset": "inset(15.89% 11.31% 13.89% 18.47%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/011.webp": {
+      "inset": "inset(18.11% 20.23% 13.44% 18.59%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/012.webp": {
+      "inset": "inset(10.89% 14.70% 14.89% 18.84%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/013.webp": {
+      "inset": "inset(15.44% 16.33% 14.00% 20.60%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/014.webp": {
+      "inset": "inset(17.67% 17.96% 13.56% 25.50%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/015.webp": {
+      "inset": "inset(19.28% 1.56% 13.16% 12.11%)",
+      "size": [
+        900,
+        752
+      ]
+    },
+    "../assets/roles/displays/016.webp": {
+      "inset": "inset(17.67% 22.99% 17.56% 9.05%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/017.webp": {
+      "inset": "inset(14.84% 25.67% 14.04% 12.89%)",
+      "size": [
+        900,
+        869
+      ]
+    },
+    "../assets/roles/displays/018.webp": {
+      "inset": "inset(16.22% 13.82% 13.78% 11.93%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/019.webp": {
+      "inset": "inset(18.56% 19.60% 13.33% 21.23%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/020.webp": {
+      "inset": "inset(13.56% 7.04% 14.33% 2.01%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/021.webp": {
+      "inset": "inset(14.89% 14.32% 14.11% 10.43%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/022.webp": {
+      "inset": "inset(15.44% 16.04% 18.00% 19.68%)",
+      "size": [
+        742,
+        900
+      ]
+    },
+    "../assets/roles/displays/023.webp": {
+      "inset": "inset(20.11% 8.29% 13.00% 20.48%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/024.webp": {
+      "inset": "inset(20.00% 17.46% 13.11% 19.22%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/025.webp": {
+      "inset": "inset(15.67% 22.24% 16.22% 8.29%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/026.webp": {
+      "inset": "inset(19.33% 24.87% 13.22% 19.85%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/027.webp": {
+      "inset": "inset(16.22% 22.86% 13.78% 17.84%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/028.webp": {
+      "inset": "inset(19.44% 17.09% 13.22% 9.42%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/029.webp": {
+      "inset": "inset(18.11% 24.37% 13.44% 19.47%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/030.webp": {
+      "inset": "inset(18.00% 24.12% 13.44% 27.01%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/031.webp": {
+      "inset": "inset(19.56% 12.44% 17.56% 10.43%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/032.webp": {
+      "inset": "inset(17.00% 8.42% 13.67% 6.41%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/033.webp": {
+      "inset": "inset(18.78% 21.11% 13.33% 23.37%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/034.webp": {
+      "inset": "inset(11.56% 6.53% 17.56% 6.16%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/035.webp": {
+      "inset": "inset(15.89% 0.00% 13.89% 0.00%)",
+      "size": [
+        881,
+        900
+      ]
+    },
+    "../assets/roles/displays/036.webp": {
+      "inset": "inset(27.22% 30.15% 11.67% 24.25%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/037.webp": {
+      "inset": "inset(18.00% 17.09% 13.44% 17.21%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/038.webp": {
+      "inset": "inset(18.89% 11.43% 13.33% 23.62%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/039.webp": {
+      "inset": "inset(18.44% 12.31% 13.33% 4.90%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/040.webp": {
+      "inset": "inset(18.11% 22.11% 13.44% 25.88%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/041.webp": {
+      "inset": "inset(20.00% 13.07% 13.11% 14.57%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/042.webp": {
+      "inset": "inset(17.11% 22.84% 13.67% 12.38%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/043.webp": {
+      "inset": "inset(21.56% 26.51% 17.56% 0.00%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/044.webp": {
+      "inset": "inset(24.67% 30.40% 12.11% 19.35%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/045.webp": {
+      "inset": "inset(13.56% 15.72% 17.56% 4.67%)",
+      "size": [
+        878,
+        900
+      ]
+    },
+    "../assets/roles/displays/046.webp": {
+      "inset": "inset(21.56% 20.10% 12.78% 21.36%)",
+      "size": [
+        796,
+        900
+      ]
+    },
+    "../assets/roles/displays/047.webp": {
+      "inset": "inset(15.00% 0.00% 14.11% 12.38%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/048.webp": {
+      "inset": "inset(13.67% 0.00% 14.33% 0.72%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/049.webp": {
+      "inset": "inset(16.44% 13.58% 13.78% 24.16%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/050.webp": {
+      "inset": "inset(12.89% 29.57% 14.44% 8.89%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/051.webp": {
+      "inset": "inset(12.67% 25.84% 14.56% 22.60%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/052.webp": {
+      "inset": "inset(9.11% 12.50% 15.22% 0.60%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/053.webp": {
+      "inset": "inset(13.33% 1.68% 14.44% 2.52%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/054.webp": {
+      "inset": "inset(2.44% 6.25% 16.56% 23.08%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/055.webp": {
+      "inset": "inset(12.89% 10.10% 14.44% 19.35%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/056.webp": {
+      "inset": "inset(10.00% 8.05% 15.11% 11.42%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/cn-1063.webp": {
+      "inset": "inset(11.33% 10.58% 14.78% 17.79%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/cn-1078.webp": {
+      "inset": "inset(11.11% 19.23% 14.89% 20.19%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/cn-1079.webp": {
+      "inset": "inset(6.00% 11.06% 15.89% 17.31%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/cn-1080.webp": {
+      "inset": "inset(6.00% 9.74% 15.89% 13.10%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/cn-1081.webp": {
+      "inset": "inset(8.44% 16.83% 15.33% 19.71%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/cn-1089.webp": {
+      "inset": "inset(11.62% 28.18% 14.58% 17.55%)",
+      "size": [
+        1100,
+        981
+      ]
+    },
+    "../assets/roles/displays/manual-mityl.webp": {
+      "inset": "inset(12.56% 5.65% 14.56% 14.78%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/manual-soppo.webp": {
+      "inset": "inset(12.56% 13.10% 17.56% 0.00%)",
+      "size": [
+        832,
+        900
+      ]
+    },
+    "../assets/roles/displays/official-1082.png": {
+      "inset": "inset(10.19% 14.29% 14.94% 15.78%)",
+      "size": [
+        1071,
+        1158
+      ]
+    },
+    "../assets/roles/displays/official-1083.png": {
+      "inset": "inset(2.68% 23.34% 16.49% 19.14%)",
+      "size": [
+        1071,
+        1158
+      ]
+    },
+    "../assets/roles/displays/official-1084.png": {
+      "inset": "inset(9.59% 17.65% 15.11% 11.11%)",
+      "size": [
+        1071,
+        1158
+      ]
+    },
+    "../assets/roles/displays/official-1085.png": {
+      "inset": "inset(5.09% 7.00% 15.98% 16.99%)",
+      "size": [
+        1071,
+        1158
+      ]
+    },
+    "../assets/roles/displays/official-1088.png": {
+      "inset": "inset(12.52% 0.00% 14.51% 0.00%)",
+      "size": [
+        1298,
+        1158
+      ]
+    },
+    "../assets/roles/illustrations/000.webp": {
+      "inset": "inset(0.00% 21.46% 0.00% 23.29%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/001.webp": {
+      "inset": "inset(0.00% 0.00% 2.80% 0.00%)",
+      "size": [
+        820,
+        820
+      ]
+    },
+    "../assets/roles/illustrations/002.webp": {
+      "inset": "inset(0.73% 13.90% 1.10% 23.66%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/003.webp": {
+      "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
+      "size": [
+        628,
+        820
+      ]
+    },
+    "../assets/roles/illustrations/004.webp": {
+      "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
+      "size": [
+        801,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/005.webp": {
+      "inset": "inset(0.00% 0.35% 0.00% 0.00%)",
+      "size": [
+        577,
+        820
+      ]
+    },
+    "../assets/roles/illustrations/006.webp": {
+      "inset": "inset(0.00% 25.98% 0.00% 32.80%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/007.webp": {
+      "inset": "inset(0.00% 17.68% 0.00% 7.07%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/008.webp": {
+      "inset": "inset(0.00% 17.07% 0.00% 23.54%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/009.webp": {
+      "inset": "inset(0.00% 7.44% 0.00% 14.63%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/010.webp": {
+      "inset": "inset(0.00% 30.24% 0.00% 21.95%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/011.webp": {
+      "inset": "inset(0.00% 8.17% 0.00% 17.56%)",
+      "size": [
+        820,
+        820
+      ]
+    },
+    "../assets/roles/illustrations/012.webp": {
+      "inset": "inset(0.00% 23.17% 0.00% 23.90%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/013.webp": {
+      "inset": "inset(0.00% 27.93% 0.00% 30.00%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/014.webp": {
+      "inset": "inset(2.44% 23.90% 2.44% 16.22%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/015.webp": {
+      "inset": "inset(0.85% 2.44% 0.00% 1.10%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/016.webp": {
+      "inset": "inset(9.02% 7.68% 0.00% 1.22%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/017.webp": {
+      "inset": "inset(1.71% 27.07% 0.00% 25.85%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/018.webp": {
+      "inset": "inset(4.63% 28.29% 5.12% 25.49%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/019.webp": {
+      "inset": "inset(0.98% 17.20% 0.00% 11.83%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/020.webp": {
+      "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
+      "size": [
+        665,
+        820
+      ]
+    },
+    "../assets/roles/illustrations/021.webp": {
+      "inset": "inset(0.00% 22.44% 0.00% 22.44%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/022.webp": {
+      "inset": "inset(0.00% 18.54% 0.12% 2.07%)",
+      "size": [
+        820,
+        820
+      ]
+    },
+    "../assets/roles/illustrations/023.webp": {
+      "inset": "inset(2.07% 0.00% 3.11% 0.00%)",
+      "size": [
+        820,
+        676
+      ]
+    },
+    "../assets/roles/illustrations/024.webp": {
+      "inset": "inset(0.00% 2.20% 0.00% 8.17%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/025.webp": {
+      "inset": "inset(0.00% 21.95% 0.25% 19.76%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/026.webp": {
+      "inset": "inset(0.00% 14.63% 0.00% 17.68%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/027.webp": {
+      "inset": "inset(0.00% 3.90% 0.24% 9.15%)",
+      "size": [
+        820,
+        820
+      ]
+    },
+    "../assets/roles/illustrations/028.webp": {
+      "inset": "inset(2.48% 27.56% 0.00% 5.37%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/029.webp": {
+      "inset": "inset(5.69% 17.93% 3.34% 23.29%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/030.webp": {
+      "inset": "inset(0.00% 20.12% 0.00% 26.71%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/031.webp": {
+      "inset": "inset(1.98% 11.46% 0.12% 6.22%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/032.webp": {
+      "inset": "inset(0.00% 21.10% 0.00% 12.80%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/033.webp": {
+      "inset": "inset(1.61% 26.59% 0.00% 13.29%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/034.webp": {
+      "inset": "inset(1.61% 1.34% 0.00% 9.27%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/035.webp": {
+      "inset": "inset(2.20% 6.83% 3.66% 1.10%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/036.webp": {
+      "inset": "inset(0.74% 5.61% 0.37% 10.85%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/037.webp": {
+      "inset": "inset(0.00% 20.67% 0.00% 17.05%)",
+      "size": [
+        745,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/038.webp": {
+      "inset": "inset(0.00% 28.90% 0.00% 21.46%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/039.webp": {
+      "inset": "inset(4.39% 17.56% 2.07% 21.22%)",
+      "size": [
+        820,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/040.webp": {
+      "inset": "inset(0.00% 23.41% 0.00% 15.98%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/041.webp": {
+      "inset": "inset(0.00% 22.32% 0.00% 25.12%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/042.webp": {
+      "inset": "inset(0.12% 0.00% 0.00% 4.51%)",
+      "size": [
+        820,
+        807
+      ]
+    },
+    "../assets/roles/illustrations/043.webp": {
+      "inset": "inset(0.00% 22.80% 0.00% 31.83%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/044.webp": {
+      "inset": "inset(0.00% 28.54% 0.00% 23.78%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/045.webp": {
+      "inset": "inset(0.00% 23.78% 0.37% 26.22%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/046.webp": {
+      "inset": "inset(0.00% 23.78% 0.00% 25.24%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/047.webp": {
+      "inset": "inset(6.44% 5.49% 0.50% 3.66%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/048.webp": {
+      "inset": "inset(0.00% 23.41% 0.00% 6.95%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/049.webp": {
+      "inset": "inset(0.24% 24.30% 0.00% 16.51%)",
+      "size": [
+        745,
+        820
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/050.webp": {
+      "inset": "inset(0.00% 26.71% 0.00% 12.07%)",
+      "size": [
+        820,
+        808
+      ]
+    },
+    "../assets/roles/illustrations/051.webp": {
+      "inset": "inset(0.00% 25.73% 0.00% 23.17%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/052.webp": {
+      "inset": "inset(0.00% 9.63% 0.00% 1.95%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/053.webp": {
+      "inset": "inset(0.00% 30.61% 0.00% 16.83%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/054.webp": {
+      "inset": "inset(0.00% 9.63% 0.12% 12.80%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/055.webp": {
+      "inset": "inset(0.00% 28.17% 0.37% 29.27%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/056.webp": {
+      "inset": "inset(1.61% 24.39% 0.50% 12.93%)",
+      "size": [
+        820,
+        808
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1063.webp": {
+      "inset": "inset(0.25% 22.20% 0.25% 14.15%)",
+      "size": [
+        820,
+        807
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1078.webp": {
+      "inset": "inset(0.00% 12.44% 0.00% 5.37%)",
+      "size": [
+        820,
+        807
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1079.webp": {
+      "inset": "inset(0.00% 26.83% 0.00% 26.95%)",
+      "size": [
+        820,
+        807
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1080.webp": {
+      "inset": "inset(0.00% 28.66% 0.00% 25.00%)",
+      "size": [
+        820,
+        807
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1081.webp": {
+      "inset": "inset(0.00% 22.56% 0.00% 21.95%)",
+      "size": [
+        820,
+        807
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1089.webp": {
+      "inset": "inset(0.63% 23.30% 0.00% 22.89%)",
+      "size": [
+        970,
+        955
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/manual-mityl.webp": {
+      "inset": "inset(0.00% 20.37% 0.00% 27.44%)",
+      "size": [
+        820,
+        807
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/manual-soppo.webp": {
+      "inset": "inset(0.00% 22.44% 0.00% 16.59%)",
+      "size": [
+        820,
+        807
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/official-1082.png": {
+      "inset": "inset(0.00% 27.32% 0.00% 12.06%)",
+      "size": [
+        970,
+        955
+      ]
+    },
+    "../assets/roles/illustrations/official-1083.png": {
+      "inset": "inset(0.00% 11.34% 0.00% 1.44%)",
+      "size": [
+        970,
+        955
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/official-1084.png": {
+      "inset": "inset(0.00% 11.03% 0.00% 11.65%)",
+      "size": [
+        970,
+        955
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/official-1085.png": {
+      "inset": "inset(0.00% 18.97% 0.00% 16.08%)",
+      "size": [
+        970,
+        955
+      ]
+    },
+    "../assets/roles/illustrations/official-1088.png": {
+      "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
+      "size": [
+        970,
+        955
+      ]
+    }
+  }
 }

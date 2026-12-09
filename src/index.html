@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>少女前線2：追放 抽卡統計工具</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pool-catalog.css">
 </head>
 <body>
   <div class="app-shell">
@@ -21,6 +22,7 @@
         <button class="nav-item active" data-page-target="overviewPage"><span>▦</span>統計總覽</button>
         <button class="nav-item" data-page-target="historyPage"><span>◷</span>招募分析</button>
         <button class="nav-item" data-page-target="progressPage"><span>◎</span>人形與軍備</button>
+        <button class="nav-item" data-page-target="catalogPage"><span>▤</span>卡池圖鑑</button>
         <button class="nav-item" data-page-target="specialPage"><span>◇</span>特殊紀錄</button>
         <div class="sidebar-data-label">DATA MANAGEMENT</div>
         <button class="nav-item data-center-nav" data-page-target="recordsPage"><span>☷</span>資料中心</button>
@@ -33,22 +35,17 @@
         <div class="page-heading"><h1 id="pageTitle">統計總覽</h1><p id="pageSubtitle">帳號整體招募狀況與各卡池表現</p></div>
         <div class="top-toolbar">
           <button id="realSyncBtn" class="primary-btn">更新資料</button>
-          <button id="syncSettingBtn" class="secondary-btn">同步設定</button>
-          <div class="dropdown">
-            <button class="secondary-btn dropdown-btn" aria-expanded="false" aria-controls="importExportMenu">匯入／匯出⌄</button>
-            <div class="dropdown-content" id="importExportMenu">
+          <div class="dropdown dropdown-right">
+            <button id="moreFunctionsBtn" class="icon-btn dropdown-btn" aria-label="更多功能" aria-expanded="false" aria-controls="moreFunctionsMenu">•••<span id="updateNoticeBadge" class="update-notice-badge hidden" aria-hidden="true">!</span></button>
+            <div class="dropdown-content" id="moreFunctionsMenu">
+              <button id="syncSettingBtn">同步設定</button>
               <button id="importBtn">匯入備份／gfl2help</button>
               <button id="importManualBtn">匯入手動紀錄</button>
               <button id="exportBtn">匯出 JSON</button>
               <button id="exportManualTemplateBtn">下載手動模板</button>
-            </div>
-          </div>
-          <div class="dropdown dropdown-right">
-            <button class="icon-btn dropdown-btn" aria-label="更多功能" aria-expanded="false" aria-controls="moreFunctionsMenu">•••</button>
-            <div class="dropdown-content" id="moreFunctionsMenu">
-              <button id="updateItemMapBtn">更新資料表與美術</button>
+              <button id="updateItemMapBtn"><span id="catalogUpdateLabel">更新資料表與美術</span><span id="catalogUpdateNotice" class="menu-update-notice hidden">有新版</span></button>
               <button id="fullSyncBtn">完整同步／校驗</button>
-              <button id="checkUpdateBtn">檢查程式更新</button>
+              <button id="checkUpdateBtn">檢查程式更新<span id="appUpdateNotice" class="menu-update-notice hidden">有新版</span></button>
               <button id="clearBtn" class="danger-menu-item">清除全部紀錄</button>
             </div>
           </div>
@@ -254,6 +251,54 @@
           <div id="recruitmentSpecialAnalysis" class="hidden"><div id="embeddedAppearanceAnalysis"></div></div>
         </section>
 
+        <section id="catalogPage" class="page-section">
+          <div class="tab-bar catalog-view-tabs" role="group" aria-label="卡池圖鑑檢視">
+            <button type="button" data-catalog-view="detail" aria-controls="poolCatalogDetails" aria-pressed="false">圖鑑詳情</button>
+            <button type="button" class="active" data-catalog-view="timeline" aria-controls="poolCatalogLineups" aria-pressed="true">卡池一覽</button>
+          </div>
+          <section id="poolCatalogView" class="pool-catalog" aria-labelledby="poolCatalogTitle">
+            <header class="pc-header">
+              <div><h2 id="poolCatalogTitle">卡池圖鑑</h2><p id="poolCatalogContext"></p></div>
+              <div class="pc-segmented" role="group" aria-label="卡池時程">
+                <button type="button" class="active" data-catalog-region="intl" aria-pressed="true">國際服</button>
+                <button type="button" data-catalog-region="cn" aria-pressed="false">陸服</button>
+                <button type="button" data-catalog-region="compare" aria-pressed="false" aria-controls="poolCatalogLineups">雙服比較</button>
+              </div>
+            </header>
+            <div class="pc-toolbar">
+              <input id="poolCatalogSearch" type="search" autocomplete="off" aria-label="搜尋卡池圖鑑" placeholder="搜尋 UP 人形或武器">
+              <select id="poolCatalogTimelineKind" aria-label="池型">
+                <option value="all">全部池型</option><option value="featured">定向與軍備</option><option value="selection">自選與重逢</option>
+              </select>
+              <select id="poolCatalogDetailKind" class="hidden" aria-label="卡池類型">
+                <option value="all">全部卡池</option><option value="3">定向採購</option><option value="4">軍備提升</option><option value="6">自選人形</option><option value="7">自選武器</option>
+              </select>
+              <select id="poolCatalogComparisonKind" class="hidden" aria-label="比較範圍">
+                <option value="all">全部人形</option><option value="changes">順序調整與雙首發</option><option value="upcoming">國際服待登場</option>
+              </select>
+              <select id="poolCatalogYear" aria-label="年份"><option value="all">全部年份</option></select>
+              <select id="poolCatalogSort" aria-label="開放日期排序">
+                <option value="desc">由新到舊</option><option value="asc">由舊到新</option>
+              </select>
+            </div>
+            <div class="pc-caption">
+              <label id="poolCatalogRecordsLabel" class="hidden"><input id="poolCatalogRecordsOnly" type="checkbox">只看有抽卡紀錄</label>
+              <div id="poolCatalogComparisonMode" class="pc-segmented hidden" role="group" aria-label="雙服比較顯示方式">
+                <button type="button" class="active" data-catalog-compare-mode="chart" aria-controls="poolCatalogLineups" aria-pressed="true">時差圖</button>
+                <button type="button" data-catalog-compare-mode="table" aria-controls="poolCatalogLineups" aria-pressed="false">比較表</button>
+              </div>
+              <button type="button" id="poolCatalogClear" class="hidden">清除篩選</button>
+              <span id="poolCatalogCount" aria-live="polite"></span>
+            </div>
+            <div id="poolCatalogLineups" class="pc-lineups"></div>
+            <div id="poolCatalogDetails" class="pc-detail-layout hidden">
+              <div id="poolCatalogList" class="pc-pool-list" role="group" aria-label="卡池列表"></div>
+              <section id="poolCatalogDetail" class="pc-detail" aria-label="卡池詳情"></section>
+            </div>
+            <p id="poolCatalogNote" class="pc-note"></p>
+          </section>
+        </section>
+
         <section id="progressPage" class="page-section">
           <div class="tab-bar progress-tabs" role="tablist" aria-label="抽卡分析類型"><button class="active" data-progress-target="combinedProgressPanel">人形＋專武</button><button data-progress-target="characterProgressPanel">人形</button><button data-progress-target="weaponProgressPanel">武器</button></div>
           <div class="progress-toolbar"><label class="progress-search"><span>⌕</span><input id="progressSearchInput" type="search" aria-label="搜尋人形或武器名稱" placeholder="搜尋人形或武器名稱…" autocomplete="off"></label><label><span>排序</span><select id="progressSortSelect"></select></label><label><span>篩選</span><select id="progressFilterSelect"></select></label>
@@ -344,9 +389,8 @@
   </div>
   <script src="overview-stats.js"></script>
   <script src="pool-resolver.js"></script>
-  <script src="art-insets.generated.js"></script>
+  <script src="pool-catalog.js"></script>
   <script src="renderer.js"></script>
-  <script src="character-profiles.js"></script>
   <script src="progress-v12.js"></script>
 </body>
 </html>

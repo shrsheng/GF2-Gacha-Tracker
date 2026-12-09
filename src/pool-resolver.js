@@ -386,7 +386,7 @@
     return (map?.pools || []).find(pool=>periodId(pool)===identity || pool.periodAliases?.includes(identity)) || null;
   }
 
-  const api = {timestamp,recordType,serverKey,serverKeyFromUrl,recordServer,recordIdentity,mergeRecords,periodId,mergePools,resolve,resolveResult,key,definitionForKey,isFeatured,poolDisplayName};
+  const api = {timestamp,recordType,serverKey,serverKeyFromUrl,recordServer,recordIdentity,mergeRecords,periodId,mergePools,resolve,resolveResult,key,definitionForKey,isCandidate,isFeatured,poolDisplayName};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.gf2PoolResolver = api;
 })(typeof window === "undefined" ? globalThis : window);

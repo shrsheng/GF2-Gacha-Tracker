@@ -1,6 +1,11 @@
 {
   "version": 2,
   "itemMatchers": {
+    "31126": {
+      "name": "睡醒的人魚",
+      "featuredOutfit": "衣裝·睡醒的人魚",
+      "image": "../assets/special-recruit/pool-springfield-mermaid.png"
+    },
     "31115": {
       "name": "濯浪焦點",
       "featuredOutfit": "衣裝·濯浪焦點",

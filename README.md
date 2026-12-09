@@ -84,7 +84,7 @@ GF2 Gacha Tracker（GF2GT）將一般招募、新裝採購與神秘箱紀錄集�
 - 近期取得、總抽數、平均 UP 成本、UP 命中率及名稱排序。
 - 依取得狀態、卡池類型、抽歪紀錄、6＋1／6＋6 篩選。
 - 人形卡片顯示職業、小隊名稱與背景隊徽，支援複選小隊篩選，並保存選擇。
-- 職業與小隊資料依角色 ID 對應，來源和核對日期記錄於 `src/character-profiles.js`。
+- 職業與小隊資料依角色 ID 對應，來源和核對日期記錄於 `characterArtMap.json` 的 `profiles`。
 - 卡片顯示 UP 機率、平均 UP 抽數與命中率。
 - 角色立繪與完整武器圖片；缺圖時使用統一佔位畫面。
 - 角色展示圖及立繪使用原始圖檔，由 Electron 的原生圖片渲染依螢幕解析度縮放，保留原圖比例及展示構圖。
@@ -226,7 +226,7 @@ GF2 Gacha Tracker（GF2GT）將一般招募、新裝採購與神秘箱紀錄集�
 
 ## 更新資料表與美術
 
-「匯入／匯出 → 更新資料表與美術」可取得新物件表、卡池資料及圖片，不必重新安裝程式。
+「… → 更新資料表與美術」可取得新物件表、卡池資料及圖片，不必重新安裝程式。
 
 更新清單由 `data-update-manifest.json` 管理。程式會驗證清單版本、各檔案 SHA-256 及資料表格式，全部成功後才寫入使用者資料夾；下載中斷、格式錯誤、校驗失敗或線上版本較舊時，保留目前資料。
 
@@ -238,6 +238,7 @@ GF2 Gacha Tracker（GF2GT）將一般招募、新裝採購與神秘箱紀錄集�
 - `weaponArtMap.json`
 - `signatureMap.json`
 - `poolMap.generated.json`、`poolHistory.json`
+- `poolCatalog.json`
 - 角色、武器及特殊招募圖片
 
 卡池履歷以原始卡池名稱及開放日期區分期別，逐筆顯示菁英出貨、UP 取得成本與出貨時間。帶有 ＊ 的成本包含前期累積抽數，頂部總抽數仍為當期實際投入。
@@ -262,7 +263,7 @@ npm start
 執行自動測試：
 
 ```bash
-npm run test:overview
+npm test
 ```
 
 該測試包含歷史卡池研究約定的 T01～T16、卡池履歷 P01～P14、分頁、完整／快速同步、失敗恢復、資料一致性及舊／新 Protobuf 欄位布局合成測試。舊格式實際遊戲資料表尚待驗證。
@@ -288,12 +289,42 @@ npm run dist
 | `itemMap.json` | 道具 ID、名稱、類型及稀有度 |
 | `poolMap.generated.json` | 卡池 ID、名稱、開放日期及 UP 對照 |
 | `poolHistory.json` | 歷史候選卡池、來源原始時程、110 筆對照與驗證狀態 |
+| `poolCatalog.json` | 卡池一覽時程、已公布登場日期、雙服排程、搜尋別名及國際服常駐人形 |
 | `signatureMap.json` | 人形與專武配對 |
-| `characterArtMap.json` | 人形立繪、展示圖與頭像對照 |
-| `src/character-profiles.js` | 人形職業、小隊、隊徽及資料來源 |
-| `weaponArtMap.json` | 武器圖片對照 |
+| `characterArtMap.json` | 人形立繪、展示圖、頭像、職業、小隊、隊徽及圖片顯示參數 |
+| `weaponArtMap.json` | 武器圖片及顯示參數 |
 | `outfitPoolMap.json` | 新裝採購卡池與獎品設定 |
 | `data-update-manifest.json` | 線上資料更新清單與校驗值 |
+
+### 發布卡池時程和美術資料
+
+| 內容 | 發布格式 |
+| --- | --- |
+| 卡池時程 | 在 `poolCatalog.json` 的 `entries`／`selections` 保留歷史期別，新增或修正完整時程。日期用 `YYYY-MM-DD`。有確切時間時，`startsAt`、`endsAt` 用帶時區的 ISO 8601，`endsAt` 是卡池已結束的第一秒。 |
+| 僅公布登場日 | 國際服用 `forecastData.announcements`。陸服首發用 `forecastData.cnDebuts`，填寫 `doll`、`start`、`source`、`sourceUrl`，有官方資料再加 `weapon`、`profession`、`affiliation` 或 `weaponType`。完整期別可用後，會在畫面接替登場預告。 |
+| 圖鑑文字與人形資料 | `poolCatalog.json` 的 `aliases` 對應圖鑑搜尋別名，`forecastData.standardOnly` 記錄圖鑑需標成國際服常駐的人形。人形職業、小隊與隊徽更新到 `characterArtMap.json` 的 `profiles`，角色依官方 ID 對應。 |
+| 抽卡識別 | 取得遊戲 Table 後才更新 `itemMap.json`、`poolMap.generated.json` 等含遊戲 ID 的資料。公告可先更新圖鑑日期與 `signatureMap.json` 的名稱配對。 |
+| 美術 | 圖片放在 `assets/` 下，使用 WebP、PNG 或 JPEG，並在對應美術表填寫 `../assets/...`。正式素材繼續使用 `roles`、`weapons` 或新裝採購的圖片欄位。官宣預覽圖在 `characterArtMap.json` 或 `weaponArtMap.json` 的 `catalogPreviews` 以物件名稱為鍵，填入 `path` 與 `source`。預覽圖放在 `assets/catalog/previews/`，使用小寫英文檔名與 WebP。圖鑑優先使用正式圖。 |
+
+正式立繪、展示圖或武器圖片有增修時，安裝 Pillow 後執行 `python tools/generateArtInsets.py`，把裁切範圍與尺寸寫入兩份美術表的 `presentation`。完成資料後產生並驗證發行清單。資料版本採 `YYYY.MM.DD.N`，同日再次發布時提高末碼，與程式版本分開管理。
+
+```bash
+node tools/prepare-data-update.js --version 2026.12.10.5
+node tools/prepare-data-update.js --check
+npm test
+```
+
+把清單、資料表和新增圖片放在同一個 PR。確認後合併到 `main`，程式內的「更新資料表與美術」會依 SHA-256 下載變動檔案。時程維持在清單的 `calendar`，其他資料及美術維持在 `files`。支援卡池圖鑑與線上顯示資料的程式安裝一次後，後續例行資料更新沿用同一份清單。新增介面功能和程式邏輯改動隨新版程式發行。
+
+### 每日巡檢與人工發布
+
+GitHub Actions 在台灣時間每天 09:17 執行「卡池資料每日巡檢」，也可在 Actions 手動執行。它讀取陸服官方公告與角色頁，以及 Steam 的 HAOPLAY 台港澳繁中公告、Darkwinter 英文公告。結果按伺服器列在 `pool-data-review` 附件內。
+
+台港澳定向採購與軍備提升公告有完整時段時，巡檢會與圖鑑實際採用的時程比對。同一則公告如果改過時段，也會再次列入待確認。自選採購、Darkwinter 及只用資訊圖發布的公告，保留原始連結供人工核對。台港澳公告中的時刻以 UTC+8 比對，Darkwinter 公告保留自己的時區與來源。
+
+卡池一覽依正式開放時段顯示「即將開放」或「現正開放」。期滿後，卡池保留在歷史一覽。頁面開啟時每 30 秒重查狀態，視窗重新取得焦點時也會重查。每日巡檢會先測開放前、開放中、期滿和同日不同時段的切換。
+
+每日作業僅需讀取權限。核對後，由維護者合併資料 PR 到 `main`，玩家即可一鍵更新。這個流程與使用者的抽卡同步、登入憑證及本機紀錄各自獨立。
 
 ## 已測試環境
 

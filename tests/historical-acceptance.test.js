@@ -20,7 +20,6 @@ const window = {gf2PoolResolver:resolver};
 const context = vm.createContext({window,document,console});
 vm.runInContext(fs.readFileSync("src/overview-stats.js","utf8"),context);
 vm.runInContext(source.slice(0,source.indexOf('document.getElementById("accountSwitcherBtn").addEventListener')),context);
-vm.runInContext(fs.readFileSync("src/character-profiles.js", "utf8"),context);
 const progressSource = fs.readFileSync("src/progress-v12.js","utf8");
 vm.runInContext(progressSource.slice(0,progressSource.indexOf("const closeDrawerOriginalV12")),context);
 const run = code => vm.runInContext(code,context);

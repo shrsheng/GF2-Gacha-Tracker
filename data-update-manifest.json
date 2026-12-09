@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.28.3",
+  "version": "2026.12.10.4",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
     {
@@ -16,19 +16,19 @@
     },
     {
       "path": "outfitPoolMap.json",
-      "sha256": "6da110efa8d927b48b058bc3088248f4f6bb61886c192db84165b85100c6e128"
+      "sha256": "3efe2e42e70e8b2317c6e58cb2c553a03888622350d6735ec6a1ef68c02d6e6b"
     },
     {
       "path": "characterArtMap.json",
-      "sha256": "3fab69a7f28c900a0e797b3430b0fca2425cbf74f2236de4f531fee33d86646d"
+      "sha256": "6bd2c32a7da1ea5e03c8c814f76229862be6664f276cc4cf65b57e406be1fba1"
     },
     {
       "path": "weaponArtMap.json",
-      "sha256": "2cf3d32c6b0d1391c32106716abf33d9957ca5f46a4fa2b8353c298660ce51ec"
+      "sha256": "1fd4a9e29921f3926edcd6cf996e489f330211a38ad2693f764804ca24fff4d4"
     },
     {
       "path": "signatureMap.json",
-      "sha256": "cb514837d37c749abf15abca35d110467fca0a17ed560a85761f96d3232210b2"
+      "sha256": "213085b9d7f421f223ce2e6749289d17f84e7b26a7549095af059d30601d54a9"
     },
     {
       "path": "assets/special-recruit/pool-springfield-mermaid.png",
@@ -37,6 +37,1242 @@
     {
       "path": "assets/special-recruit/pool-koleda-wave-focus-preview.png",
       "sha256": "5f8c33a8e6f32dfb20cf50e37a15090bc171976a33ed814a35b750b45aa7b4b5"
+    },
+    {
+      "path": "assets/roles/displays/cn-1089.webp",
+      "sha256": "4c17f72ca6fef35d45041a1f6568a1b6a86f8864fc38a56cb15e8040b329eae2"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1089.webp",
+      "sha256": "4c31fbc99f4590f934a3330dfa4c87ea889540e7e14665c5e6a42db0376db659"
+    },
+    {
+      "path": "assets/roles/heads/1089.png",
+      "sha256": "4489c728a0ce4e5a95478ea04a2bca36177e3cf1826e7f7f47e81befbbabca32"
+    },
+    {
+      "path": "assets/weapons/Weapon_Kuro_5.webp",
+      "sha256": "bad176a6274c720f603f5b29efb378fb0a01becacd8fd04b114c9411fec92098"
+    },
+    {
+      "path": "assets/weapons/Weapon_Agent_5.webp",
+      "sha256": "9fe554204a1dda489ffa740b95a3565c02dd823e52c3e4fc44f9fdb05a86500b"
+    },
+    {
+      "path": "assets/weapons/Weapon_Cecilia_5.webp",
+      "sha256": "e9df05007452a9276982d84ead646119117b6c6fd352dda853251cb7e0520d34"
+    },
+    {
+      "path": "assets/weapons/Weapon_Destroyer_5.webp",
+      "sha256": "4e2d4463512a670da47777c851bea3e98386063346f29e2e41e45a2f4e9fec6c"
+    },
+    {
+      "path": "assets/weapons/Weapon_Igla_5.webp",
+      "sha256": "c83e743cf927616ad14e1f555499ac41a84e31807d5d0290f920f46dfddbb6a5"
+    },
+    {
+      "path": "assets/weapons/Weapon_ColphneDoppelgaenger_5.webp",
+      "sha256": "4187f8e3b44d331d85a462859d6d0d9a9a7cb5d28b9566906f74b15a7e3e3f99"
+    },
+    {
+      "path": "assets/special-recruit/pool-98001.png",
+      "sha256": "adcf7bb55c26eab48abb73d1bfc9dd6ca128a4e6a127e916472db8e81d8d31b3"
+    },
+    {
+      "path": "assets/special-recruit/pool-188001.png",
+      "sha256": "555467f2ffc6f6335a41db86cbd08f7c6b148a4c5b6f6791f1db3dea0e8188f8"
+    },
+    {
+      "path": "assets/special-recruit/pool-221001.png",
+      "sha256": "965c9b798a5842c158eb228cc068104a51ae14cecc0d192016218c8685d37427"
+    },
+    {
+      "path": "assets/catalog/previews/cn-lisbeth.webp",
+      "sha256": "39a41369b2e667322a289f29eeb8c2744eb822a72eda97a339d402f6b1809064"
+    },
+    {
+      "path": "assets/catalog/previews/cn-jiang-xiaoai.webp",
+      "sha256": "a6b85b01bd62f0dc38cc924508ccfdae8504e7b31327ed6e779bbaa18562dd47"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1081.webp",
+      "sha256": "033844c82aa29d6a10a1384552b781a25d3435a7887de133f33a46ff910fd97e"
+    },
+    {
+      "path": "assets/roles/displays/cn-1081.webp",
+      "sha256": "5d23deebc6a24b53478335b0a8d0ccb439d2fe29ad7a64b35fb5ca681d1024a2"
+    },
+    {
+      "path": "assets/roles/heads/1081.png",
+      "sha256": "7fe92bffe02a3ebf424e429e96e2c1720e9223d0e007529a686f0bb9ff809f0e"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1080.webp",
+      "sha256": "7a545ee7bb89aafa103cf580d61d7961ce5209b159fbf6fd1f37c879db89c14d"
+    },
+    {
+      "path": "assets/roles/displays/cn-1080.webp",
+      "sha256": "b9b0e3d6369a4fcdac32765ba9903c111fafa7f04bc6e63d4ac3736e118fc025"
+    },
+    {
+      "path": "assets/roles/heads/1080.png",
+      "sha256": "c651ed69394b57fb704f54fd8a2cdbddf31ac78283755a013582b98f88c3e3dc"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1079.webp",
+      "sha256": "7c8b60189ed4399178203845ce7f913a2ce2ee51bfccf0047d63b728429c13a3"
+    },
+    {
+      "path": "assets/roles/displays/cn-1079.webp",
+      "sha256": "daaf330e29a3cc9263bc05c051994653f046b4ba81eac0c3439d5270abb9322a"
+    },
+    {
+      "path": "assets/roles/heads/1079.png",
+      "sha256": "1efa167b4573a573b7db41666f33003a957e5f1a445c7ee1d9a1f79aa366452f"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1078.webp",
+      "sha256": "ce360df94eaa0245d1acef621c0b5df139f1492577598b2fca90c8abd72156b4"
+    },
+    {
+      "path": "assets/roles/displays/cn-1078.webp",
+      "sha256": "98d0e46aed8f3ecf46a7530b8bc21fa3f4f8e423874e6f1a9b99568e342cdb82"
+    },
+    {
+      "path": "assets/roles/heads/1078.png",
+      "sha256": "0c86f30a7c2b898b634527ecc2128d68f60c441cdbe5dc8e801af42a2d1a240a"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1063.webp",
+      "sha256": "c63ebb4f10bcc6630e0ef15396b001cbe003f40d29eedf2b2fc5bfec99d6851c"
+    },
+    {
+      "path": "assets/roles/displays/cn-1063.webp",
+      "sha256": "8f467c34fd32aaa77bd8673f9af5eb474cb5537c54097d964baf5c85653c5388"
+    },
+    {
+      "path": "assets/roles/heads/1063.png",
+      "sha256": "b57b8caaf2d263e0b8c6912da37448c00855901adafc906709b52bed0d857ccf"
+    },
+    {
+      "path": "assets/roles/illustrations/000.webp",
+      "sha256": "e0abbe7d7473f8ba3f82a34e1672b95bb7e0af91d65e1f5797dfd8363e063203"
+    },
+    {
+      "path": "assets/roles/displays/000.webp",
+      "sha256": "fe03e867bf050ef93508a4eb0484c71f914d303162a5bc49c5f6453ba6cae3f7"
+    },
+    {
+      "path": "assets/roles/heads/1039.png",
+      "sha256": "93bae37f4706783dfe64b94c40d8ee2155551a1ff64c3501087ca2c374130913"
+    },
+    {
+      "path": "assets/roles/illustrations/001.webp",
+      "sha256": "6700806010c9a33783a6b97372a26e05c10830bc1e7fd04fe6b0b99dac4c125d"
+    },
+    {
+      "path": "assets/roles/displays/001.webp",
+      "sha256": "662710fc2c54e664135f0ed51e7183790962f3534bf376401b45a5f447379107"
+    },
+    {
+      "path": "assets/roles/heads/1037.png",
+      "sha256": "a4f42b53433d5e81b83d9f4bb17f1140a571cf6f1d7fb8b0feb0b0d6ad299f0e"
+    },
+    {
+      "path": "assets/roles/illustrations/002.webp",
+      "sha256": "45cec877b0b373603eeada00a5aac92964e37d4a5290244d65ea00a8eef68141"
+    },
+    {
+      "path": "assets/roles/displays/002.webp",
+      "sha256": "10da3d0dab287d87e6e55fee32b72013db429af2a0d7f8670f2343a51d322765"
+    },
+    {
+      "path": "assets/roles/heads/1041.png",
+      "sha256": "07ce554c615d9bdc715e34b0d967e816a8ebfbbb7afe5c2bb8c9c27553005f35"
+    },
+    {
+      "path": "assets/roles/illustrations/003.webp",
+      "sha256": "a98f01e51c8e11ecd1b967c97305824b58d7f6950ad6550d2c8bf15ab656dabc"
+    },
+    {
+      "path": "assets/roles/displays/003.webp",
+      "sha256": "c48e06d50523eae99f656d64fed4fbe043b220d6160a57f4c830c06d55e71d9b"
+    },
+    {
+      "path": "assets/roles/heads/1017.png",
+      "sha256": "ddafd4453e30a50d4ae10c8d7b84bb42a0536ab64f556018082def8ff6c34d2c"
+    },
+    {
+      "path": "assets/roles/illustrations/004.webp",
+      "sha256": "7eee65cdd1739b5e79391b66d9c1831a5bf03f328f6eb096d015bba3acbb8e84"
+    },
+    {
+      "path": "assets/roles/displays/004.webp",
+      "sha256": "855206038f4512a946d45f4af2dec010bc7c9f096df10cee5c343672ef453e4a"
+    },
+    {
+      "path": "assets/roles/heads/1008.png",
+      "sha256": "58793b27f71adbaa7ffbf4cf8a46227c59244ca10e02243ea53059b6b0ab1eab"
+    },
+    {
+      "path": "assets/roles/illustrations/005.webp",
+      "sha256": "b3244216fb9083ab1e04bc2bcbbe445575347bc9d4543850b6651005b62d26b3"
+    },
+    {
+      "path": "assets/roles/displays/005.webp",
+      "sha256": "f1ca8714af8b49d6aceea7f01a611463eebc540feb84274b0471374f9838ab33"
+    },
+    {
+      "path": "assets/roles/heads/1001.png",
+      "sha256": "17967fe9ad5cdaac379f778b10c221471ada1d7e378944636a709b9bfc1db489"
+    },
+    {
+      "path": "assets/roles/illustrations/006.webp",
+      "sha256": "8d24aa550ce75fd0f7edf22dad3423e1d85291288df5012aad6e8d1656becb04"
+    },
+    {
+      "path": "assets/roles/displays/006.webp",
+      "sha256": "59e8f39c0c5da033829cca930809a28c191476a1a0fe365d435af1322720981f"
+    },
+    {
+      "path": "assets/roles/heads/1009.png",
+      "sha256": "ba1922924b915366fafcff8d472c6ecab9907a2b60ff2306d981044a754392fd"
+    },
+    {
+      "path": "assets/roles/illustrations/007.webp",
+      "sha256": "e861cfa576a22ef3f39ad895daeaa13adb0a6d4fe1a68e407492eb23f495e130"
+    },
+    {
+      "path": "assets/roles/displays/007.webp",
+      "sha256": "425b48773eac7b8797d99dd60d426ffe8809bf133fb732fac08cd507fdc081d0"
+    },
+    {
+      "path": "assets/roles/heads/1021.png",
+      "sha256": "be009b64bc96d33964ed8969d89fc9949844bc0941db6588ad8d79e12ac5162c"
+    },
+    {
+      "path": "assets/roles/illustrations/008.webp",
+      "sha256": "c44d43859df785d2975b6e02403bc912fc9dd6ff8c74e83694c14cdf46b3ee44"
+    },
+    {
+      "path": "assets/roles/displays/008.webp",
+      "sha256": "db192f9222e64f554bfd4c70f698a2f53fa597bfdf1531f02ecd43c97cb00fb0"
+    },
+    {
+      "path": "assets/roles/heads/1015.png",
+      "sha256": "237dfe162f22d9627a9b04991cce94f10c4aa9f4c8993a4ebbed17941d134eb8"
+    },
+    {
+      "path": "assets/roles/illustrations/009.webp",
+      "sha256": "486a8b04a9a38419b23797391b99d2660a7f0045dd1d765b5d0af5ec7537b1b8"
+    },
+    {
+      "path": "assets/roles/displays/009.webp",
+      "sha256": "c16ccb1ea0776af02ce7ceb412fbd5f81f3a780b90b1c8747ac2e017644fcd37"
+    },
+    {
+      "path": "assets/roles/heads/1025.png",
+      "sha256": "fa3ed70975c4f9e386a384d58d8094986e831538469683ade30042985b034120"
+    },
+    {
+      "path": "assets/roles/illustrations/010.webp",
+      "sha256": "5651b03d4ded148ce70650db2dc1f7197da2bfe5437f3b05e2dd17b85dd37310"
+    },
+    {
+      "path": "assets/roles/displays/010.webp",
+      "sha256": "9b63b7b616ecaa7c34b22c1758b88e0508f40c59143321bf8da7b8473c419465"
+    },
+    {
+      "path": "assets/roles/heads/1027.png",
+      "sha256": "898628fe36bf4b97de1d1a924b2e9f7658f4337a745a1d9575cbdda88b666be7"
+    },
+    {
+      "path": "assets/roles/illustrations/011.webp",
+      "sha256": "6abd3970c7e5c5f4b2ff2da13d866ee1d11fba2e5fb01637ef35050cba881881"
+    },
+    {
+      "path": "assets/roles/displays/011.webp",
+      "sha256": "17d07852a88dc11f807a33e24e9ac2616a5907c8446ce6af509c4f38e1b29cdd"
+    },
+    {
+      "path": "assets/roles/heads/1029.png",
+      "sha256": "c3357a4978477b0e921033c557e8dade4615f84a0bb31c3c4348cca71f4800dd"
+    },
+    {
+      "path": "assets/roles/illustrations/012.webp",
+      "sha256": "2cad87b5a43b8830b2f0a3c1ea856810f927b16524e3c2cb6c0771cd19447e34"
+    },
+    {
+      "path": "assets/roles/displays/012.webp",
+      "sha256": "71612973180f6041ed41a828fd76c9fe386eaf2a730b86c37068e8bc962611ba"
+    },
+    {
+      "path": "assets/roles/heads/1022.png",
+      "sha256": "f36aae582302303f2bb2063918979f5280cfda99df1fe6d2c528bc5c74494af3"
+    },
+    {
+      "path": "assets/roles/illustrations/013.webp",
+      "sha256": "287007069f892e19df72d39f7c7c4ac44ada4c5a7d636dad8986d1b8160c5f68"
+    },
+    {
+      "path": "assets/roles/displays/013.webp",
+      "sha256": "8feaeaf108f4180893a14093059728e952a144187de162dc0f18b3ae1c2a1f90"
+    },
+    {
+      "path": "assets/roles/heads/1024.png",
+      "sha256": "9b2f33041cc73318e58de7de2b785f6a84a0f024823471d1e406f126dfe9d621"
+    },
+    {
+      "path": "assets/roles/illustrations/014.webp",
+      "sha256": "8b6afb860c1e6f1ded0b803bffbb646327c63d7b28b567a32500d6b12019df44"
+    },
+    {
+      "path": "assets/roles/displays/014.webp",
+      "sha256": "8adfee0234f6200c85e98f08bdeb54584d58ecaa323f4237c0f9d237e82cef35"
+    },
+    {
+      "path": "assets/roles/heads/1026.png",
+      "sha256": "d20212008a7ab2515eee1bcd3447c8940b2887c2d671ee7a167cc06a457eecc0"
+    },
+    {
+      "path": "assets/roles/illustrations/015.webp",
+      "sha256": "dffd1237919234cc3301c01b4652379e711d6de5c213365b2437fdfb9f5a7070"
+    },
+    {
+      "path": "assets/roles/displays/015.webp",
+      "sha256": "871509634c275e90255e35bafcd22d5f8dbdebbda4132af970a518d971fd1966"
+    },
+    {
+      "path": "assets/roles/heads/1033.png",
+      "sha256": "22c34bd1c755c13a60613c467441c17a97dd24c874776f05a1c511b6917ad850"
+    },
+    {
+      "path": "assets/roles/illustrations/016.webp",
+      "sha256": "a932e2f1d88a5e812dc905c42684ab10e209f3f97145e860b331131757b00007"
+    },
+    {
+      "path": "assets/roles/displays/016.webp",
+      "sha256": "67e5c7b6810b8896f729660b6c80dda23ee7f10557ef872a060899bd57f60787"
+    },
+    {
+      "path": "assets/roles/heads/1038.png",
+      "sha256": "4257ad908f36e31e13d220b65762be7d404e1ea1da200a95198509a1f631f4ba"
+    },
+    {
+      "path": "assets/roles/illustrations/017.webp",
+      "sha256": "c015e06329c4006c99a47e0124cf4fee44fd8621e9787603bb24276af3a9c0df"
+    },
+    {
+      "path": "assets/roles/displays/017.webp",
+      "sha256": "0a465f7a809e5179feb14549f8abbbc5b61a30fd643b9a3d4d5f3aaf0809b9db"
+    },
+    {
+      "path": "assets/roles/heads/1034.png",
+      "sha256": "bcc01216785d81396bdf6578b5ffbd9c77332672fd3b8471d3f5c2f82f69abbc"
+    },
+    {
+      "path": "assets/roles/illustrations/018.webp",
+      "sha256": "5484e07ea16a9fb4543f60f144dfd8c434697e718660f6bea2092479b7ea33f5"
+    },
+    {
+      "path": "assets/roles/displays/018.webp",
+      "sha256": "1b8dd24fa92a3fe0f8b94d48485a17e56935c5ee08948a450ddaae350095a60f"
+    },
+    {
+      "path": "assets/roles/heads/1040.png",
+      "sha256": "034d53c3257c47d4ba3bdc9ae2b558e57ff14271e72394c117ae5cb847ee83ac"
+    },
+    {
+      "path": "assets/roles/illustrations/019.webp",
+      "sha256": "def5abcc2b220a5920f64136d7ff6f35bf8d4b0d2a8c1dd38616c1332976c00c"
+    },
+    {
+      "path": "assets/roles/displays/019.webp",
+      "sha256": "1148e84be6b4ec42d2aadd1329b0efffe17f385a4affb13acec04f5d6857f651"
+    },
+    {
+      "path": "assets/roles/heads/1032.png",
+      "sha256": "b827cb6a86ceff8fde23dbfd4dfb173e60f8c67d250e84e526d60bd17a5498c1"
+    },
+    {
+      "path": "assets/roles/illustrations/020.webp",
+      "sha256": "58d7fda7e1195000bd5452d6823f17547dea22b34c2e21632a1bbc2fa1e7e7d2"
+    },
+    {
+      "path": "assets/roles/displays/020.webp",
+      "sha256": "e6e9f5f37875d52b333fa7020f8a89360a54f70b3d87d020d16c2185e9e9b458"
+    },
+    {
+      "path": "assets/roles/heads/1023.png",
+      "sha256": "87432afabad7a9ff8c67d561d0a7c97c799cfcc6caf8bfedb48a3171035f187f"
+    },
+    {
+      "path": "assets/roles/illustrations/021.webp",
+      "sha256": "262f83f07c5b33299bad6fccab5facfb5b47ed892c51717beeefc27b777687bb"
+    },
+    {
+      "path": "assets/roles/displays/021.webp",
+      "sha256": "e0f907768c22da81cfb3222c33000fa9947cb5b11de039e90943c2d8c3e5b002"
+    },
+    {
+      "path": "assets/roles/heads/1036.png",
+      "sha256": "cd3d7920ac6f633d0089169bc0b3ab30ebab9b9cf2eafa66422ed8953f6231c6"
+    },
+    {
+      "path": "assets/roles/illustrations/022.webp",
+      "sha256": "5a9a2abcb795ab0ee9aad0c1581f97bcaaf7416cfb28bc66c53c2c1a9f26cf4f"
+    },
+    {
+      "path": "assets/roles/displays/022.webp",
+      "sha256": "019500e8c45c8b50f136832214ab47a2802175baedea6da38a9eb3ddede38b43"
+    },
+    {
+      "path": "assets/roles/heads/1028.png",
+      "sha256": "adc74afcab8d03e3700b2d83c8c7773182cbcfaeb651471e33cf51e60983ed5d"
+    },
+    {
+      "path": "assets/roles/illustrations/023.webp",
+      "sha256": "3349cf07cd442e83f41aaa7f9680f04858b6cadb7474b9d79407a381df9ed7de"
+    },
+    {
+      "path": "assets/roles/displays/023.webp",
+      "sha256": "2117c98d8ded83b0182aa1f84f9546d3ccf295e28b12cc07d8491f8cc9127dd7"
+    },
+    {
+      "path": "assets/roles/heads/1052.png",
+      "sha256": "472d0ef3959ca21131b820a0394236ff658e8d9ecd163d67e7043a8b4f745753"
+    },
+    {
+      "path": "assets/roles/illustrations/024.webp",
+      "sha256": "60a56d529387286de324ffc13b7fb1de0828df2b66a9f37f1f1b450c1c0c7571"
+    },
+    {
+      "path": "assets/roles/displays/024.webp",
+      "sha256": "4576127bcd09d954db19fd2933d7020616f629c2d124d74f5598708a21939fe8"
+    },
+    {
+      "path": "assets/roles/heads/1051.png",
+      "sha256": "1897abb090e3c7442d5c7c8691cde76580fe638a50eb9217c2fb6fc83614e08a"
+    },
+    {
+      "path": "assets/roles/illustrations/025.webp",
+      "sha256": "a84015ea5e07a3b9e64d19a8437d4022bcb8f94852a7065458bef3dca0612750"
+    },
+    {
+      "path": "assets/roles/displays/025.webp",
+      "sha256": "faef00325826ad5a9f8cb30f952f70cb777e5efa4dd656298e7a9e597b6bbdae"
+    },
+    {
+      "path": "assets/roles/heads/1044.png",
+      "sha256": "8fa1fc2fb67d26226fa463ecfd040c98c24624d7c647adc261d80edd3a94e015"
+    },
+    {
+      "path": "assets/roles/illustrations/026.webp",
+      "sha256": "b1093b137c100eddffbb6666cee343ad9fa8a5b681c96f6fb35a6ecc0a7f98d8"
+    },
+    {
+      "path": "assets/roles/displays/026.webp",
+      "sha256": "35eeac584d2dff3b4acd84d131bbeab92e2ef67f21db44c2e9fea8613cd5739a"
+    },
+    {
+      "path": "assets/roles/heads/1054.png",
+      "sha256": "e3049110b960a738e9113f990f0b573fef98f667b8ae8943245afcc0f2a68531"
+    },
+    {
+      "path": "assets/roles/illustrations/027.webp",
+      "sha256": "85ae51f0172aff05afc61e32bd74ae0c7a71d75c8cc1fc2a34663dbece45cfd2"
+    },
+    {
+      "path": "assets/roles/displays/027.webp",
+      "sha256": "6f92aec52773a214435e17c65e061fd7f0c4d539903a756581cfc7e381f557a1"
+    },
+    {
+      "path": "assets/roles/heads/1050.png",
+      "sha256": "52c1ed8a6f33edc58cb120dd7254436748c7831d689669566943e94f14dcafc8"
+    },
+    {
+      "path": "assets/roles/illustrations/028.webp",
+      "sha256": "dffbd2e94defb3362fd4054e0a89a86ea94f22faeff5bf664f611527a8c65fad"
+    },
+    {
+      "path": "assets/roles/displays/028.webp",
+      "sha256": "c67cb4bcdaf7ceb7a1b185f606b38b1e3109b0c3720f131923b98e4f78624528"
+    },
+    {
+      "path": "assets/roles/heads/1047.png",
+      "sha256": "dc690dc938df80c116f6866593679f34d9e300f890644f8f371ceb99cf7dd445"
+    },
+    {
+      "path": "assets/roles/illustrations/029.webp",
+      "sha256": "c9e13c928c078276b52b2e5972c060065116eea73306611b585d18c19996aef3"
+    },
+    {
+      "path": "assets/roles/displays/029.webp",
+      "sha256": "d7eda505c3771456a577520d3049820f74eff984b09a11bc053e61a8b4d9a2dc"
+    },
+    {
+      "path": "assets/roles/heads/1053.png",
+      "sha256": "6b7656ab215426f126036655d5e8b788ca7ca6e0c66ec6275625cd9af09c08e7"
+    },
+    {
+      "path": "assets/roles/illustrations/030.webp",
+      "sha256": "611f1f0b428e87e6dcd0bab83affcdd6aa1ff327676affa58f805f1c62073957"
+    },
+    {
+      "path": "assets/roles/displays/030.webp",
+      "sha256": "8fc969aaa504f0e3f15bc041564f6f94683e7c40a30a81f1a2ed330e61840a66"
+    },
+    {
+      "path": "assets/roles/heads/1043.png",
+      "sha256": "53a94c4137fdbb84ca3db44d6e6d3fbb8a0d73e1a43fcb5c8bee61893eb6fab1"
+    },
+    {
+      "path": "assets/roles/illustrations/031.webp",
+      "sha256": "566544b6be6936a168d678d43f0f0e22d4277faa84a05e70f23adf55a740f864"
+    },
+    {
+      "path": "assets/roles/displays/031.webp",
+      "sha256": "1b88d53ee9eb14997675f9c7ce220fa1d5f732117e872a0bc2fb1a09a4b36769"
+    },
+    {
+      "path": "assets/roles/heads/1048.png",
+      "sha256": "26ca8e3e4a7ae1eaea994b66cc8040873d71cea076a13fd9625c2e2f3d22ead8"
+    },
+    {
+      "path": "assets/roles/illustrations/032.webp",
+      "sha256": "7b5a0773fd465952a6d817bd2043b9679b14c074ee18a24dc8cafac0f09399bb"
+    },
+    {
+      "path": "assets/roles/displays/032.webp",
+      "sha256": "68001a244d416d1e8facccbe6f700f570ef1753c3a5cc6beda3aa5f5e51546ea"
+    },
+    {
+      "path": "assets/roles/heads/1055.png",
+      "sha256": "440aa7a1527a28f440a6acd797a86997a6e9fa2baa2f20ab404289f995934fa9"
+    },
+    {
+      "path": "assets/roles/illustrations/033.webp",
+      "sha256": "85b850e5088f1afe2cf7ccfd44cb2197ab6d5c39f383496e0a929869439765ad"
+    },
+    {
+      "path": "assets/roles/displays/033.webp",
+      "sha256": "25d40e7b68c16768a99b074cc89bf54b187da96b9c113c21d94ba69a6be2ff64"
+    },
+    {
+      "path": "assets/roles/heads/1042.png",
+      "sha256": "800bb45563067d5dcb6c0b0e68eb75f833dfd6fdcb9b0c97c5ae25c70db3e540"
+    },
+    {
+      "path": "assets/roles/illustrations/034.webp",
+      "sha256": "79fbfe29e99c9547491781d7c9e2d404dd074720922d885a8ec2bd671cd88926"
+    },
+    {
+      "path": "assets/roles/displays/034.webp",
+      "sha256": "9307a2e0c567d146234e0fe4211f058de9c976344ad4c9c2d9b7a2590071e8a5"
+    },
+    {
+      "path": "assets/roles/heads/1045.png",
+      "sha256": "0115709e51fd2dc9c15abedf56719408893a0f2a9cae6919f98dccb49aa1ac7f"
+    },
+    {
+      "path": "assets/roles/illustrations/035.webp",
+      "sha256": "d59ed34b1ee9f5eb08861d6795b6bafee26b141d9072316fc50eaf2147c860e8"
+    },
+    {
+      "path": "assets/roles/displays/035.webp",
+      "sha256": "16816816cc46bc549f061e7c8791e6f72b59b2b4e3c1c16c21c3841cf8a48bef"
+    },
+    {
+      "path": "assets/roles/heads/1035.png",
+      "sha256": "bb64627d9e32d40199a05efda90811f1c06a8df813fa040f06eec8fbe2a2a909"
+    },
+    {
+      "path": "assets/roles/illustrations/036.webp",
+      "sha256": "c9f87b627672d81cd246ddc26b65ff07c196d1372d95e8920c921ad115cf352b"
+    },
+    {
+      "path": "assets/roles/displays/036.webp",
+      "sha256": "d69acf4e1f11c38cd19e9b8af47d9f17ac9c25252bf0da08636de10564fbdbef"
+    },
+    {
+      "path": "assets/roles/heads/1064.png",
+      "sha256": "0c966d90bc9ca6214506af54d431174c6dd3e64883da2d01f4d07563deeb1b76"
+    },
+    {
+      "path": "assets/roles/illustrations/037.webp",
+      "sha256": "6b1a7af9a1e02238d6e4b62378d85c453c26c3ed83535f333b403d6b33122671"
+    },
+    {
+      "path": "assets/roles/displays/037.webp",
+      "sha256": "23daec556eec9dbe41bc3d93dc68e2ba84a8fa43d21ca9e51e12f832bbe7c4c7"
+    },
+    {
+      "path": "assets/roles/heads/1059.png",
+      "sha256": "62d33a65e6201f67b81233c1d3c1b138c1a0599186deef1b9e5e900b9bfe527b"
+    },
+    {
+      "path": "assets/roles/illustrations/038.webp",
+      "sha256": "5bc5bc21502df3f11cdfbc017b7983cdaff820b3a7af7f4b1d00e4a465df2d6c"
+    },
+    {
+      "path": "assets/roles/displays/038.webp",
+      "sha256": "dbc1673111c8f69ad67e10eb4531bda86dd71f83722423f4941ea754fab40f31"
+    },
+    {
+      "path": "assets/roles/heads/1056.png",
+      "sha256": "fffc6cecb8d3727d507f79edd6d11948c38504ac8b7530fa7e70a8a3ff4f201d"
+    },
+    {
+      "path": "assets/roles/illustrations/039.webp",
+      "sha256": "37369687ad1989c540b58dff5c41891bbd8b556b0b988379ac81d71e7836b433"
+    },
+    {
+      "path": "assets/roles/displays/039.webp",
+      "sha256": "653978a1c7e5957d5310a243fd024119adac83668160553661d43c05cf5a6a55"
+    },
+    {
+      "path": "assets/roles/heads/1013.png",
+      "sha256": "b92b321324698776e5ae8d82da11a4a69e216f4e2a2dccac18f737cdb2c83a9b"
+    },
+    {
+      "path": "assets/roles/illustrations/040.webp",
+      "sha256": "5530dc3db88b0b26ff7c60d9c7e23465d03286b3ad5758033772b34703e6cbe7"
+    },
+    {
+      "path": "assets/roles/displays/040.webp",
+      "sha256": "516286bc05fb264047b6e4cd1893981426e633dd308063c2574cf7ddec4b0f33"
+    },
+    {
+      "path": "assets/roles/heads/1057.png",
+      "sha256": "daa2bf5e8828b7a742347a5b82405bfdfdcc619afc16c308af627cf001f997d5"
+    },
+    {
+      "path": "assets/roles/illustrations/041.webp",
+      "sha256": "e731231cce53648a0539a6268f028073b3cb812cc09792580bb6c31669a50d48"
+    },
+    {
+      "path": "assets/roles/displays/041.webp",
+      "sha256": "5b53ae1dd942321ed0bfe35ae00be4431a31926995c298636e7392b33b8ee3a9"
+    },
+    {
+      "path": "assets/roles/heads/1062.png",
+      "sha256": "7d0f0b39c3e80ba931e8ef46406c9605283c24c72dce33988e8a6fc05b64796f"
+    },
+    {
+      "path": "assets/roles/illustrations/042.webp",
+      "sha256": "a83d01550efb4047ed20b34c78ca85fb8cd86a17e14de8ffd913b1d70e33425e"
+    },
+    {
+      "path": "assets/roles/displays/042.webp",
+      "sha256": "f66e62165dda124f7aaa2e77a664f68227ce5743ba4c6afe1122e16f78be8f20"
+    },
+    {
+      "path": "assets/roles/heads/1068.png",
+      "sha256": "be097c7e3825d4a1463939186271f53b4f77d24d01c421fded3e232c1ab35957"
+    },
+    {
+      "path": "assets/roles/illustrations/043.webp",
+      "sha256": "0eb3c910b3f66bd3046a9028ba56274a3c7ded41ec3661e0a0a5c6d6090d5339"
+    },
+    {
+      "path": "assets/roles/displays/043.webp",
+      "sha256": "87e3fb18c32facaca3c4dd904c861b5ef2cc15bf6411222b943d8cba0f374669"
+    },
+    {
+      "path": "assets/roles/heads/1065.png",
+      "sha256": "0c36e643217f5dfb66b9e1ec112af29e72f20577685e13e3f052e4d852fdebf7"
+    },
+    {
+      "path": "assets/roles/illustrations/044.webp",
+      "sha256": "0f889aee0575c51fff3436b1b9bb075cd71369003b03bbc35ae4e7ee6d3026d4"
+    },
+    {
+      "path": "assets/roles/displays/044.webp",
+      "sha256": "cf5c60c30b391ed49fe0177fe2ae44691a38ec68395591e17737c544a33adb21"
+    },
+    {
+      "path": "assets/roles/heads/1061.png",
+      "sha256": "ae6ca62fc36fbfdd036cd7f48cb06d6daf6bede09fb43d6795ad1a50c8c83c14"
+    },
+    {
+      "path": "assets/roles/illustrations/045.webp",
+      "sha256": "d3451c7e415f3b812e419763d977ea169bbe6bbd98c7fc68b8807792ffe8bf63"
+    },
+    {
+      "path": "assets/roles/displays/045.webp",
+      "sha256": "551752dfd2c07f43a2235c216de8edcd062088917ed3271c48bc3dafa5419eb2"
+    },
+    {
+      "path": "assets/roles/heads/1066.png",
+      "sha256": "d38c8d17f5e51f994d48ae67a53a22cd978cae667f8c8c437113f0f37aea6fbf"
+    },
+    {
+      "path": "assets/roles/illustrations/046.webp",
+      "sha256": "c5859b22d635c989966713dc2668396f5a99b001a0bacef20cd978dacdfc68b7"
+    },
+    {
+      "path": "assets/roles/displays/046.webp",
+      "sha256": "9758e05653bf9f6f3c5e7e4f607b73b8ad387584cd6de1dc1126c7464730289e"
+    },
+    {
+      "path": "assets/roles/heads/1058.png",
+      "sha256": "c37fa964704e9c973e96de6b197d09df3ef3d9406521299256a6637c84adcc66"
+    },
+    {
+      "path": "assets/roles/illustrations/047.webp",
+      "sha256": "d9e8ac169b2e13ee52a0dd85146c0b45c94bae4ca9b10f21d49059173688ff7a"
+    },
+    {
+      "path": "assets/roles/displays/047.webp",
+      "sha256": "ff59dbac051207e4b900153958142897d30dd2f36a34352b0a40c1f0e7d5648d"
+    },
+    {
+      "path": "assets/roles/heads/1067.png",
+      "sha256": "ff5bfd1e475040dda3e36aae578186b685ac9972300b889da7a471aa89ed92e8"
+    },
+    {
+      "path": "assets/roles/illustrations/048.webp",
+      "sha256": "415e2b7f0ef1c7a095838f207b1b2a467553e4fba4bd73f980e8af10920ecacf"
+    },
+    {
+      "path": "assets/roles/displays/048.webp",
+      "sha256": "d80221c67b6f46630b0ef9b4c610649e05e02df98a05b3c3865551b52ea978e1"
+    },
+    {
+      "path": "assets/roles/heads/1060.png",
+      "sha256": "6c629bdfae471b2e9d5c7763470d65e5a7ac930a8b470764e636c29d20113070"
+    },
+    {
+      "path": "assets/roles/illustrations/049.webp",
+      "sha256": "76654fc7f950edb264843967a0405f6b7125b7620550457015c43bb2c5b78d93"
+    },
+    {
+      "path": "assets/roles/displays/049.webp",
+      "sha256": "43e5be1c633c499d386e2f8e1aa9034df6958a4611fb4c1105b83c67ab7ebb2f"
+    },
+    {
+      "path": "assets/roles/heads/1071.png",
+      "sha256": "e8fbad2d1a41d245af5891919c4b94d3b81518af964f81d2c5da48f8d2368f87"
+    },
+    {
+      "path": "assets/roles/illustrations/050.webp",
+      "sha256": "2e8e42bce860ad490ca2fad08c1b84041fe5b97a93da23b1e202f5c62a90692a"
+    },
+    {
+      "path": "assets/roles/displays/050.webp",
+      "sha256": "6526a2494fd51d44a1f4c7da4896cee1e2927c339fb861363b9e2243f6cd1f7b"
+    },
+    {
+      "path": "assets/roles/heads/1069.png",
+      "sha256": "996fdfb930bd8f0d30e0dc76b68e04cb39cb71687eaa63e6faaaf4b175999533"
+    },
+    {
+      "path": "assets/roles/illustrations/051.webp",
+      "sha256": "fcb5644e5a62a08ddf2376f73b496a06de05ccfd5cf5b1eb9c659f8ca1d42b84"
+    },
+    {
+      "path": "assets/roles/displays/051.webp",
+      "sha256": "0a40f6fbba90c05b593e9a2aa908feb5fe9140e4de38684126a7095e31b6f472"
+    },
+    {
+      "path": "assets/roles/heads/1049.png",
+      "sha256": "f6b24b4cbac6ed5bcc31fd809beaafb759caaf2edb5d2f2af85a5dd9718e4bf7"
+    },
+    {
+      "path": "assets/roles/illustrations/052.webp",
+      "sha256": "dde40fe7563a94010132ce6650af52061e53179dd18700210b5fbc9b25d2e2f3"
+    },
+    {
+      "path": "assets/roles/displays/052.webp",
+      "sha256": "7cc9b6670ea7a213c5510dc79161fa5efdd16e9364bf9da7115dff679bc0c719"
+    },
+    {
+      "path": "assets/roles/heads/1072.png",
+      "sha256": "60f3857858cec91302f1d26371dabc9c4f735dbcc1446d87bf36986af88531f1"
+    },
+    {
+      "path": "assets/roles/illustrations/053.webp",
+      "sha256": "a664b4bc4a68979bab543b2a5f22848fec7c50553445bbe669642f4e0168bc41"
+    },
+    {
+      "path": "assets/roles/displays/053.webp",
+      "sha256": "89322bbe09a9eec3ab2f6d8f5f73528d07bca0d6c2b0119aaffc4e0c09423a89"
+    },
+    {
+      "path": "assets/roles/heads/1070.png",
+      "sha256": "3d16e0e82e02d7e74dc81272b52bf501c92aa31fc568426d26a91e1b64cdcf0f"
+    },
+    {
+      "path": "assets/roles/illustrations/054.webp",
+      "sha256": "b00efc653e2c9e36c3ac856820f8ae9674d0300a353975395392740e1284a74e"
+    },
+    {
+      "path": "assets/roles/displays/054.webp",
+      "sha256": "f39ade7681e73eb0a0e73ef9299577b2ebfdce8f7367e557552a7fda7e482f6d"
+    },
+    {
+      "path": "assets/roles/heads/1073.png",
+      "sha256": "59581d34ad06304227a512f3a6e6a9eaeea5a15ec935bed6dec4597fe8c79f08"
+    },
+    {
+      "path": "assets/roles/illustrations/055.webp",
+      "sha256": "62caed5c1643adca9335f76cdc1250265b3a9f4f3c8e011db8f10b86246ac96a"
+    },
+    {
+      "path": "assets/roles/displays/055.webp",
+      "sha256": "35fbffbdc0ff7f4cd8ad205802a79d691c7093627526a8559d5fd75e8e0197e6"
+    },
+    {
+      "path": "assets/roles/heads/1074.png",
+      "sha256": "77374883192712cbdf5fd044d7c64bfc91eec56d553ad1a56bb7eb7ab0bf197a"
+    },
+    {
+      "path": "assets/roles/illustrations/056.webp",
+      "sha256": "55de73300ad4ae87064f6a550ab0193b625c3aaa566f1b2d6868dd92d9c3efb0"
+    },
+    {
+      "path": "assets/roles/displays/056.webp",
+      "sha256": "9d580dd95b888b9011b3f31b3eafbde88675a0333b19e243db376dafecf4237f"
+    },
+    {
+      "path": "assets/roles/heads/1075.png",
+      "sha256": "696d5a6a9ec45a98b6decdb721b533c206fc95b0ae5608b55ee4051b4821510e"
+    },
+    {
+      "path": "assets/roles/illustrations/manual-mityl.webp",
+      "sha256": "4d3c65ea2e1b8362a151cea33a4b2d5a71fa92042f22928bc1b7244561868db6"
+    },
+    {
+      "path": "assets/roles/displays/manual-mityl.webp",
+      "sha256": "7ecc27a5a4f1853daddf3ad0ecd66f555982904d28bb9a394755a6ccaad34ff4"
+    },
+    {
+      "path": "assets/roles/heads/1077.png",
+      "sha256": "5c8264fa50c729f5ba8361183145f57fbe9682e5cae2bb367b3edaf82b8e420c"
+    },
+    {
+      "path": "assets/roles/illustrations/manual-soppo.webp",
+      "sha256": "b5047e93192a099d7b9522e2eccfee439e98a400c297cd109776f34162dcf61d"
+    },
+    {
+      "path": "assets/roles/displays/manual-soppo.webp",
+      "sha256": "1d3f5d75a1e296f19e0e3c891f480d54522dca618fd24ad09a30441f8ab9d3b7"
+    },
+    {
+      "path": "assets/roles/heads/1076.png",
+      "sha256": "6cb0bdbfabe63ac26c9c53227d6145159471025b0e71d43b0dd2cc07f4eecfe5"
+    },
+    {
+      "path": "assets/roles/heads/1082.png",
+      "sha256": "eb7066a71fcfcdc41d84dd82590f971e4b591041cd3c806eb4233fd436266f99"
+    },
+    {
+      "path": "assets/roles/displays/official-1082.png",
+      "sha256": "ce3324248a2196dcdc3c8951af755adad77437e74a0744f85a1ed225f3c20690"
+    },
+    {
+      "path": "assets/roles/illustrations/official-1082.png",
+      "sha256": "5f98b26ecf044ad500bd7199e0e75a3912f920e72b3aa3ab571be54859f2e544"
+    },
+    {
+      "path": "assets/roles/heads/1083.png",
+      "sha256": "6baac41de30800f6fe1936fde1cfd7be44a44eefca5c26c1aa2acc7a0dc879c4"
+    },
+    {
+      "path": "assets/roles/displays/official-1083.png",
+      "sha256": "8a0db740664ce8833967cf572f5c6a4b5a945b14ad5867ecbb665897414cf74e"
+    },
+    {
+      "path": "assets/roles/illustrations/official-1083.png",
+      "sha256": "25bca3c2d66bfb484b6c0e5fa9efae23bf5ff5a165c1204c012d617a7762e0a4"
+    },
+    {
+      "path": "assets/roles/heads/1084.png",
+      "sha256": "b010974f050c7379faf7770dfe2e1d750b747e025a99d7791023a4bc95058875"
+    },
+    {
+      "path": "assets/roles/displays/official-1084.png",
+      "sha256": "e3efc157e806bf613cae367cc01c9a947170e992fc655ec527ac55a181d92f7a"
+    },
+    {
+      "path": "assets/roles/illustrations/official-1084.png",
+      "sha256": "5f9fe4f7d9167306e4bc17a7fb3688a8c0044049885479a60441aee1a96592c2"
+    },
+    {
+      "path": "assets/roles/heads/1085.png",
+      "sha256": "7b4d24d88aef315e539f25d56178938c30d31e4a4dce85bfccc56d8b89332c22"
+    },
+    {
+      "path": "assets/roles/displays/official-1085.png",
+      "sha256": "430f9335b79c76729f8dfc0be3745e1f2572bd3f37d2009cbfb0421587624acc"
+    },
+    {
+      "path": "assets/roles/illustrations/official-1085.png",
+      "sha256": "6be4d1cfa7606618247d01bdf65ea56027449a9fc579b948f926196d4f9333ed"
+    },
+    {
+      "path": "assets/roles/heads/1088.png",
+      "sha256": "35614b41910ea8b3b4bc112a6f11f1fdaa73e02c35465e560c5fb920f4454e60"
+    },
+    {
+      "path": "assets/roles/displays/official-1088.png",
+      "sha256": "f95729d85bc66cd85e599d18c92831d7014ece3e44e389a3544ba778be6f46d2"
+    },
+    {
+      "path": "assets/roles/illustrations/official-1088.png",
+      "sha256": "8c0ddecfdf3841a9a416402f43952bd80305695dc6071214ad2f7d36e5983181"
+    },
+    {
+      "path": "assets/roles/wallpapers/roleBackground.webp",
+      "sha256": "f52a86b35d84f4484b67aee053306e0695606dc693373a14d182f2853c7d316a"
+    },
+    {
+      "path": "assets/roles/wallpapers/illustrationBackground.webp",
+      "sha256": "983b54ef7d1877a33cffc96e100405dbd3dacf3ddc8f525119c3e895343b77ce"
+    },
+    {
+      "path": "assets/roles/wallpapers/allRolesBackground.webp",
+      "sha256": "ba1975f961f611cbe38bf33b9529ce065b74860528aa4a64572f6274273745a9"
+    },
+    {
+      "path": "assets/roles/wallpapers/allRolesPanel.webp",
+      "sha256": "801c2393812943e30be4702e8ccdfc712bdaa575b7316978ec87c47c875470a7"
+    },
+    {
+      "path": "assets/roles/wallpapers/roleDescriptionBackground.webp",
+      "sha256": "2fc9c79a4a08ff81930465974477674e0a6574172bc37f2f8cd07640857714fc"
+    },
+    {
+      "path": "assets/catalog/previews/cn-gaosiniao.webp",
+      "sha256": "316f4e7e3cf2d641d19907b202be139ed441a44b89dcd999f52d5ac7d07efb14"
+    },
+    {
+      "path": "assets/weapons/Weapon_Eagletta_5.webp",
+      "sha256": "07024b68fdd52e364d9bf7cf6e5e8a456ff4a4a9d20b169724f5cdcc000a8c45"
+    },
+    {
+      "path": "assets/weapons/Weapon_Asteria_5.webp",
+      "sha256": "524e6a6047cdc2f2ced069ff0215455f043bfa80d8368795fd3aeaf5345b6329"
+    },
+    {
+      "path": "assets/weapons/Weapon_Koleda_5.webp",
+      "sha256": "7cc77c7d949a070ac142adce94ea45e92b17b70beb49bc41965fcd99be4e3d1f"
+    },
+    {
+      "path": "assets/weapons/Weapon_Faelynn_5.webp",
+      "sha256": "90cb0f91f672ed81c29fd5bce193a32614657d0c74e4f1864d84680cf1d83c8b"
+    },
+    {
+      "path": "assets/weapons/Weapon_Welrodmk2_5.webp",
+      "sha256": "2a94e2d5b7ba1ef60ecff8c96c96e840de638688746274c82d84cb10b04c7bf1"
+    },
+    {
+      "path": "assets/weapons/Weapon_Mityl_5.webp",
+      "sha256": "ea24591d72dd2fe30574192e7498fc56411f6b193e52952fbf1b057154f563b8"
+    },
+    {
+      "path": "assets/weapons/Weapon_Soppo_5.webp",
+      "sha256": "598f1cc9be8173918adf7a2138ff733587229579d6ef05de95a9cfcecc942d52"
+    },
+    {
+      "path": "assets/weapons/Weapon_BlackOTs14_5.webp",
+      "sha256": "11a73045ac16367bd017cb1d787a858388d55b6355d6b25386d8c3f557ce4f7e"
+    },
+    {
+      "path": "assets/weapons/Weapon_Sextans_5.webp",
+      "sha256": "9acefb092816e26020b7824764a1d496fab49d7f0b79031cdb6d17567cbf9ec7"
+    },
+    {
+      "path": "assets/weapons/Weapon_Liushih_5.webp",
+      "sha256": "222b3ec28ef44195e7a861f2170d233fd905463b34555e5c22cc977781be5942"
+    },
+    {
+      "path": "assets/weapons/Weapon_MK23_5.webp",
+      "sha256": "eeb0edd522c2d9d222709b276844500a88a2c84accbbc48ccb338249a069915e"
+    },
+    {
+      "path": "assets/weapons/Weapon_M200_5.webp",
+      "sha256": "6b4367f471c9fa52a8a4f89966267b9c9bfb129a9f6441b6ec72105fb72fdb0b"
+    },
+    {
+      "path": "assets/weapons/Weapon_DSR50_5.webp",
+      "sha256": "4d96d4a40d21fd337dec7615ac9b264f8bd3f0f5185db63abefc9e5feb89d8b6"
+    },
+    {
+      "path": "assets/weapons/Weapon_Sakura_5.webp",
+      "sha256": "df174f2c721d99d34c87d36a7dc138b051fa548fedc9e60c8e02446675242c92"
+    },
+    {
+      "path": "assets/weapons/Weapon_Phaetusa_5.webp",
+      "sha256": "e887167535753bab35860908ddc45b2dcc7432408c9c1049833acd994ec41c17"
+    },
+    {
+      "path": "assets/weapons/Weapon_DP12_5.webp",
+      "sha256": "f35c076f5f8582c0ba5e40f94613db86ca0f7327cbba195a57fc5c120abe7383"
+    },
+    {
+      "path": "assets/weapons/Weapon_Lewisgun_5.webp",
+      "sha256": "ad78a02da45ccf85332d1da25365fbf60922367f9249b37d74607a5f6fd01894"
+    },
+    {
+      "path": "assets/weapons/Weapon_AK15_5.webp",
+      "sha256": "e611da21d1949b5ebfeb226312c8db1cd437873d5a700c0c5d7daef638630763"
+    },
+    {
+      "path": "assets/weapons/Weapon_AN94_5.webp",
+      "sha256": "83f2b35f9ba04a5a9b867ad06df9246303afa6b948b0e3761f387e3479e11c5f"
+    },
+    {
+      "path": "assets/weapons/Weapon_AA12_5.webp",
+      "sha256": "0ad4899b2cb3b528a271422c6b6999fb2186c8645ef06dad05974cc9bb60c864"
+    },
+    {
+      "path": "assets/weapons/Weapon_PA15_5.webp",
+      "sha256": "663789160886a8ca1c38ac3554b3bcbef3ad093d3e9cb1003de6caca709a1f02"
+    },
+    {
+      "path": "assets/weapons/Weapon_UMP40_5.webp",
+      "sha256": "59054bce56c343e4b18ada1d139328a7cfd4cbba4415ee633d4a4a9b15d86d37"
+    },
+    {
+      "path": "assets/weapons/Weapon_RO635_5.webp",
+      "sha256": "829f6e93fd67663a19e46a0183e85129be2eb20f4dcaf469f9100b0e724be178"
+    },
+    {
+      "path": "assets/weapons/Weapon_UMP45_5.webp",
+      "sha256": "a90c55e224488643eb0742e626df64bd2f3a385f09df96bf4b0c941127bc451c"
+    },
+    {
+      "path": "assets/weapons/Weapon_VSK94_5.webp",
+      "sha256": "c703ec6d1dbc42b07bf0e6370710b5dae97df0c11c9a4c6e9e77dc090d8a2ffd"
+    },
+    {
+      "path": "assets/weapons/Weapon_K2_5.webp",
+      "sha256": "668fb640d2279394fc5e817113cdf56919b1017df4e06ef98eff17d59c3f2c6e"
+    },
+    {
+      "path": "assets/weapons/Weapon_HAWK12_5.webp",
+      "sha256": "36c3285786442a332e7be7a204445e0b79d1a063046e3c1bbedef96d6c78722e"
+    },
+    {
+      "path": "assets/weapons/Weapon_MP5_5.webp",
+      "sha256": "5bcfe1d775a7698bb1a3cba5aef3f076679854d1554eff0f329f79834dfcd657"
+    },
+    {
+      "path": "assets/weapons/Weapon_M1903_5.webp",
+      "sha256": "0ac7e69ea16b0d74ac90355cb39a88fd55f047549b5729cd329f4c185a9a0a2b"
+    },
+    {
+      "path": "assets/weapons/Weapon_G36KKSK_5.webp",
+      "sha256": "0f6b5f318893b8da5875fb4af195cc6bb40d911379e1f1fcd1a8df62458c68c2"
+    },
+    {
+      "path": "assets/weapons/Weapon_G28_5.webp",
+      "sha256": "24f0bdabba6d9bc1a19b73e908eda349e7411b41d64958cde9f56038ed919a1e"
+    },
+    {
+      "path": "assets/weapons/Weapon_Vector_5.webp",
+      "sha256": "28bd3007c28ad33925a3d800a02aec5d97b676714dea27eeac402bc6aafbabfa"
+    },
+    {
+      "path": "assets/weapons/Weapon_G11_5.webp",
+      "sha256": "1b0ae9cf73353c40ff402e2ae1c4aaf9a0cf97c64ee81d65a29fe99335970d58"
+    },
+    {
+      "path": "assets/weapons/Weapon_HK416_5.webp",
+      "sha256": "bfa97a24284edd63bd5efcb8a3b3c2782a3b034af2e12217d33f2d8e99cbafbe"
+    },
+    {
+      "path": "assets/weapons/Weapon_CSLS06_5.webp",
+      "sha256": "cfc28d1619d30973721ad67a762c75fe3a4e349fd4abb7da044cfb6815b83880"
+    },
+    {
+      "path": "assets/weapons/Weapon_KSVK_5.webp",
+      "sha256": "a03f88f901f9bde0ba60ed631602353149c6f6684275ea1dfb2a22e8a8cf6b87"
+    },
+    {
+      "path": "assets/weapons/Weapon_M1931_5.webp",
+      "sha256": "7becbb566365d828e9ab650fa33c2256e5f847dcf353250dac99d729e723ff1d"
+    },
+    {
+      "path": "assets/weapons/Weapon_Ullr_5.webp",
+      "sha256": "b52e90e399cfadd199acdaea626d48c078f6237fbc61932c250ab15d1dfcde3a"
+    },
+    {
+      "path": "assets/weapons/Weapon_WA2000_5.webp",
+      "sha256": "b21a4ced7b30c1063511c737c1b0da1ed5840b82a40a79f465ebfd93269b300a"
+    },
+    {
+      "path": "assets/weapons/Weapon_Pecheng_5.webp",
+      "sha256": "3b2ee472bb18192428f2000884140e004942596c676c1d7695c6ff8478ff4b6a"
+    },
+    {
+      "path": "assets/weapons/Weapon_QBZ97_5.webp",
+      "sha256": "7f96d63a921a76842e89f3a7c7a8bbcb11e2b359c435f262cded2969b98fd016"
+    },
+    {
+      "path": "assets/weapons/Weapon_M1891_5.webp",
+      "sha256": "08c5b8184710c06a1e9090712a2206485bc267131d3daad21dc27add58536ae0"
+    },
+    {
+      "path": "assets/weapons/Weapon_UMP9_5.webp",
+      "sha256": "b978de2c87c76f819464632cc6c045676b0a0b748282ef92c7bc38d82d441c4e"
+    },
+    {
+      "path": "assets/weapons/Weapon_QBZ-191_5.webp",
+      "sha256": "67908ee0f5889017e71d7c0cce03c3f4b7a764609a326b0878b0f9eb81e6c049"
+    },
+    {
+      "path": "assets/weapons/Weapon_G36_5.webp",
+      "sha256": "d47f9b46c80de78cd0b10de81f6c4642d61704872fffb8b164a7d76704d8150f"
+    },
+    {
+      "path": "assets/weapons/Weapon_SPAS-12_5.webp",
+      "sha256": "f20866bc4a2bf04a314a4fee1036534c3fb5d42f7e34dc43a1f08f9cd1c17f0c"
+    },
+    {
+      "path": "assets/weapons/Weapon_QBZ-95_5.webp",
+      "sha256": "0f5c8573104f963023f9325d5f8b5492587ded571c2eac9ddeca9663deeb2973"
+    },
+    {
+      "path": "assets/weapons/Weapon_AK-Alfa_5.webp",
+      "sha256": "5b7c73c5e69e81412e42dbdfb19f6d4d9af6d6d5a7cf1cefbb27a1dc19e4aeed"
+    },
+    {
+      "path": "assets/weapons/Weapon_Vepr12_5.webp",
+      "sha256": "cceb753c0cebb8180dff64bb7af67af7c60fa3a5fcff55b8546cce1dafecbb74"
+    },
+    {
+      "path": "assets/weapons/Weapon_NemesisGnosis_5.webp",
+      "sha256": "5ec57abfc745308f4645e3cf79608a0aa49d32e7133bf132bfac9316f4df0b5e"
+    },
+    {
+      "path": "assets/weapons/Weapon_M26_5.webp",
+      "sha256": "3cd4532e82ef966a3b70a59291a47e2122da00908e983c467ed18f75258325da"
+    },
+    {
+      "path": "assets/weapons/Weapon_SteyrTMP_5.webp",
+      "sha256": "29eea46110dce0aa3def07287caa489b6b98e55fd261595c4841ccb4eaa9f6df"
+    },
+    {
+      "path": "assets/weapons/Weapon_CZ75_5.webp",
+      "sha256": "f6cd6cebaef8b196a153ffdc94f07168c7b2c2232455c60e0fac9a0ad9b027c9"
+    },
+    {
+      "path": "assets/weapons/Weapon_PPSh41_5.webp",
+      "sha256": "42d3cfbcbf0b2e7d59e0decf836e2b8903a24113d57311d3d57f017570c69c7b"
+    },
+    {
+      "path": "assets/weapons/Weapon_BpSGssr001_5.webp",
+      "sha256": "b57695d406b9931fdffdb66a43ae49c39557eb589d4f2e37667f5559f2b19031"
+    },
+    {
+      "path": "assets/weapons/Weapon_BpMGssr001_5.webp",
+      "sha256": "8e97be763e0c02469ae8098dd61c8f4cd43c573a98655e8a8b88b618c22b719d"
+    },
+    {
+      "path": "assets/weapons/Weapon_BpKnifessr001_5.webp",
+      "sha256": "6461964167a32d4188d4c05a185d7d8fe53c87f76922e7feca4c4e1049eadda2"
+    },
+    {
+      "path": "assets/weapons/Weapon_BpARssr001_5.webp",
+      "sha256": "ce42eb497fd3d81df466cf25ed47927938668bfc247e7dad8497b1a206ea56e6"
+    },
+    {
+      "path": "assets/weapons/Weapon_BpRFssr001_5.webp",
+      "sha256": "acfec4e0a27d8d327c4c40b62e9a13a6a8252654174910974f648230b40caa78"
+    },
+    {
+      "path": "assets/weapons/Weapon_BpSMGssr001_5.webp",
+      "sha256": "e01651c64af7e26a1408c042de5e6a9cb45b36c022f77eaaa6a3e20cdc7bd7ba"
+    },
+    {
+      "path": "assets/weapons/Weapon_BpHRssr001_5.webp",
+      "sha256": "a0a88a990319a339dd391674ae69d9f4b4d85733c945489e575d512230a2f4c0"
+    },
+    {
+      "path": "assets/roles/professions/GFL2_Icon_Bulwark.png",
+      "sha256": "e7b9c288e133b02e0bab62691e8875040eafc1fcbb54d83a98060511f1c3009b"
+    },
+    {
+      "path": "assets/roles/professions/GFL2_Icon_Sentinel.png",
+      "sha256": "2d3390c3555524bb60b7d71d0340e14f4fdc519ea749fdeaa21bd6c6fc0ddc28"
+    },
+    {
+      "path": "assets/roles/professions/GFL2_Icon_Support.png",
+      "sha256": "3ddebbbd386e243ebcc6a0d868eefda707af7a08144e7342b5a231944509ec81"
+    },
+    {
+      "path": "assets/roles/professions/GFL2_Icon_Vanguard.png",
+      "sha256": "9c3a8a91d831380f2a8aba6478fb6e0be75b63254ea60d2a915c68c751890139"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_Elmo_Combined_Echelon.png",
+      "sha256": "5f14ed750a1fcde14a605ecf339c822f159808368a949af121a451e0befbb30d"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_Groza.png",
+      "sha256": "b593ac69752f8abea5aa36e0b8816a893c6ce5eb32d54e3ef42353a29a90d887"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_3RD.png",
+      "sha256": "2ef21bdad47fdc9254b987e636676a9063a6d36bab9aa061f47fbe272451fe78"
+    },
+    {
+      "path": "assets/roles/squads/Sangvis_Ferri_Logo_EN.png",
+      "sha256": "c1a9b6c1d387dc9fa9a74ad589127e888b2d98498c352ab7941d9151cec1e5e1"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_Sparkle.png",
+      "sha256": "8610dfebfa03bc49d75dc30749073a053e79415d6ea1baf797b66481a8409a44"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_404.png",
+      "sha256": "92c63247e58b71d4b8000e4185d669349f606d3b5929986500d9376692fb0dda"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_404_B.png",
+      "sha256": "bfb37cc77483ed881c69957feba0f01ca5652c8990691b8822c1d7de98be9b36"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_DEFY.png",
+      "sha256": "fe4f7d16923c47e25db2e844a4b80cd66b5408d4f2d904d28c232634c8d9bed0"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_AR.png",
+      "sha256": "5b8e6a5101e6404a5b4cf3221a028c0c8bc653be053fb2ece1da5f3d60b95676"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_Frostfall.png",
+      "sha256": "39b8dadc5811d66ff2ed40f5e2600836e4a3b7ce3cb1848979ddd0f1277055ba"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_Monsoon.png",
+      "sha256": "aa9e8079bfe7893f9e3736d44baea75c0aab6f3edd840bde7ed60451fceb1971"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_Doll_Community.png",
+      "sha256": "b55ad7dc5cb2a464844040d1f155401db21f2457dfd9bef95a20504949b335d4"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_Zucchero.png",
+      "sha256": "3bb5faf790405228be5adba6c934079b581517103133751be2ff035e9d9e0325"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_POL03.png",
+      "sha256": "6ffb576db4d4b8a804f4def3da61bf617f0e2f1623a56e2a312595bff600cf8c"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_SSAOU.png",
+      "sha256": "8d275d48ddd3e12e4d7abfb60cd54511ebf1db723c4b464291c25662c122404d"
+    },
+    {
+      "path": "assets/roles/squads/GFL2_Team_16LAB.png",
+      "sha256": "f7767977bd262932051baad998f2982c98dfeed2b8ba837d591157f6bb4a1638"
     }
-  ]
+  ],
+  "calendar": {
+    "path": "poolCatalog.json",
+    "sha256": "e463d74836c6cbed2fbc95c572b3b379427863b4db55f48f3f672aa635fd80a4"
+  }
 }

@@ -1,5 +1,17 @@
 {
+  "catalogPreviews": {
+    "告死鳥": {
+      "path": "../assets/catalog/previews/cn-gaosiniao.webp",
+      "source": "https://www.taptap.cn/moment/878358068767754191"
+    }
+  },
   "weapons": {
+    "閾限風暴": "../assets/weapons/Weapon_Kuro_5.webp",
+    "蓋婭終結": "../assets/weapons/Weapon_Destroyer_5.webp",
+    "天鵝之死": "../assets/weapons/Weapon_Igla_5.webp",
+    "惡兆之鑰": "../assets/weapons/Weapon_Agent_5.webp",
+    "斯諾特拉": "../assets/weapons/Weapon_Cecilia_5.webp",
+    "畢宿五": "../assets/weapons/Weapon_ColphneDoppelgaenger_5.webp",
     "銀翼匹絲緹": "../assets/weapons/Weapon_Eagletta_5.webp",
     "懺悔羅盤": "../assets/weapons/Weapon_Asteria_5.webp",
     "切爾諾伯格": "../assets/weapons/Weapon_Koleda_5.webp",
@@ -63,5 +75,476 @@
     "喧鬧惡靈": "../assets/weapons/Weapon_BpHRssr001_5.webp"
   },
   "source": "https://gf2.mcc.wiki/weapon",
-  "rarity": 5
+  "rarity": 5,
+  "presentation": {
+    "../assets/weapons/Weapon_AA12_5.webp": {
+      "inset": "inset(21.88% 6.64% 1.56% 3.52%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_AK-Alfa_5.webp": {
+      "inset": "inset(21.88% 3.52% 10.94% 3.52%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_AK15_5.webp": {
+      "inset": "inset(20.31% 4.69% 14.84% 3.52%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_AN94_5.webp": {
+      "inset": "inset(22.66% 5.86% 13.28% 2.73%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Agent_5.webp": {
+      "inset": "inset(25.38% 7.12% 16.92% 5.58%)",
+      "size": [
+        520,
+        260
+      ]
+    },
+    "../assets/weapons/Weapon_Asteria_5.webp": {
+      "inset": "inset(23.44% 2.73% 15.62% 1.95%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BlackOTs14_5.webp": {
+      "inset": "inset(15.62% 13.28% 6.25% 5.47%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BpARssr001_5.webp": {
+      "inset": "inset(14.84% 12.89% 8.59% 5.47%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BpHRssr001_5.webp": {
+      "inset": "inset(23.44% 32.03% 20.31% 32.03%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BpKnifessr001_5.webp": {
+      "inset": "inset(38.28% 2.34% 37.50% 1.56%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BpMGssr001_5.webp": {
+      "inset": "inset(29.69% 11.33% 26.56% 11.33%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BpRFssr001_5.webp": {
+      "inset": "inset(24.22% 1.17% 21.88% 0.78%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BpSGssr001_5.webp": {
+      "inset": "inset(32.03% 11.33% 28.91% 11.33%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_BpSMGssr001_5.webp": {
+      "inset": "inset(19.53% 4.30% 8.59% 11.33%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_CSLS06_5.webp": {
+      "inset": "inset(24.22% 4.69% 18.75% 9.77%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_CZ75_5.webp": {
+      "inset": "inset(24.22% 28.91% 19.53% 25.00%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Cecilia_5.webp": {
+      "inset": "inset(20.00% 10.00% 8.08% 12.31%)",
+      "size": [
+        520,
+        260
+      ]
+    },
+    "../assets/weapons/Weapon_ColphneDoppelgaenger_5.webp": {
+      "inset": "inset(25.38% 32.12% 18.08% 25.96%)",
+      "size": [
+        520,
+        260
+      ]
+    },
+    "../assets/weapons/Weapon_DP12_5.webp": {
+      "inset": "inset(21.88% 9.38% 19.53% 7.03%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_DSR50_5.webp": {
+      "inset": "inset(25.00% 4.69% 16.41% 4.30%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Destroyer_5.webp": {
+      "inset": "inset(29.23% 6.54% 21.92% 6.92%)",
+      "size": [
+        520,
+        260
+      ]
+    },
+    "../assets/weapons/Weapon_Eagletta_5.webp": {
+      "inset": "inset(16.41% 22.27% 12.50% 17.19%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Faelynn_5.webp": {
+      "inset": "inset(28.12% 3.52% 15.62% 2.34%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_G11_5.webp": {
+      "inset": "inset(17.97% 11.33% 20.31% 10.94%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_G28_5.webp": {
+      "inset": "inset(24.22% 2.73% 20.31% 1.56%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_G36KKSK_5.webp": {
+      "inset": "inset(25.00% 2.34% 9.38% 1.56%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_G36_5.webp": {
+      "inset": "inset(21.09% 3.91% 17.19% 3.52%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_HAWK12_5.webp": {
+      "inset": "inset(24.22% 2.73% 24.22% 2.34%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_HK416_5.webp": {
+      "inset": "inset(25.00% 4.69% 9.38% 3.91%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Igla_5.webp": {
+      "inset": "inset(40.00% 7.12% 33.85% 8.27%)",
+      "size": [
+        520,
+        260
+      ]
+    },
+    "../assets/weapons/Weapon_K2_5.webp": {
+      "inset": "inset(19.53% 2.34% 11.72% 0.39%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_KSVK_5.webp": {
+      "inset": "inset(22.66% 1.56% 4.69% 1.95%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Koleda_5.webp": {
+      "inset": "inset(21.09% 2.73% 10.16% 2.34%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Kuro_5.webp": {
+      "inset": "inset(22.31% 10.96% 12.69% 5.00%)",
+      "size": [
+        520,
+        260
+      ]
+    },
+    "../assets/weapons/Weapon_Lewisgun_5.webp": {
+      "inset": "inset(23.44% 9.77% 15.62% 10.16%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Liushih_5.webp": {
+      "inset": "inset(24.22% 2.34% 28.91% 2.34%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_M1891_5.webp": {
+      "inset": "inset(22.66% 1.56% 25.78% 1.56%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_M1903_5.webp": {
+      "inset": "inset(34.38% 2.73% 23.44% 2.73%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_M1931_5.webp": {
+      "inset": "inset(31.25% 7.03% 27.34% 7.42%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_M200_5.webp": {
+      "inset": "inset(29.69% 2.34% 14.84% 1.95%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_M26_5.webp": {
+      "inset": "inset(22.66% 6.25% 7.81% 4.30%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_MK23_5.webp": {
+      "inset": "inset(11.72% 23.44% 12.50% 23.44%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_MP5_5.webp": {
+      "inset": "inset(26.56% 8.59% 8.59% 12.50%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Mityl_5.webp": {
+      "inset": "inset(17.97% 12.89% 21.09% 12.50%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_NemesisGnosis_5.webp": {
+      "inset": "inset(23.44% 1.17% 17.19% 1.56%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_PA15_5.webp": {
+      "inset": "inset(29.69% 22.66% 14.84% 22.66%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_PPSh41_5.webp": {
+      "inset": "inset(25.00% 4.30% 18.75% 2.73%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Pecheng_5.webp": {
+      "inset": "inset(13.28% 0.78% 14.06% 2.34%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Phaetusa_5.webp": {
+      "inset": "inset(36.72% 1.95% 35.94% 1.95%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_QBZ-191_5.webp": {
+      "inset": "inset(21.09% 1.95% 14.06% 1.17%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_QBZ-95_5.webp": {
+      "inset": "inset(14.84% 10.94% 12.50% 10.94%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_QBZ97_5.webp": {
+      "inset": "inset(25.00% 10.55% 10.16% 9.38%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_RO635_5.webp": {
+      "inset": "inset(22.66% 8.59% 5.47% 5.08%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_SPAS-12_5.webp": {
+      "inset": "inset(30.47% 2.34% 26.56% 1.56%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Sakura_5.webp": {
+      "inset": "inset(21.09% 8.59% 6.25% 5.47%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Sextans_5.webp": {
+      "inset": "inset(32.03% 3.12% 26.56% 1.56%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Soppo_5.webp": {
+      "inset": "inset(17.19% 1.95% 10.16% 2.34%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_SteyrTMP_5.webp": {
+      "inset": "inset(18.75% 14.84% 3.12% 14.45%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_UMP40_5.webp": {
+      "inset": "inset(19.53% 12.11% 6.25% 10.94%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_UMP45_5.webp": {
+      "inset": "inset(24.22% 11.72% 7.81% 8.59%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_UMP9_5.webp": {
+      "inset": "inset(27.34% 11.72% 11.72% 11.72%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Ullr_5.webp": {
+      "inset": "inset(34.38% 5.86% 28.91% 6.64%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_VSK94_5.webp": {
+      "inset": "inset(23.44% 8.59% 16.41% 5.86%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Vector_5.webp": {
+      "inset": "inset(20.31% 10.16% 6.25% 7.03%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Vepr12_5.webp": {
+      "inset": "inset(19.53% 4.69% 16.41% 4.69%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_WA2000_5.webp": {
+      "inset": "inset(29.69% 10.94% 25.00% 8.59%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Welrodmk2_5.webp": {
+      "inset": "inset(26.56% 19.14% 19.53% 18.75%)",
+      "size": [
+        256,
+        128
+      ]
+    }
+  }
 }

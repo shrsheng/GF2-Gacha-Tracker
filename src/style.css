@@ -203,6 +203,22 @@ button { cursor: pointer; }
 }
 .dropdown-content button:hover { background: #f2f5f8; }
 .dropdown-content .danger-menu-item { color: var(--danger); border-top: 1px solid var(--border); }
+#moreFunctionsBtn { position: relative; }
+.update-notice-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border-radius: 50%;
+  background: #a84624;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+}
+.menu-update-notice { margin-inline-start: 8px; color: #a34324; font-size: 11px; font-weight: 700; }
 
 .sync-panel {
   display: flex;
@@ -1851,7 +1867,7 @@ html.overlay-open .toast-region { z-index: 280; }
   .app-brand { display: flex; padding: 0; }
   .brand-logo-button,.official-brand-logo { width: 88px; height: 45px; }
   .app-sidebar > .account-switcher-btn { width: 100%; min-height: 43px; margin: 0; }
-  .app-nav { grid-column: 1/-1; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px; overflow: visible; }
+  .app-nav { grid-column: 1/-1; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 3px; overflow: visible; }
   .sidebar-data-label,.sidebar-footer { display: none; }
   .data-center-nav { width: 100%; margin: 0; border: 0; }
   .nav-item { width: 100%; min-width: 0; min-height: 38px; justify-content: center; gap: 3px; padding: 5px 3px; font-size: 13px; text-align: center; }
@@ -1869,6 +1885,7 @@ html.overlay-open .toast-region { z-index: 280; }
   .drawer-metric-row b { font-size: 17px; }
 }
 @media (max-width: 380px) {
+  .app-nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .nav-item { font-size: 12px; }
   .app-content { padding-inline: 10px; }
   #progressPage .compact-loadout-summary { grid-template-columns: minmax(0,1fr); }

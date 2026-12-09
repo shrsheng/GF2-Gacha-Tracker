@@ -4,10 +4,14 @@ const fs = require("fs");
 const crypto = require("crypto");
 const { pathToFileURL } = require("url");
 const poolResolver = require("./src/pool-resolver");
+const poolCatalog = require("./src/pool-catalog");
+const {calendarFile, validateCatalogData} = require("./src/catalog-data-format");
 const syncService = require("./src/sync-service");
 let activeSync = null;
 let pendingIdentityConfirmation = null;
 let activeCatalogUpdate=false;
+let calendarRefresh = null;
+let launchUpdateCheck;
 
 
 let dataDir;
@@ -308,8 +312,12 @@ function resolveDownloadedAsset(assetPath, preferUser) {
   const relativePath = assetPath.slice("../assets/".length);
   const downloadedPath = path.join(dataDir, "assets", relativePath);
   const bundledPath = path.join(__dirname, "assets", relativePath);
-  return (preferUser || !fs.existsSync(bundledPath)) && fs.existsSync(downloadedPath)
-    ? pathToFileURL(downloadedPath).href : assetPath;
+  if (!(preferUser || !fs.existsSync(bundledPath))) return assetPath;
+  const image = fs.statSync(downloadedPath, {throwIfNoEntry: false});
+  if (!image?.isFile()) return assetPath;
+  const url = pathToFileURL(downloadedPath);
+  url.searchParams.set("updated", String(image.mtimeMs));
+  return url.href;
 }
 
 function resolveMapAssetPaths(value, preferUser = preferManagedUserCatalog()) {
@@ -328,42 +336,55 @@ function validateUpdatePath(relativePath) {
     throw new Error(`更新清單包含不安全路徑：${relativePath}`);
   }
   const mapFiles=new Set(["itemMap.json","signatureMap.json","characterArtMap.json","weaponArtMap.json",
-    "outfitPoolMap.json","poolMap.generated.json","poolHistory.json"]);
+    "outfitPoolMap.json","poolMap.generated.json","poolHistory.json",calendarFile]);
   if (!mapFiles.has(normalized) && !(normalized.startsWith("assets/") && /\.(png|webp|jpe?g)$/i.test(normalized))) {
     throw new Error(`不支援的更新檔案格式：${relativePath}`);
   }
   return normalized;
 }
 
-function validateCatalogData(relativePath, data) {
-  const object = value => !!value && typeof value === "object" && !Array.isArray(value);
-  const string = value => typeof value === "string";
-  const optionalArray = value => value == null || Array.isArray(value);
-  let valid = object(data);
-  if (valid && relativePath === "itemMap.json") {
-    valid = Object.values(data).every(item => object(item) && string(item.name) &&
-      string(item.type) && string(item.rarity));
-  } else if (valid && relativePath === "signatureMap.json") {
-    valid = Object.values(data).every(string);
-  } else if (valid && relativePath === "characterArtMap.json") {
-    valid = object(data.roles) && Object.values(data.roles).every(role => object(role) &&
-      ["head","display","illustration"].every(field => role[field] == null || string(role[field]))) &&
-      (data.wallpapers == null || object(data.wallpapers));
-  } else if (valid && relativePath === "weaponArtMap.json") {
-    valid = object(data.weapons) && Object.values(data.weapons).every(string);
-  } else if (valid && relativePath === "outfitPoolMap.json") {
-    valid = object(data.pools) && Object.values(data.pools).every(pool => object(pool) && optionalArray(pool.rareItems));
-  } else if (valid && ["poolMap.generated.json","poolHistory.json"].includes(relativePath)) {
-    valid = Array.isArray(data.pools) && optionalArray(data.externalComparisons) &&
-      data.pools.every(pool => object(pool) && pool.poolId != null && String(pool.poolId) !== "" &&
-        Number.isInteger(Number(pool.poolType)) && Number(pool.poolType) > 0 &&
-        ["featuredFiveStar","featuredFourStar","selectionCandidates","sources","externalSchedules","periodAliases","scheduleRevisions"]
-          .every(field => optionalArray(pool[field])) &&
-        (pool.featuredFiveStar || []).every(object) &&
-        (pool.selectionCandidates || []).every(object));
-  }
-  if (!valid) throw new Error(`${relativePath} 資料表格式錯誤，現有資料已保留`);
+function readPoolCalendar() {
+  const bundledVersion = readJsonFile(path.join(__dirname, "data-update-manifest.json"), null)?.version;
+  const bundled = {version: bundledVersion, data: readJsonFile(path.join(__dirname, calendarFile), null)};
+  const installed = readJsonFile(dataUpdateStateFile, null);
+  const local = {version: installed?.calendarVersion, data: readJsonFile(path.join(dataDir, calendarFile), null)};
+  const cached = readJsonFile(path.join(dataDir, "calendar-cache.json"), null);
+  return [local, cached, bundled].filter(entry => entry?.version && poolCatalog.validateData(entry.data))
+    .sort((a, b) => compareCatalogVersions(b.version, a.version) ?? 0)[0] || bundled;
 }
+
+async function refreshPoolCalendar() {
+  const current = readPoolCalendar();
+  const manifest = await downloadDataManifest();
+  const file = manifest.calendar;
+  if (file && file.path !== calendarFile) throw new Error("卡池時程路徑錯誤");
+  if (!file || compareCatalogVersions(manifest.version, current.version) !== 1) return {changed: false};
+  const url = new URL(file.url || calendarFile, manifest.baseUrl || new URL(".", dataUpdateManifestUrl));
+  if (url.protocol !== "https:") throw new Error("時程更新網址必須使用 HTTPS");
+  const response = await fetch(url.href, {cache: "no-store", signal: AbortSignal.timeout(15_000)});
+  if (!response.ok) throw new Error(`下載卡池時程失敗（HTTP ${response.status}）`);
+  const buffer = Buffer.from(await response.arrayBuffer());
+  if (buffer.length > 2 * 1024 * 1024 || crypto.createHash("sha256").update(buffer).digest("hex") !== String(file.sha256 || "").toLowerCase()) {
+    throw new Error("卡池時程校驗失敗");
+  }
+  const data = JSON.parse(buffer.toString("utf8"));
+  validateCatalogData(calendarFile, data);
+  if (compareCatalogVersions(manifest.version, readPoolCalendar().version) !== 1) return {changed: false};
+  writeFileAtomic(path.join(dataDir, "calendar-cache.json"), JSON.stringify({version: manifest.version, data}));
+  return {changed: true};
+}
+
+ipcMain.handle("load-pool-catalog", () => {
+  ensureDataFile();
+  return readPoolCalendar().data;
+});
+
+ipcMain.handle("refresh-pool-catalog", async () => {
+  ensureDataFile();
+  if (activeCatalogUpdate) return {changed: false};
+  if (!calendarRefresh) calendarRefresh = refreshPoolCalendar().finally(() => { calendarRefresh = null; });
+  return calendarRefresh;
+});
 
 function catalogUpdateJournalPath() {
   return path.join(dataDir,"catalog-update-journal.json");
@@ -543,22 +564,31 @@ ipcMain.handle("update-item-map", async () => {
   try {
     const manifest=await downloadDataManifest();
     const bundledVersion=readJsonFile(path.join(__dirname,"data-update-manifest.json"),null)?.version;
-    const installedVersion=readJsonFile(dataUpdateStateFile,null)?.version;
+    const installed = readJsonFile(dataUpdateStateFile, null);
+    const installedVersion = installed?.version;
     if (compareCatalogVersions(manifest.version, manifest.version) === null) throw new Error("資料更新清單的版本格式錯誤");
     if ([bundledVersion,installedVersion].some(version => compareCatalogVersions(manifest.version,version) === -1)) {
       throw new Error("線上資料版本較舊，已保留目前的資料表");
     }
     const baseUrl=String(manifest.baseUrl||new URL(".",dataUpdateManifestUrl).href);
     const pendingFiles=[],paths=new Set();
+    const archiveDigests = {};
     let totalBytes=0,unchangedCount=0;
-    for (const file of manifest.files) {
+    if (manifest.calendar && manifest.calendar.path !== calendarFile) throw new Error("卡池時程路徑錯誤");
+    const entries = manifest.calendar ? [...manifest.files, manifest.calendar] : manifest.files;
+    for (const file of entries) {
       const relativePath=validateUpdatePath(file.path);
       if(paths.has(relativePath)) throw new Error("資料更新清單含重複檔案");
       paths.add(relativePath);
       if(!/^[a-f0-9]{64}$/i.test(String(file.sha256||""))) throw new Error("資料更新清單缺少校驗值");
+      const sourceHash = file.sha256.toLowerCase();
       const destination=path.join(dataDir,relativePath);
       const local=fs.existsSync(destination)?destination:path.join(__dirname,relativePath);
-      if(fs.existsSync(local)&&crypto.createHash("sha256").update(fs.readFileSync(local)).digest("hex")===file.sha256.toLowerCase()){
+      const localHash = fs.existsSync(local) ? crypto.createHash("sha256").update(fs.readFileSync(local)).digest("hex") : null;
+      const previousArchive = installed?.archiveDigests?.[relativePath];
+      const archiveMatches = localHash && previousArchive?.source === sourceHash && previousArchive.stored === localHash;
+      if (localHash === sourceHash || archiveMatches) {
+        if (archiveMatches) archiveDigests[relativePath] = previousArchive;
         unchangedCount++;
         continue;
       }
@@ -569,11 +599,11 @@ ipcMain.handle("update-item-map", async () => {
       const buffer=Buffer.from(await response.arrayBuffer());
       totalBytes+=buffer.length;
       if(buffer.length>50*1024*1024||totalBytes>200*1024*1024) throw new Error("資料更新檔案超過大小限制");
-      if(crypto.createHash("sha256").update(buffer).digest("hex")!==file.sha256.toLowerCase()) throw new Error(`${relativePath} 校驗失敗`);
+      if(crypto.createHash("sha256").update(buffer).digest("hex")!==sourceHash) throw new Error(`${relativePath} 校驗失敗`);
       if(relativePath.endsWith(".json")) {
         validateCatalogData(relativePath, JSON.parse(buffer.toString("utf8")));
       }
-      pendingFiles.push({relativePath,buffer});
+      pendingFiles.push({relativePath,buffer,sourceHash});
     }
 
     // Validate every download before touching the active catalog. Periods
@@ -584,8 +614,13 @@ ipcMain.handle("update-item-map", async () => {
       const incoming=JSON.parse(file.buffer.toString("utf8"));
       if(!Array.isArray(incoming.pools)) throw new Error("卡池資料格式錯誤");
       file.buffer=Buffer.from(JSON.stringify(mergeStoredPoolArchive(file.relativePath,incoming),null,2));
+      archiveDigests[file.relativePath] = {
+        source: file.sourceHash,
+        stored: crypto.createHash("sha256").update(file.buffer).digest("hex")
+      };
     }
-    commitCatalogUpdate(pendingFiles,{version:manifest.version||"unknown",updatedAt:new Date().toISOString(),files:[...paths]});
+    const calendarVersion = paths.has(calendarFile) ? manifest.version : installed?.calendarVersion;
+    commitCatalogUpdate(pendingFiles,{version:manifest.version||"unknown",updatedAt:new Date().toISOString(),files:[...paths],calendarVersion,archiveDigests});
     return {version:manifest.version||"unknown",count:Object.keys(loadItemMap()).length,
       fileCount:pendingFiles.length,unchangedCount,imageCount:pendingFiles.filter(file=>/\.(png|webp|jpe?g)$/i.test(file.relativePath)).length};
   } finally {
@@ -730,7 +765,7 @@ ipcMain.handle("load-outfit-pool-map", () => {
   return resolveMapAssetPaths(mergeDataMap(
     bundledOutfitPoolMapFile,
     userOutfitPoolMapFile,
-    ["pools"]
+    ["pools", "itemMatchers"]
   ));
 });
 
@@ -1035,7 +1070,7 @@ ipcMain.handle("cancel-sync",()=>{
   return true;
 });
 
-ipcMain.handle("check-app-update", async () => {
+async function checkAppUpdate() {
   const currentVersion = app.getVersion();
 
   const response = await fetch(
@@ -1065,6 +1100,21 @@ ipcMain.handle("check-app-update", async () => {
     releaseUrl: release.html_url,
     hasUpdate: isNewerVersion(latestVersion, currentVersion)
   };
+}
+
+ipcMain.handle("check-app-update", checkAppUpdate);
+
+ipcMain.handle("check-launch-updates", () => {
+  ensureDataFile();
+  launchUpdateCheck ??= Promise.allSettled([downloadDataManifest(), checkAppUpdate()]).then(([data, release]) => {
+    const bundled = readJsonFile(path.join(__dirname, "data-update-manifest.json"), null)?.version;
+    const installed = readJsonFile(dataUpdateStateFile, null)?.version;
+    const versions = [bundled, installed].filter(version => compareCatalogVersions(version, version) === 0);
+    const hasDataUpdate = data.status === "fulfilled" && versions.length > 0
+      && versions.every(version => compareCatalogVersions(data.value.version, version) === 1);
+    return {hasDataUpdate, hasAppUpdate: release.status === "fulfilled" && release.value.hasUpdate};
+  });
+  return launchUpdateCheck;
 });
 
 ipcMain.handle("open-external-url", async (event, url) => {

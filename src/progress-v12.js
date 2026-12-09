@@ -2,14 +2,20 @@ const progressV12 = { mode:"combined",search:"",sort:"recent",filter:"all",teams
 const PROGRESS_V12_PREF="gf2.progress.preferences.v2";
 let progressDataCache=null;
 
-const characterProfilesV12 = window.gf2CharacterProfiles;
-const profilesByNameV12 = new Map(Object.values(characterProfilesV12.roles).map(profile => [profile.name, profile]));
 let progressTeamControl, progressTeamFilter, progressTeamSummary, progressTeamOptions;
-const teamChoicesV12 = {...characterProfilesV12.teams, unknown: {name: "未確認小隊"}};
+let displayedTeamsV12;
+const unknownTeamV12 = {name: "未確認小隊"};
+
+function teamDetailsV12(key) {
+  const teams = characterArtMap.profiles?.teams;
+  return teams && Object.hasOwn(teams, key) ? teams[key] : unknownTeamV12;
+}
 
 function characterProfileV12(name) {
+  const profiles = characterArtMap.profiles?.roles;
+  if (!profiles) return undefined;
   const officialId = characterArtMap.roles?.[name]?.officialId;
-  return characterProfilesV12.roles[officialId] || profilesByNameV12.get(name);
+  return profiles[officialId] || Object.values(profiles).find(profile => profile.name === name);
 }
 
 function characterTeamV12(name) {
@@ -18,8 +24,8 @@ function characterTeamV12(name) {
 
 function characterIdentityV12(name) {
   const profile = characterProfileV12(name);
-  const team = teamChoicesV12[profile?.team || "unknown"];
-  const profession = characterProfilesV12.professions[profile?.profession];
+  const team = teamDetailsV12(profile?.team);
+  const profession = characterArtMap.profiles?.professions?.[profile?.profession];
   const icon = profession
     ? `<img class="character-profession-icon" src="${escapeHtml(profession.icon)}" alt="${escapeHtml(profession.name)}" title="${escapeHtml(profession.name)}">`
     : "";
@@ -42,6 +48,18 @@ function renderTeamFilterV12(mode, available) {
     progressTeamFilter.open = false;
     return;
   }
+  const teams = characterArtMap.profiles?.teams;
+  if (displayedTeamsV12 !== teams || !progressTeamOptions.hasChildNodes()) {
+    displayedTeamsV12 = teams;
+    const entries = [...Object.entries(teams || {}), ["unknown", unknownTeamV12]];
+    if (teams) progressV12.teams = progressV12.teams.filter(key => key === "unknown" || Object.hasOwn(teams, key));
+    progressTeamOptions.innerHTML = entries.map(([key, team]) => {
+      const logo = team.logo
+        ? `<img src="${escapeHtml(team.logo)}" alt="" style="--team-inset:${escapeHtml(team.inset)}">`
+        : '<span class="team-option-empty" aria-hidden="true">—</span>';
+      return `<label><input type="checkbox" value="${escapeHtml(key)}">${logo}<span>${escapeHtml(team.name)}</span><small>0</small></label>`;
+    }).join("");
+  }
   const counts = new Map();
   for (const item of available) {
     const team = characterTeamV12(item.name);
@@ -52,7 +70,7 @@ function renderTeamFilterV12(mode, available) {
     input.checked = progressV12.teams.includes(input.value);
     input.closest("label").querySelector("small").textContent = count;
   }
-  const selected = progressV12.teams.map(key => teamChoicesV12[key].name);
+  const selected = progressV12.teams.map(key => teamDetailsV12(key).name);
   progressTeamSummary.textContent = selected.length === 0 ? "全部小隊" : selected.length === 1 ? selected[0] : `已選 ${selected.length} 隊`;
   progressTeamFilter.querySelector("summary").title = selected.length ? selected.join("、") : "全部小隊";
 }
@@ -73,14 +91,8 @@ function initTeamFilterV12() {
   progressTeamSummary = document.getElementById("progressTeamSummary");
   progressTeamOptions = document.getElementById("progressTeamOptions");
   progressV12.teams = Array.isArray(progressV12.teams)
-    ? [...new Set(progressV12.teams.filter(key => typeof key === "string" && Object.hasOwn(teamChoicesV12, key)))]
+    ? [...new Set(progressV12.teams.filter(key => typeof key === "string"))]
     : [];
-  progressTeamOptions.innerHTML = Object.entries(teamChoicesV12).map(([key, team]) => {
-    const logo = team.logo
-      ? `<img src="${escapeHtml(team.logo)}" alt="" style="--team-inset:${escapeHtml(team.inset)}">`
-      : '<span class="team-option-empty" aria-hidden="true">—</span>';
-    return `<label><input type="checkbox" value="${escapeHtml(key)}">${logo}<span>${escapeHtml(team.name)}</span><small>0</small></label>`;
-  }).join("");
   progressTeamOptions.addEventListener("change", event => {
     if (event.target.type !== "checkbox") return;
     progressV12.teams = [...progressTeamOptions.querySelectorAll("input:checked")].map(input => input.value);
@@ -366,7 +378,7 @@ function itemPeriodsV12(item){if(item.kind!=="combined")return item.periods.map(
 function drawerMetricsV12(item){const metric=metricValuesV12(item);return`<div class="drawer-metric-sections"><section><h4>出貨效率</h4><div class="drawer-metric-row drawer-metric-row-two"><div><span>菁英機率</span><b>${metric.eliteRate}</b></div><div><span>平均菁英抽數</span><b>${metric.eliteCost}</b></div></div></section><section><h4 title="依已完成且成本可確認的 UP 出貨計算，未完成墊抽與未歸屬抽歪保留在卡池統計">UP 表現</h4><div class="drawer-metric-row"><div><span title="成本可確認的 UP 次數除以已完成的 UP 取得總成本">UP 機率</span><b>${metric.upProbability}</b></div><div><span title="已完成的 UP 取得總成本除以成本可確認的 UP 次數">平均 UP 抽數</span><b>${metric.upCost}</b></div><div><span>命中率</span><b>${metric.hitRate}</b><em class="drawer-hit-summary"><span>${item.up} UP／${item.off} 歪</span>${item.unknownCost ? `<span class="drawer-confidence-note">成本未知 ${item.unknownCost} 次</span>` : ""}</em></div></div></section></div>`}
 
 function characterDrawerClassV12(art, item) {
-  const clearCorners = window.gf2ArtDrawerClearCorners?.includes(getArtMetadataKey(art));
+  const clearCorners = getArtPresentation(art)?.drawerClearCorners;
   const needsFooter = !clearCorners || item.unknownCost || item.externalCount || item.acquisitionPulls >= 100000;
   return `character-drawer-hero${needsFooter ? " has-art-footer" : ""}`;
 }

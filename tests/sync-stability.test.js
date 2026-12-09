@@ -14,7 +14,7 @@ const requireLocal=createRequire(path.join(root,"main.js"));
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),"gf2-sync-test-"));
 const handlers=new Map();
 const electron={
-  app:{getPath:()=>dir,whenReady:()=>({then(){}}),on(){}},
+  app:{getPath:()=>dir,getVersion:()=>requireLocal("./package.json").version,whenReady:()=>({then(){}}),on(){}},
   ipcMain:{handle:(name,fn)=>handlers.set(name,fn)}
 };
 const counters={mapReads:0,pages:0};
@@ -378,7 +378,7 @@ try {
 
   // Every released catalog must pass the same validation used by the updater.
   const manifest=require("../data-update-manifest.json");
-  for (const file of manifest.files) {
+  for (const file of [...manifest.files, manifest.calendar]) {
     const buffer=fs.readFileSync(path.join(root,file.path));
     assert.equal(require("node:crypto").createHash("sha256").update(buffer).digest("hex"),file.sha256);
     if (file.path.endsWith(".json")) {
@@ -389,6 +389,10 @@ try {
   }
   for (const [file,data] of [["itemMap.json",{bad:null}],["poolMap.generated.json",{pools:[null]}],
     ["characterArtMap.json",{roles:{bad:null}}],["signatureMap.json",{bad:1}],
+    ["characterArtMap.json",{roles:{},profiles:{roles:{},professions:{},teams:{
+      "invalid-squad":{name:"測試小隊",logo:"../assets/roles/squads/logo.png",inset:"inset(0% 55% 0% 60%)"}
+    }}}],
+    ["weaponArtMap.json",{weapons:{},presentation:{"../assets/weapons/test.webp":{inset:"inset(0% 0% 0% 0%)",size:[0,32]}}}],
     ["outfitPoolMap.json",{pools:{bad:{rareItems:"wrong"}}}]]) {
     context.catalogFile=file;
     context.catalogData=data;
@@ -511,22 +515,33 @@ try {
   const originalRecordsBeforeCatalog = plain(checkRecords());
   const priorSignature = fs.readFileSync(catalogA,"utf8");
   const catalogFiles = new Map();
-  let offeredVersion = "2026.11.29.1", offeredFiles = [];
+  const bundledVersion = require("../data-update-manifest.json").version;
+  const nextCatalogVersion = bundledVersion.split(".").map(Number);
+  nextCatalogVersion[nextCatalogVersion.length - 1]++;
+  let offeredVersion = nextCatalogVersion.join("."), offeredFiles = [], offeredCalendar;
   const offer = (file, value, wrongHash = false) => {
-    const buffer = Buffer.from(JSON.stringify(value));
+    const buffer = Buffer.isBuffer(value) ? value : Buffer.from(JSON.stringify(value));
     catalogFiles.set(file,buffer);
     return {path:file,sha256:wrongHash ? "0".repeat(64) :
       require("node:crypto").createHash("sha256").update(buffer).digest("hex")};
   };
+  const launchRequests = [];
   context.fetch = async url => {
+    launchRequests.push(url);
+    if (url.endsWith("/releases/latest")) {
+      return {ok:true,json:async()=>({tag_name:"v9.0.0"})};
+    }
     if (url.endsWith("/data-update-manifest.json")) {
-      return {ok:true,json:async()=>({version:offeredVersion,baseUrl:"https://example.invalid/",files:offeredFiles})};
+      return {ok:true,json:async()=>({version:offeredVersion,baseUrl:"https://example.invalid/",files:offeredFiles,calendar:offeredCalendar})};
     }
     const file = new URL(url).pathname.slice(1);
     const buffer = catalogFiles.get(file);
     assert.ok(buffer,file);
     return {ok:true,arrayBuffer:async()=>buffer};
   };
+  const launchNotices = await Promise.all([call("check-launch-updates"), call("check-launch-updates")]);
+  assert.deepEqual(plain(launchNotices), [{hasDataUpdate:true,hasAppUpdate:true},{hasDataUpdate:true,hasAppUpdate:true}]);
+  assert.equal(launchRequests.length, 2);
   const newSignature = offer("signatureMap.json",{海倫:"謎語永護"});
   offeredFiles=[newSignature,offer("poolMap.generated.json",{pools:[null]})];
   await assert.rejects(call("update-item-map"),/資料表格式錯誤/);
@@ -540,10 +555,87 @@ try {
   assert.equal(updated.fileCount,1);
   assert.deepEqual(JSON.parse(fs.readFileSync(catalogA,"utf8")),{海倫:"謎語永護"});
   assert.deepEqual(plain(checkRecords()),originalRecordsBeforeCatalog);
-  offeredVersion="2026.11.28.3";
+  offeredVersion=bundledVersion;
   await assert.rejects(call("update-item-map"),/線上資料版本較舊/);
   assert.deepEqual(plain(checkRecords()),originalRecordsBeforeCatalog);
   console.log("Online catalog transaction: valid update, invalid structure, wrong hash, downgrade and original-record preservation passed");
+
+  const baseCalendar = plain(call("load-pool-catalog"));
+  const correction = structuredClone(baseCalendar);
+  correction.forecastData.announcements["阿斯緹亞"].start = "2026-12-11";
+  nextCatalogVersion[nextCatalogVersion.length - 1]++;
+  offeredVersion = nextCatalogVersion.join(".");
+  offeredCalendar = offer("poolCatalog.json", correction, true);
+  await assert.rejects(call("refresh-pool-catalog"), /時程校驗失敗/);
+  assert.deepEqual(plain(call("load-pool-catalog")), baseCalendar);
+  offeredCalendar = offer("poolCatalog.json", correction);
+  assert.equal((await call("refresh-pool-catalog")).changed, true);
+  assert.deepEqual(plain(call("load-pool-catalog")), correction);
+  assert.equal((await call("refresh-pool-catalog")).changed, false);
+  assert.deepEqual(plain(checkRecords()), originalRecordsBeforeCatalog);
+
+  nextCatalogVersion[nextCatalogVersion.length - 1]++;
+  offeredVersion = nextCatalogVersion.join(".");
+  correction.forecastData.cnDebuts[0].start = "2026-12-16";
+  correction.aliases["更新後莉絲"] = "莉絲貝特";
+  const asiaPeriod = correction.entries.find(entry => entry.server === "intl" && entry.doll === "阿斯緹亞");
+  asiaPeriod.startsAt = "2026-12-10T11:00:00+08:00";
+  offeredCalendar = offer("poolCatalog.json", correction);
+  const testArt = "assets/weapons/qa-asteria.webp";
+  const testPreview = "assets/catalog/previews/qa-lisbeth.webp";
+  const roleArt = "assets/roles/displays/qa-new-doll.webp";
+  const badge = "assets/roles/squads/qa-team.png";
+  const roleData = structuredClone(require("../characterArtMap.json"));
+  roleData.roles["新資料人形"] = {officialId:9999,display:`../${roleArt}`};
+  roleData.profiles.roles["9999"] = {name:"新資料人形",profession:"sentinel",team:"qa-team"};
+  roleData.profiles.teams["qa-team"] = {name:"新資料小隊",logo:`../${badge}`,inset:"inset(0% 0% 0% 0%)"};
+  roleData.presentation[`../${roleArt}`] = {size:[1100,981],inset:"inset(5% 8% 10% 8%)"};
+  roleData.catalogPreviews.莉絲貝特.path = `../${testPreview}`;
+  const testPoolId = "1009009";
+  const archive = {generatedAt:"2026-12-10T03:00:00.000Z", pools:[{
+    poolId:testPoolId,poolType:3,server:"hao-asia",startDate:"2026-12-10",endDate:"2026-12-30",
+    startTimestamp:Date.parse(asiaPeriod.startsAt)/1000,
+    endTimestamp:Date.parse(asiaPeriod.endsAt)/1000-1,
+    featuredFiveStar:[{id:"1080",name:"阿斯緹亞"}]
+  }]};
+  offeredFiles = [
+    offer("signatureMap.json", {"阿斯緹亞":"懺悔羅盤"}),
+    offer("weaponArtMap.json", {weapons: {"懺悔羅盤":`../${testArt}`}}),
+    offer("itemMap.json", {"10803": {name:"懺悔羅盤", type:"武器", rarity:"橙色"}}),
+    offer(testArt, fs.readFileSync(path.join(root, "assets/weapons/Weapon_Asteria_5.webp"))),
+    offer("characterArtMap.json", roleData),
+    offer(testPreview, fs.readFileSync(path.join(root,"assets/catalog/previews/cn-lisbeth.webp"))),
+    offer(roleArt, fs.readFileSync(path.join(root,"assets/roles/displays/cn-1089.webp"))),
+    offer(badge, fs.readFileSync(path.join(root,"assets/roles/squads/GFL2_Team_SSAOU.png"))),
+    offer("poolMap.generated.json", archive)
+  ];
+  const manualUpdate = await call("update-item-map");
+  assert.equal(manualUpdate.fileCount, 10);
+  assert.equal(manualUpdate.imageCount, 4);
+  assert.deepEqual(plain(call("load-pool-catalog")), correction);
+  assert.equal(call("load-item-map")["10803"].name, "懺悔羅盤");
+  assert.equal(call("load-signature-map")["阿斯緹亞"], "懺悔羅盤");
+  assert.match(call("load-weapon-art-map").weapons["懺悔羅盤"], /^file:.*qa-asteria\.webp\?updated=/);
+  assert.match(call("load-character-art-map").catalogPreviews["莉絲貝特"].path, /^file:.*qa-lisbeth\.webp\?updated=/);
+  const deliveredArt = call("load-character-art-map");
+  assert.match(deliveredArt.roles["新資料人形"].display, /^file:.*qa-new-doll\.webp\?updated=/);
+  assert.equal(deliveredArt.profiles.roles["9999"].profession,"sentinel");
+  assert.match(deliveredArt.profiles.teams["qa-team"].logo, /^file:.*qa-team\.png\?updated=/);
+  assert.deepEqual(plain(deliveredArt.presentation[`../${roleArt}`]),roleData.presentation[`../${roleArt}`]);
+  const table = call("load-pool-map");
+  assert.ok(table.pools.some(pool=>pool.poolId===testPoolId));
+  const schedule = require("../src/pool-catalog");
+  const delivered = schedule.buildCatalog(schedule.overlayPoolTable(
+    call("load-pool-catalog"),table,call("load-item-map"),call("load-signature-map"),resolver));
+  const asiaOptions = {region:"intl",query:"阿斯緹亞"};
+  assert.equal(schedule.timelinePeriods(delivered,asiaOptions,Date.parse("2026-12-10T10:59:59+08:00"))[0].status,"upcoming");
+  assert.equal(schedule.timelinePeriods(delivered,asiaOptions,Date.parse("2026-12-10T11:00:00+08:00"))[0].status,"active");
+  assert.equal(schedule.filterPeriods(delivered,{region:"cn",query:"更新後莉絲"})[0].entries[0].doll,"莉絲貝特");
+  launchRequests.length = 0;
+  assert.equal((await call("update-item-map")).fileCount,0);
+  assert.equal(launchRequests.length,1);
+  assert.deepEqual(plain(checkRecords()), originalRecordsBeforeCatalog);
+  console.log("One-click data: calendar changes, additions, artwork, profiles, aliases, unchanged recheck and original-record preservation passed");
 
   // A corrupt primary is never silently replaced or treated as an empty account.
   fs.writeFileSync(deletedOrSaved,"{");

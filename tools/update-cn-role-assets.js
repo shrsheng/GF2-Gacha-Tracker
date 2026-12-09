@@ -4,11 +4,12 @@ const path = require("path");
 const { spawnSync } = require("child_process");
 
 const projectRoot = path.resolve(__dirname, "..");
-const officialPage = "https://gf2.sunborngame.com/main/roleInfo?id=1081";
+const officialPage = "https://gf2.sunborngame.com/main/roleInfo?id=1089";
 const roleRoot = path.join(projectRoot, "assets", "roles");
 const manifestFile = path.join(projectRoot, "characterArtMap.json");
 
 const traditionalNameMap = {
+  "卡萝": "卡蘿",
   "伊格蕾塔": "伊格蕾塔",
   "阿斯缇亚": "阿斯緹亞",
   "克莱妲": "克萊妲",
@@ -130,6 +131,7 @@ async function main() {
       downloadAndOptimize(role.displayUrl, path.join(roleRoot, "displays", displayName), 900)
     ]);
     manifest.roles[role.name] = {
+      ...manifest.roles[role.name],
       illustration: `../assets/roles/illustrations/${illustrationName}`,
       display: `../assets/roles/displays/${displayName}`,
       officialId: Number(role.id)
@@ -142,7 +144,11 @@ async function main() {
   console.log(`Updated ${roles.length} latest official roles.`);
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+module.exports = {parseLatestRoles};
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

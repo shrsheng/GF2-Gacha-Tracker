@@ -15,6 +15,8 @@ contextBridge.exposeInMainWorld("gf2API", {
   loadWeaponArtMap: () => ipcRenderer.invoke("load-weapon-art-map"),
   loadOutfitPoolMap: () => ipcRenderer.invoke("load-outfit-pool-map"),
   loadPoolMap: () => ipcRenderer.invoke("load-pool-map"),
+  loadPoolCatalog: () => ipcRenderer.invoke("load-pool-catalog"),
+  refreshPoolCatalog: () => ipcRenderer.invoke("refresh-pool-catalog"),
   saveRecords: (records, expected, entries) => ipcRenderer.invoke("save-records", records, expected, entries),
   loadExternalAcquisitions: () => ipcRenderer.invoke("load-external-acquisitions"),
   saveExternalAcquisitions: (entries, expected) => ipcRenderer.invoke("save-external-acquisitions", entries, expected),
@@ -32,6 +34,7 @@ contextBridge.exposeInMainWorld("gf2API", {
   saveConfig: (config, expected) => ipcRenderer.invoke("save-config", config, expected),
   updateItemMap: () => ipcRenderer.invoke("update-item-map"),
   checkAppUpdate: () => ipcRenderer.invoke("check-app-update"),
+  checkLaunchUpdates: () => ipcRenderer.invoke("check-launch-updates"),
   openExternalUrl: (url) => ipcRenderer.invoke("open-external-url", url),
   exportManualTemplate: () => ipcRenderer.invoke("export-manual-template"),
   importManualRecords: () => ipcRenderer.invoke("import-manual-records")

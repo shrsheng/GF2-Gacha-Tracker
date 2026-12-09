@@ -1,0 +1,34 @@
+name: 卡池資料每日巡檢
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # 09:17 Asia/Taipei
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: 驗證更新清單
+        run: node tools/prepare-data-update.js --check
+      - name: 驗證卡池狀態切換
+        run: node tests/pool-catalog.test.js
+      - name: 收集待確認公告與美術
+        run: node tools/check-pool-updates.js > pool-data-review.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pool-data-review
+          path: pool-data-review.json
+          if-no-files-found: ignore
+          retention-days: 14

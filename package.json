@@ -1,12 +1,13 @@
 {
   "name": "gf2-gacha-tool",
-  "version": "2.4.0",
+  "version": "2.4.2",
   "description": "少女前線2：追放 抽卡統計工具",
   "main": "main.js",
   "author": "LiaoSAM",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
+    "test": "npm run test:overview && node tests/pool-catalog.test.js",
     "data:items": "node tools/generateItemMap.js",
     "test:overview": "node tests/overview-stats.test.js && node tests/overview-ui-contract.test.js && node tests/recruitment-analysis-ui.test.js && node tests/progress-ui-v12.test.js && node tests/external-acquisitions.test.js && node tests/character-art-assets.test.js && node tests/pool-resolver.test.js && node tests/historical-acceptance.test.js && node tests/pool-table-parser.test.js && node tests/period-history.test.js && node tests/record-pagination.test.js && node tests/sync-stability.test.js && node tests/data-consistency.test.js",
     "dist": "electron-builder"
@@ -15,12 +16,13 @@
     "protobufjs": "8.6.6"
   },
   "devDependencies": {
-    "electron": "44.11.6",
-    "electron-builder": "26.18.0"
+    "electron": "44.12.1",
+    "electron-builder": "26.18.1"
   },
   "build": {
     "appId": "com.gf2.gacha.tool",
     "productName": "GF2 Gacha Tracker",
+    "artifactName": "GF2GT-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "dist"
     },
@@ -34,6 +36,7 @@
       "outfitPoolMap.json",
       "poolMap.generated.json",
       "poolHistory.json",
+      "poolCatalog.json",
       "data-update-manifest.json",
       "package.json",
       "src/**/*",
@@ -50,7 +53,11 @@
       "createStartMenuShortcut": true
     }
   },
+  "allowScripts": {
+    "electron-winstaller": false
+  },
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "11.0.1"
+    "minimatch@>=7.0.0": "11.0.10",
+    "tar": "8.1.2"
   }
 }

@@ -4,6 +4,8 @@ let accountContext = null;
 let accountInfo = null;
 let accountOperationBusy = false;
 let statsCache = null;
+let poolCatalogController = null;
+let poolCatalogData = null;
 const overlayStack = [];
 
 function focusableControls(shell) {
@@ -102,7 +104,7 @@ function initTabKeyboardNavigation() {
 function getStatsCache() {
   if (!statsCache || statsCache.records!==records || statsCache.poolMap!==poolMap) {
     statsCache={records,poolMap,lists:new Map(),periods:new WeakMap(),classifications:new WeakMap(),
-      journeys:new Map(),history:new Map(),acquisitions:new Map(),periodRecords:new Map()};
+      journeys:new Map(),history:new Map(),acquisitions:new Map(),periodRecords:new Map(),catalogPeriods:new Map()};
   }
   return statsCache;
 }
@@ -725,6 +727,7 @@ function refreshRecordPages() {
   renderTargetCharacterStats();
   renderAppearanceAnalysis();
   updateStatsDate();
+  poolCatalogController?.refresh();
 }
 
 async function addRecords(newRecords, entries = externalAcquisitions) {
@@ -840,13 +843,6 @@ function renderAppearanceAnalysis() {
       .map(record => outfitPoolMap.itemMatchers?.[String(record.itemId)])
       .find(Boolean);
     if (itemMatchedDefinition) return itemMatchedDefinition;
-    if (poolRecords.some(record => String(record.itemId) === "31126")) {
-      return {
-        name: "睡醒的人魚",
-        featuredOutfit: "衣裝·睡醒的人魚",
-        image: "../assets/special-recruit/pool-springfield-mermaid.png"
-      };
-    }
     const featured = poolRecords.find(record => {
       return record.rarity === "橙色" && String(record.name || "").startsWith("衣裝·");
     });
@@ -1782,18 +1778,22 @@ function getRecruitmentEventVisual(event) {
 
 function getArtMetadataKey(path) {
   if (typeof path !== "string" || !path.startsWith("file:")) return path;
-  const assetIndex = path.lastIndexOf("/assets/");
+  const filePath = path.split(/[?#]/, 1)[0];
+  const assetIndex = filePath.lastIndexOf("/assets/");
   if (assetIndex < 0) return path;
-  try { return `..${decodeURI(path.slice(assetIndex))}`; } catch (_) { return path; }
+  try { return `..${decodeURI(filePath.slice(assetIndex))}`; } catch (_) { return path; }
 }
 
-function renderVisualArt(path, className, name, alt = "") {
+function getArtPresentation(path) {
+  const key = getArtMetadataKey(path);
+  return characterArtMap.presentation?.[key] || weaponArtMap.presentation?.[key];
+}
+
+function renderVisualArt(path, className, name, alt = "", lazy = false) {
   const label = escapeHtml(name || "美術素材");
   if (!path) return `<span class="${className} visual-art-placeholder" role="img" aria-label="${label}（尚無圖片）">${escapeHtml((name || "◇").slice(0, 1))}</span>`;
-  const metadataKey = getArtMetadataKey(path);
-  const inset = window.gf2ArtInsets?.[metadataKey];
-  const dimensions = window.gf2ArtSourceSizes?.[metadataKey];
-  const imageAttributes = `src="${escapeHtml(path)}" alt="${escapeHtml(alt)}" data-art-name="${label}" decoding="async"`;
+  const {inset, size: dimensions} = getArtPresentation(path) || {};
+  const imageAttributes = `src="${escapeHtml(path)}" alt="${escapeHtml(alt)}" data-art-name="${label}" decoding="async"${lazy ? ' loading="lazy"' : ""}`;
   if (inset && dimensions && path.includes("/roles/") && className !== "event-art") {
     const [top, right, bottom, left] = inset.match(/\d+(?:\.\d+)?/g).map(value => Number(value) / 100);
     const width = 1 - left - right, height = 1 - top - bottom;
@@ -1902,6 +1902,78 @@ function renderPeriodEventTable(events, upByEvent, eliteByEvent, hasUp) {
     return `<tr data-period-event="${escapeHtml(event.eventId)}"><td class="period-event-name" title="${escapeHtml(event.name)}">${escapeHtml(event.name)}</td>${hasUp ? `<td class="period-event-result ${upStatusClass(event)}" title="${escapeHtml(upStatusLabel(event))}">${status}</td>` : ""}<td>${eliteCost}</td>${hasUp ? `<td>${upCost}</td>` : ""}<td class="period-event-time">${escapeHtml(event.time || "日期未知")}</td></tr>`;
   }).join("");
   return `<div class="period-event-scroll"><table class="period-event-table${hasUp ? "" : " no-up"}"><thead><tr><th scope="col">出貨物件</th>${hasUp ? '<th scope="col">結果</th>' : ""}<th scope="col">菁英出貨</th>${hasUp ? '<th scope="col">UP 取得成本</th>' : ""}<th scope="col">出貨時間</th></tr></thead><tbody>${rows}</tbody></table></div>${hasCrossPeriod ? '<p class="period-cost-note">＊ 含前期累積抽數</p>' : ""}`;
+}
+
+function getCatalogRecordPeriod(entry) {
+  if (entry.server !== "intl") return null;
+  const resolver = window.gf2PoolResolver;
+  const catalog = window.gf2PoolCatalog;
+  const source = catalog.poolLabels[entry.type];
+  if (!source) return null;
+  const periods = cachedValue(getStatsCache().catalogPeriods, source, () => {
+    const groups = new Map(), seen = new Set();
+    const activeServer = resolver.serverKey(poolMap.serverKey) || resolver.serverKey(poolMap.server);
+    for (const record of getGameRecords(source)) {
+      const server = resolver.recordServer(poolMap, record, poolMap.server);
+      if (activeServer && server !== activeServer) continue;
+      const periodKey = getPeriodKey(record);
+      if (seen.has(periodKey)) continue;
+      seen.add(periodKey);
+      const identity = catalog.recordIdentity(resolvePoolPeriod(record), server);
+      if (identity) groups.set(identity, groups.has(identity) ? null : periodKey);
+    }
+    return groups;
+  });
+  const periodKey = periods.get(catalog.itemKey(entry));
+  return periodKey ? {source, periodKey} : null;
+}
+
+function getCatalogPeriodDetails(entry) {
+  const match = getCatalogRecordPeriod(entry);
+  if (!match) return null;
+  const {source, periodKey} = match;
+  const periodRecords = getRecordsByPeriod(source, periodKey);
+  const eliteRecords = periodRecords.filter(record => record.rarity === "橙色");
+  const outcomes = window.gf2OverviewStats.summarizeUpOutcomes(eliteRecords, getUpClassification);
+  const allEvents = getOrangeHistory(source).history;
+  const events = allEvents.filter(event => event.periodId === periodKey);
+  const upByEvent = new Map(getUpJourneys(source).map(event => [event.eventId, event]));
+  const eliteByEvent = new Map(allEvents.map(event => [event.eventId, event]));
+  return {
+    pulls: periodRecords.reduce((sum, record) => sum + getRecordPullCount(record), 0),
+    elites: eliteRecords.length,
+    up: outcomes.upCount,
+    off: outcomes.offRateCount,
+    unknown: outcomes.unknownCount,
+    firstPull: getDateOnly(periodRecords[0]?.time),
+    lastPull: getDateOnly(periodRecords.at(-1)?.time),
+    eventsHtml: renderPeriodEventTable(events, upByEvent, eliteByEvent, true)
+  };
+}
+
+function refreshCatalogModel() {
+  const catalog = window.gf2PoolCatalog;
+  if (!catalog?.validateData(poolCatalogData)) return;
+  const data = catalog.overlayPoolTable(poolCatalogData, poolMap, itemMap, signatureMap, window.gf2PoolResolver);
+  poolCatalogController?.replaceData(data);
+}
+
+function initPoolCatalog() {
+  poolCatalogController = window.gf2PoolCatalog.mount({
+    page: document.getElementById("catalogPage"),
+    escape: escapeHtml,
+    art(name, type, className, small = false) {
+      const role = characterArtMap.roles?.[name];
+      const artwork = type === 4 ? weaponArtMap.weapons?.[name]
+        : small ? role?.head || role?.display || role?.illustration
+        : role?.display || role?.illustration || role?.head;
+      const preview = (type === 4 ? weaponArtMap : characterArtMap).catalogPreviews?.[name]?.path;
+      return renderVisualArt(artwork || preview, className, name, "", true);
+    },
+    hasRecords: entry => Boolean(getCatalogRecordPeriod(entry)),
+    periodDetails: getCatalogPeriodDetails,
+    signatureFor: name => signatureMap[name]
+  });
 }
 
 function renderRecruitmentPeriods(poolName, events) {
@@ -2728,6 +2800,10 @@ function renderMilestoneRecords() {
 }
 async function loadRecords() {
   const snapshotPromise=window.gf2API.loadAccountSnapshot?.();
+  const calendarPromise = window.gf2API.loadPoolCatalog?.().catch(error => {
+    console.error("讀取卡池一覽失敗：", error);
+    return poolCatalogData;
+  });
   const itemMapPromise = typeof window.gf2API.loadItemMap === "function"
     ? window.gf2API.loadItemMap().catch(error => {
         console.error("讀取道具資料表失敗：", error);
@@ -2765,7 +2841,7 @@ async function loadRecords() {
       })
     : Promise.resolve({ pools: [] });
 
-  [rawRecords, externalAcquisitions, itemMap, signatureMap, characterArtMap, weaponArtMap, outfitPoolMap, poolMap] = await Promise.all([
+  [rawRecords, externalAcquisitions, itemMap, signatureMap, characterArtMap, weaponArtMap, outfitPoolMap, poolMap, poolCatalogData] = await Promise.all([
     snapshotPromise ? snapshotPromise.then(snapshot=>snapshot.records) : window.gf2API.loadRecords(),
     snapshotPromise ? snapshotPromise.then(snapshot=>snapshot.externalAcquisitions) : window.gf2API.loadExternalAcquisitions(),
     itemMapPromise,
@@ -2773,7 +2849,8 @@ async function loadRecords() {
     characterArtMapPromise,
     weaponArtMapPromise,
     outfitPoolMapPromise,
-    poolMapPromise
+    poolMapPromise,
+    calendarPromise
   ]);
   if(snapshotPromise){
     const snapshot=await snapshotPromise;
@@ -2794,6 +2871,7 @@ async function loadRecords() {
   if (!Array.isArray(rawRecords)) rawRecords = [];
   rebuildRecordViews();
 
+  refreshCatalogModel();
   refreshRecordPages();
 }
 
@@ -3427,18 +3505,14 @@ bindAccountAction("exportBtn", async () => {
 });
 
 bindAccountAction("updateItemMapBtn", async () => {
-  const confirmed = confirm(
-    "即將從 GitHub 下載最新版資料表與美術資源。\n\n" +
-    "更新內容包含角色、武器、新裝採購資料及新增圖片，不會影響抽卡紀錄。\n是否繼續？"
-  );
-
-  if (!confirmed) {
-    return;
-  }
-
+  const button = document.getElementById("updateItemMapBtn");
+  const label = document.getElementById("catalogUpdateLabel");
+  button.setAttribute("aria-busy", "true");
+  label.textContent = "正在更新資料與美術…";
   try {
     const result = await window.gf2API.updateItemMap();
     await loadRecords();
+    document.getElementById("catalogUpdateNotice").classList.add("hidden");
 
     alert(
       `資料內容更新完成\n` +
@@ -3449,6 +3523,9 @@ bindAccountAction("updateItemMapBtn", async () => {
   } catch (error) {
     console.error(error);
     alert(`資料內容更新失敗：${error.message || "請確認網路連線或稍後再試"}`);
+  } finally {
+    button.removeAttribute("aria-busy");
+    label.textContent = "更新資料表與美術";
   }
 });
 
@@ -3479,6 +3556,21 @@ document.getElementById("checkUpdateBtn").addEventListener("click", async () => 
     alert("檢查更新失敗，請確認網路連線或稍後再試。");
   }
 });
+
+async function showLaunchUpdateNotice() {
+  try {
+    const updates = await window.gf2API.checkLaunchUpdates?.();
+    if (!updates) return;
+    document.getElementById("catalogUpdateNotice").classList.toggle("hidden", !updates.hasDataUpdate);
+    document.getElementById("appUpdateNotice").classList.toggle("hidden", !updates.hasAppUpdate);
+    if (updates.hasDataUpdate || updates.hasAppUpdate) {
+      document.getElementById("updateNoticeBadge").classList.remove("hidden");
+      document.getElementById("moreFunctionsBtn").setAttribute("aria-label", "更多功能，有可用更新");
+    }
+  } catch (error) {
+    console.warn("啟動時未能檢查更新：", error.message);
+  }
+}
 
 document.getElementById("syncSettingBtn").addEventListener("click", () => {
   const panel = document.getElementById("syncSettingPanel");
@@ -3708,6 +3800,7 @@ const pageMeta = {
     overviewPage: ["統計總覽", "帳號整體招募狀況與各卡池表現"],
     specialPage: ["特殊紀錄", "值得分享的卡池運氣與養成成本紀錄"],
     historyPage: ["招募分析", "卡池效率、圖表、歷史與特殊招募"],
+    catalogPage: ["卡池圖鑑", "查詢歷次 UP、瀏覽開放時程與雙服比較"],
     progressPage: ["人形與軍備", "人形、武器與專武組合的完整統計"],
     appearancePage: ["特殊招募", "新裝採購與神秘箱的限定、稀有獎品分析"],
     recordsPage: ["資料中心", "同步、帳號、匯入匯出與原始紀錄"]
@@ -4015,7 +4108,7 @@ function initOverviewCardModesAndSlider() {
 function navigateToPage(targetId, options = {}) {
   closeDetailDrawer();
   document.body.classList.toggle("overview-active", targetId === "overviewPage");
-  document.body.classList.toggle("analysis-active", ["historyPage", "progressPage"].includes(targetId));
+  document.body.classList.toggle("analysis-active", ["historyPage", "progressPage", "catalogPage"].includes(targetId));
   document.querySelectorAll("[data-page-target]").forEach(item => {
     item.classList.toggle("active", item.dataset.pageTarget === targetId);
   });
@@ -4026,6 +4119,7 @@ function navigateToPage(targetId, options = {}) {
   document.getElementById("pageTitle").textContent = title;
   document.getElementById("pageSubtitle").textContent = subtitle;
 
+  if (targetId === "catalogPage") poolCatalogController?.refresh();
   if (targetId === "historyPage" && options.poolName) {
     recruitmentAnalysisState.category = getPoolCategory(options.poolName);
     recruitmentAnalysisState.poolName = options.poolName;
@@ -4265,9 +4359,14 @@ function initLayoutControls() {
   initAppNavigation();
   initOverviewInteractions();
   initRecruitmentAnalysisInteractions();
+  initPoolCatalog();
   initPanelTabs("[data-progress-target]", ".progress-panel", "progressTarget");
   initPanelTabs("[data-appearance-target]", ".appearance-panel", "appearanceTarget");
   initDropdownMenus();
+  document.getElementById("moreFunctionsBtn").addEventListener("click", () => {
+    document.getElementById("updateNoticeBadge").classList.add("hidden");
+    document.getElementById("moreFunctionsBtn").setAttribute("aria-label", "更多功能");
+  });
   initMetricInfo();
   initOverlayControls();
   initTabKeyboardNavigation();
@@ -4370,3 +4469,4 @@ async function initializeApp() {
   await loadConfigToUI();
 }
 runAccountOperation(initializeApp);
+void showLaunchUpdateNotice();
