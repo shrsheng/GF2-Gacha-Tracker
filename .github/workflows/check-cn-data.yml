@@ -4,14 +4,27 @@ on:
   schedule:
     - cron: "17 1 * * *" # 09:17 Asia/Taipei
   workflow_dispatch:
+    inputs:
+      preview_only:
+        description: 只產生巡檢報告與更新摘要
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: pool-data-review
+  cancel-in-progress: false
+
 jobs:
   review:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -19,16 +32,69 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: 驗證更新清單
-        run: node tools/prepare-data-update.js --check
-      - name: 驗證卡池狀態切換
-        run: node tests/pool-catalog.test.js
+      - name: 驗證更新清單及卡池狀態
+        run: |
+          node tools/prepare-data-update.js --check
+          node tests/pool-catalog.test.js
+          node tests/character-art-assets.test.js
       - name: 收集待確認公告與美術
-        run: node tools/check-pool-updates.js > pool-data-review.json
+        run: |
+          mkdir -p "$RUNNER_TEMP/pool-data-review"
+          node tools/check-pool-updates.js > "$RUNNER_TEMP/pool-data-review/pool-data-review.json"
+      - name: 準備美術處理工具
+        run: |
+          if ! command -v convert >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+          fi
+          python3 -m venv "$RUNNER_TEMP/gf2gt-art"
+          "$RUNNER_TEMP/gf2gt-art/bin/python3" -m pip install Pillow==13.0.0
+          echo "$RUNNER_TEMP/gf2gt-art/bin" >> "$GITHUB_PATH"
+      - name: 整理更新並驗證
+        id: proposal
+        run: |
+          review="$RUNNER_TEMP/pool-data-review"
+          node tests/pool-data-automation.test.js
+          node tools/stage-pool-data-update.js "$review/pool-data-review.json" "$review"
+          node tools/prepare-data-update.js --check
+          node tests/pool-catalog.test.js
+          node tests/character-art-assets.test.js
+          cat "$review/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -s "$review/files.txt" ]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pool-data-review
-          path: pool-data-review.json
+          path: ${{ runner.temp }}/pool-data-review/
           if-no-files-found: ignore
           retention-days: 14
+      - name: 建立待確認的資料更新 PR
+        if: steps.proposal.outputs.changed == 'true' && inputs.preview_only != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          existing="$(gh pr list --state open --base "$BASE_BRANCH" --limit 100 --json headRefName,url \
+            --jq '.[] | select(.headRefName | startswith("automation/pool-data-")) | .url')"
+          if [ -n "$existing" ]; then
+            printf '\n已有待確認 PR\n\n%s\n' "$existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$BASE_BRANCH" --jq .sha)" != "$(git rev-parse HEAD)" ]; then
+            echo "主分支已有更新。請重新執行巡檢，使用最新版產生差異。" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          review="$RUNNER_TEMP/pool-data-review"
+          branch="automation/pool-data-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git add --pathspec-from-file="$review/files.txt"
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m '更新 GF2GT 卡池時程與美術資料'
+          gh auth setup-git
+          git push origin "$branch"
+          pr="$(gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title '更新 GF2GT 卡池時程與美術資料' --body-file "$review/summary.md")"
+          printf '\n[開啟待確認的資料更新 PR](%s)\n' "$pr" >> "$GITHUB_STEP_SUMMARY"

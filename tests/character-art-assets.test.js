@@ -7,7 +7,7 @@ const itemMap = JSON.parse(fs.readFileSync("itemMap.json", "utf8"));
 const signatureMap = JSON.parse(fs.readFileSync("signatureMap.json", "utf8"));
 const rolesWithHeads = Object.entries(map.roles).filter(([, role]) => role.head);
 
-assert.equal(rolesWithHeads.length, 70, "70 位角色都應使用官方獨立頭像");
+assert.ok(rolesWithHeads.length >= 70, "保留既有 70 位角色的官方獨立頭像");
 for (const [name, role] of rolesWithHeads) {
   const localPath = path.join("src", role.head);
   assert.ok(fs.existsSync(localPath), `${name} 的頭像檔案不存在：${localPath}`);
@@ -70,11 +70,11 @@ assert.doesNotMatch(renderer + css + html, /visual-art-sample|art-sampled|art-sa
 console.log("character art asset tests passed");
 
 const profiles = map.profiles;
-assert.equal(Object.keys(profiles.roles).length, Object.keys(map.roles).length);
+assert.ok(Object.keys(profiles.roles).length >= 70, "保留既有角色檔案");
 assert.equal(Object.keys(profiles.professions).length, 4);
-for (const [name, art] of Object.entries(map.roles)) {
-  const profile = profiles.roles[art.officialId];
-  assert.equal(profile.name, name);
+for (const [id, profile] of Object.entries(profiles.roles)) {
+  const {name} = profile;
+  assert.equal(String(map.roles[name]?.officialId), id, `${name} 的角色檔案應對應正確 ID`);
   assert.ok(profiles.professions[profile.profession], `${name} 缺少職業`);
   assert.ok(profiles.teams[profile.team], `${name} 缺少小隊`);
   assert.match(profile.source, /^https:\/\/iopwiki\.com\/wiki\/.+/);

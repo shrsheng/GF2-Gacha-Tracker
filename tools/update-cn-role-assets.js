@@ -1,5 +1,4 @@
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
 
@@ -85,27 +84,37 @@ function parseLatestRoles(bundle) {
   }).filter(role => role.id && role.name && role.displayUrl && role.illustrationUrl);
 }
 
+function officialArtworkUrl(value) {
+  return typeof value === "string"
+    && /^https:\/\/gf2-cn\.cdn\.sunborngame\.com\/website\/official_zf\/pc\/image2\/[\w-]+\.png$/.test(value);
+}
+
 async function downloadAndOptimize(url, destination, maxSize) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${response.status} ${url}`);
+  if (!officialArtworkUrl(url)) throw new Error("無法驗證官網圖片來源");
+  const response = await fetch(url, {redirect: "error", signal: AbortSignal.timeout(30_000)});
+  if (!response.ok || !response.body) throw new Error(`${response.status} ${url}`);
 
-  const inputFile = path.join(os.tmpdir(), `gf2-cn-input-${process.pid}-${Math.random().toString(16).slice(2)}`);
-  const outputFile = path.join(os.tmpdir(), `gf2-cn-output-${process.pid}-${Math.random().toString(16).slice(2)}.webp`);
-  fs.writeFileSync(inputFile, Buffer.from(await response.arrayBuffer()));
-  const result = spawnSync("convert", [
-    inputFile,
-    "-resize", `${maxSize}x${maxSize}>`,
-    "-channel", "A", "-level", "12%,100%", "+channel",
-    "-quality", "82",
-    outputFile
-  ], { encoding: "utf8" });
-  fs.rmSync(inputFile, { force: true });
-
-  if (result.status !== 0 || !fs.existsSync(outputFile) || fs.statSync(outputFile).size === 0) {
-    fs.rmSync(outputFile, { force: true });
-    throw new Error(`Unable to optimize ${url}: ${result.stderr}`);
+  const maxBytes = 20 * 1024 * 1024;
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of response.body) {
+    length += chunk.length;
+    if (length > maxBytes) throw new Error(`圖片超過 20 MB ${url}`);
+    chunks.push(chunk);
   }
-  fs.renameSync(outputFile, destination);
+  const input = Buffer.concat(chunks, length);
+  if (!input.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
+    throw new Error(`官網素材格式無法辨識 ${url}`);
+  }
+
+  const result = spawnSync("convert", [
+    "-limit", "memory", "256MiB", "-limit", "map", "256MiB", "-limit", "disk", "0",
+    "png:-", "-resize", `${maxSize}x${maxSize}>`,
+    "-channel", "A", "-level", "12%,100%", "+channel", "-quality", "82", "webp:-"
+  ], {input, maxBuffer: maxBytes, timeout: 30_000});
+  if (result.error) throw result.error;
+  if (result.status !== 0 || !result.stdout.length) throw new Error(`圖片轉換失敗 ${url}: ${result.stderr}`);
+  fs.writeFileSync(destination, result.stdout);
 }
 
 async function main() {
@@ -144,7 +153,7 @@ async function main() {
   console.log(`Updated ${roles.length} latest official roles.`);
 }
 
-module.exports = {parseLatestRoles};
+module.exports = {parseLatestRoles, officialArtworkUrl, downloadAndOptimize};
 
 if (require.main === module) {
   main().catch(error => {

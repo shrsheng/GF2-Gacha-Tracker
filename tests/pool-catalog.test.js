@@ -2,7 +2,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const catalog = require("../src/pool-catalog");
-const latest = require("../poolCatalog.json");
+// Keep historical and forecast assertions tied to a fixed release.
+const latest = require("./fixtures/pool-catalog-regression.json");
+assert.ok(catalog.validateData(require("../poolCatalog.json")));
 const data = {...latest, entries: latest.entries.filter(entry => entry.server !== "intl" || entry.start <= latest.forecastData.asOf)};
 const resolver = require("../src/pool-resolver");
 const table = require("../poolMap.generated.json");
