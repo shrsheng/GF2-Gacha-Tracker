@@ -8,8 +8,8 @@ function record(poolId, poolType, time, itemId) {
   return {poolId, poolType, time, itemId};
 }
 assert.equal(historical.pools.length, 12);
-assert.equal(map.poolCount, 240);
-assert.equal(resolver.mergePools(map, historical).poolCount, 240);
+assert.equal(map.poolCount, bundled.poolCount + historical.pools.length);
+assert.equal(resolver.mergePools(map, historical).poolCount, map.poolCount);
 assert.ok(historical.pools.every(pool => !pool.haoplayVerified && pool.sources.length >= 2));
 const mak = record("1023001", 3, "2025-01-01", "1034");
 assert.equal(resolver.resolve(map, mak, server).featuredFiveStar[0].name, "瑪綺朵");

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.10.4",
+  "version": "2026.12.10.5",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
     {
@@ -8,11 +8,11 @@
     },
     {
       "path": "poolMap.generated.json",
-      "sha256": "5ddb6f848a636201ce303216feefc6701c88e588bedb6bc4c8db20f1cdbe4337"
+      "sha256": "8dabbf5381a53ff4e8824806447a6346f81eb33dde571ad5a76320e034394337"
     },
     {
       "path": "itemMap.json",
-      "sha256": "2a4b8f0da9a0311db55240a44443615917aa71122dbe02bc8675581016895705"
+      "sha256": "718415595be501b215e69b790b0441174286ecaf8a967168ba15e96e25473115"
     },
     {
       "path": "outfitPoolMap.json",

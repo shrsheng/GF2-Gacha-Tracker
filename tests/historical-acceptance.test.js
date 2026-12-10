@@ -53,12 +53,11 @@ function pulls(poolId,poolType,date,count,featured=null) {
     {rarity:featured && i === count-1 ? "橙色" : "藍色"}));
 }
 
-// Verify every research row against the 228-entry Table, rather than assuming
-// that the reported totals represent a valid per-record comparison.
+// Verify each research row against the Table before validating its stored evidence.
 const evidence = compareRows(historical.externalComparisons,baseline);
 assert.deepEqual(evidence.counts,{S:76,D:22,M:8,T:2,I:2});
 assert.deepEqual(evidence.dates,{start:6,end:16});
-assert.equal(fullMap.poolCount,240);
+assert.equal(fullMap.poolCount,baseline.poolCount+historical.pools.length);
 assert.equal(historical.pools.filter(pool=>Array.isArray(pool.featuredFourStar)).length,8);
 for (const row of evidence.results.filter(row=>row.comparisonStatus==="D")) {
   const matched = fullMap.pools.find(pool=>resolver.periodId(pool)===row.table.periodId);
@@ -262,7 +261,7 @@ async function main() {
     const newPool={poolId:"106001",poolType:3,startDate:"2027-01-01",endDate:"2027-01-20",
       featuredFiveStar:[{id:"1034",name:"瑪綺朵"}]};
     const preserved=resolver.mergePools(fullMap,{pools:[newPool]});
-    assert.equal(preserved.poolCount,241);
+    assert.equal(preserved.poolCount,fullMap.poolCount+1);
     assert.equal(preserved.externalComparisons.length,110);
     assert.equal(poolName(record("106001",3,"2025-01-20","1032"),preserved),"黛煙");
     assert.equal(poolName(record("106001",3,"2026-02-25","1056"),preserved),"萊婭");
@@ -272,7 +271,7 @@ async function main() {
     delete legacy.matchWindow;
     delete legacy.externalSchedules;
     const merged=resolver.mergePools(fullMap,{pools:[legacy]});
-    assert.equal(merged.poolCount,240);
+    assert.equal(merged.poolCount,fullMap.poolCount);
     assert.equal(merged.pools.find(pool=>pool.poolId==="1023001").matchWindow.end,"2025-01-16");
     // Exercise the production archive persistence helpers with a temporary
     // user-data folder, then simulate a future application Table replacement.
@@ -289,7 +288,7 @@ async function main() {
       fs.mkdirSync(archiveContext.__dirname);
       fs.writeFileSync(path.join(archiveContext.__dirname,"poolMap.generated.json"),JSON.stringify({pools:[newPool]}));
       const map=vm.runInContext('poolResolver.mergePools(mergeStoredPoolArchive("poolMap.generated.json"),mergeStoredPoolArchive("poolHistory.json"))',archiveContext);
-      assert.equal(map.poolCount,241);
+      assert.equal(map.poolCount,fullMap.poolCount+1);
       assert.equal(map.externalComparisons.length,110);
     } finally {fs.rmSync(dir,{recursive:true,force:true});}
   });

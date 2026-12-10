@@ -8,6 +8,9 @@ assert.ok(catalog.validateData(require("../poolCatalog.json")));
 const data = {...latest, entries: latest.entries.filter(entry => entry.server !== "intl" || entry.start <= latest.forecastData.asOf)};
 const resolver = require("../src/pool-resolver");
 const table = require("../poolMap.generated.json");
+// The forecast and correction scenarios start before the 12/10 Table was available.
+const previousTable = {...table, pools: table.pools.filter(pool =>
+  pool.startDate == null || pool.startDate < "2026-12-10")};
 const history = require("../poolHistory.json");
 
 const model = catalog.buildCatalog(data);
@@ -130,7 +133,7 @@ const projectedTogether = catalog.buildCatalog({...data, forecastData:{...data.f
 assert.deepEqual(compare({query:"伊格蕾塔"}, projectedTogether)[0].sameDay, []);
 assert.equal(projectedTogether.forecast.forecasts.get("希麗雅").start, "2026-12-31");
 assert.equal(projectedTogether.forecast.forecasts.get("針").start, "2027-03-04");
-const exact = catalog.buildCatalog(catalog.overlayPoolTable(data, table, itemMap, signatures, resolver));
+const exact = catalog.buildCatalog(catalog.overlayPoolTable(data, previousTable, itemMap, signatures, resolver));
 const koleda = exact.regions.intl.find(entry => entry.doll === "克萊妲" && entry.start === "2026-11-19");
 assert.equal(catalog.scheduleStatus(koleda, now("2026-12-09T18:59:59+08:00")), "active");
 assert.equal(catalog.scheduleStatus(koleda, now("2026-12-09T19:00:00+08:00")), "ended");
@@ -203,7 +206,7 @@ const correctedDates = {startDate:"2026-12-11", endDate:"2026-12-31",
   endTimestamp:now("2026-12-31T18:59:59+08:00")/1000};
 const makeRow = (poolType, id, server = "hao-asia") => ({...correctedDates, server, poolType,
   poolId: "test-" + poolType, featuredFiveStar:[{id, name:"舊名稱"}], featuredItemId:id, featuredItemName:"舊名稱"});
-const nextTable = {...table, serverKey:"hao-asia", pools:[...table.pools, makeRow(3,"1080"), makeRow(4,"10803"),
+const nextTable = {...previousTable, serverKey:"hao-asia", pools:[...previousTable.pools, makeRow(3,"1080"), makeRow(4,"10803"),
   {...makeRow(3,"1081","hao-jp"),poolId:"different-region"}]};
 const corrected = catalog.buildCatalog(catalog.overlayPoolTable(data, nextTable, itemMap, signatures, resolver));
 const newEntry = corrected.regions.intl.find(entry => entry.doll === "阿斯緹亞");

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-22T13:28:13.586Z",
+  "generatedAt": "2026-12-10T07:23:05.687Z",
   "source": "GachaData.bytes + GachaClothesData.bytes + ItemData.bytes + LangPackageTableZhtcData.bytes",
   "poolTypeNames": {
     "1": "常規採購",
@@ -13,7 +13,7 @@
     "8": "神秘箱",
     "9": "新裝採購"
   },
-  "poolCount": 228,
+  "poolCount": 234,
   "pools": [
     {
       "poolId": "1001",
@@ -11950,6 +11950,330 @@
           "5:10343:11016:11020:11038:11044:11047:10333:10433,4:10362:10382:11015:11007:11014:11040:11031:11049:11023:11021:11026:11037:11043:11046:10332:10432,3:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431"
         ]
       }
+    },
+    {
+      "poolId": "222001",
+      "poolType": 3,
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "table-region-unspecified",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1076:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10762:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10761:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜索普",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-30",
+      "startTimestamp": 1796864400,
+      "endTimestamp": 1798628399,
+      "featuredFiveStar": [
+        {
+          "id": "1076",
+          "name": "索普"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1017",
+          "name": "閃電"
+        },
+        {
+          "id": "1009",
+          "name": "寇爾芙"
+        }
+      ],
+      "featuredItemId": "1076",
+      "featuredItemName": "索普",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Soppo",
+      "detailAsset": null,
+      "characterShowAsset": "SoppoSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-10T07:23:05.687Z",
+      "externalSchedules": [],
+      "periodId": "[\"unspecified\",3,\"222001\",\"2026-12-10\",\"2026-12-30\",[\"1076\"],1796864400,1798628399]"
+    },
+    {
+      "poolId": "223001",
+      "poolType": 4,
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "table-region-unspecified",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10763:11016:11020:11038:11044:11047:10333:10433:10493,4:10762:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10761:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜碎穹嚎歌",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-30",
+      "startTimestamp": 1796864400,
+      "endTimestamp": 1798628399,
+      "featuredFiveStar": [
+        {
+          "id": "10763",
+          "name": "碎穹嚎歌"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10762",
+          "name": "特殊模組戰術步槍"
+        },
+        {
+          "id": "11023",
+          "name": "格洛利婭"
+        },
+        {
+          "id": "11015",
+          "name": "金牛座曲線"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "碎穹嚎歌",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Soppo",
+      "detailAsset": "Img_GashaponPic_W_Soppo",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-10T07:23:05.687Z",
+      "externalSchedules": [],
+      "periodId": "[\"unspecified\",4,\"223001\",\"2026-12-10\",\"2026-12-30\",[\"10763\"],1796864400,1798628399]"
+    },
+    {
+      "poolId": "255001",
+      "poolType": 3,
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "table-region-unspecified",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1080:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10802:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10801:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜阿斯緹亞",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-30",
+      "startTimestamp": 1796864400,
+      "endTimestamp": 1798628399,
+      "featuredFiveStar": [
+        {
+          "id": "1080",
+          "name": "阿斯緹亞"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1022",
+          "name": "夏克里"
+        },
+        {
+          "id": "1026",
+          "name": "納甘"
+        }
+      ],
+      "featuredItemId": "1080",
+      "featuredItemName": "阿斯緹亞",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Asteria",
+      "detailAsset": null,
+      "characterShowAsset": "AsteriaSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-10T07:23:05.687Z",
+      "externalSchedules": [],
+      "periodId": "[\"unspecified\",3,\"255001\",\"2026-12-10\",\"2026-12-30\",[\"1080\"],1796864400,1798628399]"
+    },
+    {
+      "poolId": "256001",
+      "poolType": 4,
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "table-region-unspecified",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10803:11016:11020:11038:11044:11047:10333:10433:10493,4:10802:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10801:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜懺悔羅盤",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-30",
+      "startTimestamp": 1796864400,
+      "endTimestamp": 1798628399,
+      "featuredFiveStar": [
+        {
+          "id": "10803",
+          "name": "懺悔羅盤"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10802",
+          "name": "阿瑪萊特15型自動步槍"
+        },
+        {
+          "id": "11031",
+          "name": "羅賓遜先進步槍"
+        },
+        {
+          "id": "11049",
+          "name": "納甘左輪"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "懺悔羅盤",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Asteria",
+      "detailAsset": "Img_GashaponPic_W_Asteria",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-10T07:23:05.687Z",
+      "externalSchedules": [],
+      "periodId": "[\"unspecified\",4,\"256001\",\"2026-12-10\",\"2026-12-30\",[\"10803\"],1796864400,1798628399]"
+    },
+    {
+      "poolId": "259001",
+      "poolType": 3,
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "table-region-unspecified",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1058:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10582:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10581:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜萊妮",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-30",
+      "startTimestamp": 1796864400,
+      "endTimestamp": 1798628399,
+      "featuredFiveStar": [
+        {
+          "id": "1058",
+          "name": "萊妮"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1017",
+          "name": "閃電"
+        },
+        {
+          "id": "1009",
+          "name": "寇爾芙"
+        }
+      ],
+      "featuredItemId": "1058",
+      "featuredItemName": "萊妮",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Lene",
+      "detailAsset": null,
+      "characterShowAsset": "LeneSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-10T07:23:05.687Z",
+      "externalSchedules": [],
+      "periodId": "[\"unspecified\",3,\"259001\",\"2026-12-10\",\"2026-12-30\",[\"1058\"],1796864400,1798628399]"
+    },
+    {
+      "poolId": "260001",
+      "poolType": 4,
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "table-region-unspecified",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10583:11016:11020:11038:11044:11047:10333:10433:10493,4:10582:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10581:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜驕陽構想",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-30",
+      "startTimestamp": 1796864400,
+      "endTimestamp": 1798628399,
+      "featuredFiveStar": [
+        {
+          "id": "10583",
+          "name": "驕陽構想"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10582",
+          "name": "通用衝鋒槍40"
+        },
+        {
+          "id": "11023",
+          "name": "格洛利婭"
+        },
+        {
+          "id": "11015",
+          "name": "金牛座曲線"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "驕陽構想",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_UMP40",
+      "detailAsset": "Img_GashaponPic_W_UMP40",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-10T07:23:05.687Z",
+      "externalSchedules": [],
+      "periodId": "[\"unspecified\",4,\"260001\",\"2026-12-10\",\"2026-12-30\",[\"10583\"],1796864400,1798628399]"
     }
   ],
   "tableFormat": "new"

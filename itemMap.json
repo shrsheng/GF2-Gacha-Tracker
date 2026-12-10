@@ -6821,6 +6821,18 @@
     "rarity": "橙色",
     "icon": "Avatar_Head_Dynamic_Halloween"
   },
+  "21311": {
+    "name": "繪像·胡桃公主",
+    "type": "未知",
+    "rarity": "紫色",
+    "icon": "Avatar_Head_GrozaSR02"
+  },
+  "21314": {
+    "name": "繪像·雪之心願",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Avatar_Head_Dynamic_26Christmas"
+  },
   "21501": {
     "name": "繪像·迷途的貓",
     "type": "未知",
@@ -8669,6 +8681,12 @@
     "rarity": "橙色",
     "icon": "Img_Title_Rank1_Springfield"
   },
+  "23235": {
+    "name": "好孩子",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_Dynamic_Title_404Team"
+  },
   "23400": {
     "name": "貝絲蒂·入隊",
     "type": "未知",
@@ -10121,6 +10139,12 @@
     "rarity": "橙色",
     "icon": "Item_HeadFrame_Anniversary2026"
   },
+  "24416": {
+    "name": "繪像框·節日絨帽",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_HeadFrame_Dynamic_26Christmas"
+  },
   "24501": {
     "name": "繪像框·奇妙彩蛋",
     "type": "未知",
@@ -10462,6 +10486,12 @@
     "type": "未知",
     "rarity": "橙色",
     "icon": "Item_Icon_CommanderInfo_Theme_404Team"
+  },
+  "26003": {
+    "name": "蘋果夜之詩",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_CommanderInfo_Theme_Christmas"
   },
   "31000": {
     "name": "克羅麗科初始裝扮",
@@ -11146,6 +11176,12 @@
     "type": "未知",
     "rarity": "紫色",
     "icon": "Item_Icon_Skin_LewisSSR02"
+  },
+  "31137": {
+    "name": "衣裝·胡桃公主",
+    "type": "未知",
+    "rarity": "紫色",
+    "icon": "Item_Icon_Skin_GrozaSR02"
   },
   "50001": {
     "name": "電子刀刃",
@@ -15838,6 +15874,30 @@
     "type": "未知",
     "rarity": "橙色",
     "icon": "Item_Icon_GachaTicket_26Summer"
+  },
+  "110096": {
+    "name": "迴響計劃特別許可",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_GachaTicket_Special26"
+  },
+  "110097": {
+    "name": "迴響計劃心智自選禮箱",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_gift_gunSSR"
+  },
+  "110098": {
+    "name": "演化助力箱",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_operation_Refinebox_01"
+  },
+  "110099": {
+    "name": "迴響計劃特別許可",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_GachaTicket_Special26"
   },
   "110101": {
     "name": "商店測試禮包1",
@@ -31602,7 +31662,7 @@
     "icon": "Item_Icon_Lobby_Buff_Cafe_Recipe_Soda"
   },
   "1541024": {
-    "name": "天才的靈感·秘方",
+    "name": "「天才的靈感」·秘方",
     "type": "未知",
     "rarity": "橙色",
     "icon": "Item_Icon_Lobby_Buff_Cafe_Recipe_Special"
@@ -32308,6 +32368,12 @@
     "type": "未知",
     "rarity": "紫色",
     "icon": "Item_Icon_Lobby_Customwall_M_10"
+  },
+  "1570061": {
+    "name": "雪中夜想曲紀念海報",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_Lobby_Customwall_M_11"
   },
   "1581008": {
     "name": "納美西絲的原初素體",
@@ -34660,6 +34726,78 @@
     "type": "未知",
     "rarity": "紫色",
     "icon": "LobbyFurniture_Bedroom_RailingD"
+  },
+  "1650143": {
+    "name": "暖冬紅頌-桌椅套組",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasA_TableA"
+  },
+  "1650144": {
+    "name": "暖冬紅頌-地毯",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasA_CarpetB"
+  },
+  "1650145": {
+    "name": "暖冬紅頌-壁爐",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasA_Fireplace"
+  },
+  "1650146": {
+    "name": "暖冬紅頌-聖誕樹",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasA_ChristmasTree02"
+  },
+  "1650147": {
+    "name": "暖冬紅頌-地毯",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasA_CarpetC"
+  },
+  "1650148": {
+    "name": "暖冬紅頌-雪橇車",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasA_Sled"
+  },
+  "1650149": {
+    "name": "霜夜白歌-室內燈",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasB_Stars"
+  },
+  "1650150": {
+    "name": "霜夜白歌-聖誕樹",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasB_ChristmasTree01"
+  },
+  "1650151": {
+    "name": "霜夜白歌-擺件",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasB_SnowmanA"
+  },
+  "1650152": {
+    "name": "霜夜白歌-地面裝飾",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasB_SnowgroundA"
+  },
+  "1650153": {
+    "name": "霜夜白歌-水晶屋",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasB_CrystalBallA"
+  },
+  "1650154": {
+    "name": "霜夜白歌-雙人座椅",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "LobbyFurniture_ChristmasA_DeersA"
   },
   "1690101": {
     "name": "三色堇",
@@ -39887,6 +40025,12 @@
     "rarity": "紫色",
     "icon": "Weapon_ARClaB010_4"
   },
+  "4134285": {
+    "name": "塗裝·極星平安夜",
+    "type": "武器",
+    "rarity": "橙色",
+    "icon": "Weapon_ARSet027_5"
+  },
   "4134334": {
     "name": "塗裝·幽靈獵手",
     "type": "武器",
@@ -40967,6 +41111,12 @@
     "rarity": "橙色",
     "icon": "WeaponPart_1_Set005_5"
   },
+  "7231055": {
+    "name": "塗裝·極星平安夜瞄準",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "WeaponPart_1_Set027_5"
+  },
   "7231075": {
     "name": "塗裝·天青漱玉瞄準",
     "type": "未知",
@@ -41699,6 +41849,12 @@
     "rarity": "橙色",
     "icon": "WeaponPart_2_Set005_5"
   },
+  "7332045": {
+    "name": "塗裝·極星平安夜槍口",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "WeaponPart_2_Set027_5"
+  },
   "7332054": {
     "name": "塗裝·紛幻密語",
     "type": "未知",
@@ -42004,6 +42160,12 @@
     "type": "未知",
     "rarity": "橙色",
     "icon": "WeaponPart_3_Set005_5"
+  },
+  "7333035": {
+    "name": "塗裝·極星平安夜下掛",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "WeaponPart_3_Set027_5"
   },
   "7333055": {
     "name": "塗裝·天青漱玉下掛",
@@ -42352,6 +42514,12 @@
     "type": "未知",
     "rarity": "橙色",
     "icon": "WeaponPart_12_Set005_5"
+  },
+  "7336025": {
+    "name": "塗裝·極星平安夜握把",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "WeaponPart_12_Set027_5"
   },
   "7336044": {
     "name": "塗裝·紛幻垂握",
