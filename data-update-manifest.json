@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.10.5",
+  "version": "2026.12.15.1",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "path": "characterArtMap.json",
-      "sha256": "6bd2c32a7da1ea5e03c8c814f76229862be6664f276cc4cf65b57e406be1fba1"
+      "sha256": "778c93238cb4108f25aa6ae978b3bbfc34da15516a5c09f7232458f4deb06bf5"
     },
     {
       "path": "weaponArtMap.json",
@@ -1269,6 +1269,14 @@
     {
       "path": "assets/roles/squads/GFL2_Team_16LAB.png",
       "sha256": "f7767977bd262932051baad998f2982c98dfeed2b8ba837d591157f6bb4a1638"
+    },
+    {
+      "path": "assets/roles/displays/cn-1090.webp",
+      "sha256": "f7cdf0f4e9a5d20de4f34c7fc31cc6d8d4c4a428e68522d06c01de1de1b7c7c7"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1090.webp",
+      "sha256": "13ed5fe4f0b28fcd223c0ec6f0cb43d7990d77e841504ee57ba5f1e2492aa654"
     }
   ],
   "calendar": {

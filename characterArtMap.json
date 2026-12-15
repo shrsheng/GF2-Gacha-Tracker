@@ -1,6 +1,6 @@
 {
   "source": "https://gf2.pde.tw/roleinfo/?role=55",
-  "generatedAt": "2026-11-18T07:55:00.000Z",
+  "generatedAt": "2026-12-15T10:55:33.895Z",
   "catalogPreviews": {
     "莉絲貝特": {
       "path": "../assets/catalog/previews/cn-lisbeth.webp",
@@ -431,6 +431,11 @@
       "display": "../assets/roles/displays/official-1088.png",
       "illustration": "../assets/roles/illustrations/official-1088.png",
       "officialId": 1088
+    },
+    "莉絲貝特": {
+      "officialId": 1090,
+      "display": "../assets/roles/displays/cn-1090.webp",
+      "illustration": "../assets/roles/illustrations/cn-1090.webp"
     }
   },
   "wallpapers": {
@@ -1564,6 +1569,13 @@
         981
       ]
     },
+    "../assets/roles/displays/cn-1090.webp": {
+      "inset": "inset(9.22% 19.78% 15.19% 8.44%)",
+      "size": [
+        900,
+        803
+      ]
+    },
     "../assets/roles/displays/manual-mityl.webp": {
       "inset": "inset(12.56% 5.65% 14.56% 14.78%)",
       "size": [
@@ -2097,6 +2109,14 @@
       "size": [
         970,
         955
+      ],
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1090.webp": {
+      "inset": "inset(0.00% 2.80% 0.00% 2.93%)",
+      "size": [
+        820,
+        807
       ],
       "drawerClearCorners": true
     },
