@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-18",
-  "count": 69,
+  "generatedAt": "2026-12-15",
+  "count": 71,
   "format": "Official standalone transparent head PNG (79x79 or 82x82, original files)",
   "roles": [
     {
@@ -417,6 +417,18 @@
       "name": "破壞者",
       "file": "1088.png",
       "source": "https://gf2-cn.cdn.sunborngame.com/website/official_zf/pc/image2/head-Destroyer_27edfc5f90.png"
+    },
+    {
+      "id": 1089,
+      "name": "卡蘿",
+      "file": "1089.png",
+      "source": "https://gf2-cn.cdn.sunborngame.com/website/official_zf/pc/image2/head-Kuro_1f7454f7dc.png"
+    },
+    {
+      "id": 1090,
+      "name": "莉絲貝特",
+      "file": "1090.png",
+      "source": "https://gf2-cn.cdn.sunborngame.com/website/official_zf/pc/image2/head-Lisbeth_bde19db550.png"
     }
   ]
 }

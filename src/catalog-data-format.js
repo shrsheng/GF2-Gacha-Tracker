@@ -41,12 +41,12 @@ function validateCatalogData(relativePath, data) {
     valid = Object.values(data).every(string);
   } else if (valid && relativePath === "characterArtMap.json") {
     valid = object(data.roles) && Object.values(data.roles).every(role => object(role) &&
-      ["head","display","illustration"].every(field => role[field] == null || string(role[field]))
+      ["head","display","illustration"].every(field => role[field] == null || artPath(role[field]))
       && (role.closeup == null || artPath(role.closeup))) &&
       (data.wallpapers == null || object(data.wallpapers)) && optionalPreviews(data.catalogPreviews)
       && optionalProfiles(data.profiles) && optionalPresentation(data.presentation);
   } else if (valid && relativePath === "weaponArtMap.json") {
-    valid = object(data.weapons) && Object.values(data.weapons).every(string) && optionalPreviews(data.catalogPreviews)
+    valid = object(data.weapons) && Object.values(data.weapons).every(artPath) && optionalPreviews(data.catalogPreviews)
       && optionalPresentation(data.presentation);
   } else if (valid && relativePath === "outfitPoolMap.json") {
     const validOutfits = entries => object(entries) && Object.values(entries).every(pool =>

@@ -575,6 +575,15 @@ try {
   const launchNotices = await Promise.all([call("check-launch-updates"), call("check-launch-updates")]);
   assert.deepEqual(plain(launchNotices), [{hasDataUpdate:true,hasAppUpdate:true},{hasDataUpdate:true,hasAppUpdate:true}]);
   assert.equal(launchRequests.length, 2);
+  // Loading a fresh account writes normalized pool archives. They already
+  // contain the bundled periods and should not trigger an extra download.
+  call("load-pool-map");
+  offeredFiles = ["poolHistory.json", "poolMap.generated.json"].map(file => {
+    const entry = offer(file, fs.readFileSync(path.join(root,file)));
+    catalogFiles.delete(file);
+    return entry;
+  });
+  assert.equal((await call("update-item-map")).fileCount, 0);
   const newSignature = offer("signatureMap.json",{海倫:"謎語永護"});
   offeredFiles=[newSignature,offer("poolMap.generated.json",{pools:[null]})];
   await assert.rejects(call("update-item-map"),/資料表格式錯誤/);

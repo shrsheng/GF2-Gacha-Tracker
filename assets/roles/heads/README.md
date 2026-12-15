@@ -6,7 +6,7 @@
 - https://gf2.sunborngame.com/main/roleInfo
 - https://gf2-cn.cdn.sunborngame.com/
 
-共收錄 69 位角色詳情頁切換器使用的獨立透明 PNG 頭像。圖片保留官方原檔尺寸（79 × 79 或 82 × 82），不使用 `allroles-roles-*` 列表圖片，也不是從立繪裁切產生。
+收錄角色詳情頁切換器使用的獨立透明 PNG 頭像。圖片保留官方原檔尺寸（79 × 79 或 82 × 82），不使用 `allroles-roles-*` 列表圖片，也不是從立繪裁切產生。
 
 ## 程式映射
 

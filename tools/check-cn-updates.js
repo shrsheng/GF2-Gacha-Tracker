@@ -1,4 +1,4 @@
-const {parseLatestRoles} = require("./update-cn-role-assets");
+const {parseLatestRoles, inspectSize} = require("./update-cn-role-assets");
 const calendar = require("../poolCatalog.json");
 const characterArt = require("../characterArtMap.json");
 const weaponArt = require("../weaponArtMap.json");
@@ -64,9 +64,21 @@ async function roleCandidates() {
   if (bundleUrl.protocol !== "https:" || bundleUrl.hostname !== artHost) throw new Error("無法識別陸服官網美術來源");
   const roles = parseLatestRoles(await downloadText(bundleUrl));
   if (!roles.length) throw new Error("陸服官網未回傳可辨識的角色");
-  const publishedIds = new Set(Object.values(characterArt.roles)
-    .filter(role => role.display && role.illustration).map(role => String(role.officialId)));
-  return roles.filter(role => !publishedIds.has(role.id)).map(role => ({...role, name: traditional(role.name), sourceUrl: rolePage}));
+  const published = new Map(Object.values(characterArt.roles).map(role => [String(role.officialId), role]));
+  return Promise.all(roles.map(async role => {
+    const candidate = {...role, name: traditional(role.name), sourceUrl: rolePage};
+    const current = published.get(role.id);
+    for (const field of ["display", "illustration"]) {
+      const url = role[field + "Url"];
+      if (!current?.[field] || !url) continue;
+      try {
+        candidate[field + "Size"] = await inspectSize(url);
+      } catch {
+        candidate.sizeWarning = true;
+      }
+    }
+    return candidate;
+  }));
 }
 
 const cnSources = [

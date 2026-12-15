@@ -50,6 +50,7 @@ jobs:
           echo "$RUNNER_TEMP/gf2gt-art/bin" >> "$GITHUB_PATH"
       - name: 收集待確認公告與美術
         env:
+          OMP_THREAD_LIMIT: 1
           CN_DATES: ${{ inputs.cn_dates }}
         run: |
           mkdir -p "$RUNNER_TEMP/pool-data-review"
@@ -64,6 +65,7 @@ jobs:
           node tools/prepare-data-update.js --check
           node tests/pool-catalog.test.js
           node tests/character-art-assets.test.js
+          python3 tests/catalog-images.py
           cat "$review/summary.md" >> "$GITHUB_STEP_SUMMARY"
           if [ -s "$review/files.txt" ]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"

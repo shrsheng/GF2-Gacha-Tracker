@@ -43,7 +43,7 @@ for (const name of ["克羅麗科", "洛塔", "克萊妲", "阿斯緹亞", "伊�
   assert.match(role?.head || "", /\/heads\/\d+\.png$/, `${name} 應使用以官方角色 ID 命名的新版頭像`);
 }
 
-for (const name of ["希麗雅", "代理人", "寇爾芙·鏡刻", "針", "破壞者", "卡蘿"]) {
+for (const name of ["希麗雅", "代理人", "寇爾芙·鏡刻", "針", "破壞者", "卡蘿", "莉絲貝特"]) {
   const role = map.roles[name];
   assert.ok(role?.head && role?.display && role?.illustration, `${name} 必須包含頭像、展示圖與立繪`);
 }
@@ -61,6 +61,11 @@ assert.equal(itemMap["4079"]?.name, "克萊妲心智存檔", "新版語言表必
 assert.equal(itemMap["178603"]?.name, "木馬協議", "11/19 新增活動道具必須存在");
 
 const weaponMap = JSON.parse(fs.readFileSync("weaponArtMap.json", "utf8"));
+assert.equal(map.roles.莉絲貝特.head, "../assets/roles/heads/1090.png");
+assert.equal(signatureMap.莉絲貝特, "告死鳥");
+assert.match(weaponMap.weapons.告死鳥, /^\.\.\/assets\/weapons\/Weapon_Lisbeth_5\.webp$/);
+assert.ok(map.presentation[map.roles.莉絲貝特.display].size[1] >= 1158);
+assert.ok(map.presentation[map.roles.莉絲貝特.illustration].size[1] >= 955);
 const presentation = {...map.presentation, ...weaponMap.presentation};
 const clearCorners = Object.keys(map.presentation).filter(key => map.presentation[key].drawerClearCorners);
 const illustrations = new Set(Object.values(map.roles).map(role=>role.illustration).filter(Boolean));

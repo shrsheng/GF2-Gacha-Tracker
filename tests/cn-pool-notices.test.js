@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const {noticesPage, enrichNotices} = require("../tools/cn-pool-notices");
+const {noticesPage, enrichNotices, parseVersion, readSchedule} = require("../tools/cn-pool-notices");
 const {planUpdate} = require("../tools/stage-pool-data-update");
 const {stageWeapons} = require("../tools/stage-weapon-art");
 const {parseWeaponPage, PAGE_URL} = require("../tools/download-weapon-assets");
@@ -30,6 +30,12 @@ async function review(ocr, override, calendar) {
 }
 
 async function test() {
+  const actualMarkup = '<div class="tap-rich-content__row tap-rich-content__row-paragraph">'
+    + announcement.replaceAll("〖", "【").replaceAll("〗", "】") + '</div>';
+  assert.deepEqual(parseVersion(actualMarkup, name => name), parseVersion(announcement, name => name));
+  const posterText = dates.split("\n")[0] + " 本【定向采购】不加入【常规采购]。"
+    + "活动时间 2026年12月15日 版本更新后~2027年1月26日 08:59 在【自选采购.人形】首次获得";
+  assert.deepEqual(readSchedule(posterText, "2026-12-15").map(r => r.kind), ["featured","selection"]);
   const shortDates = planUpdate(await review(dates.replace(/20[0-9]{2}年/g, "")), base, now);
   assert.equal(shortDates.rows[0].endsAt, "2027-01-05T09:00:00+08:00");
   const report = await review(dates);

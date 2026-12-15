@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.15.2",
+  "version": "2026.12.15.3",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
     {
@@ -20,11 +20,11 @@
     },
     {
       "path": "characterArtMap.json",
-      "sha256": "66f73512ebc1e70d8bc7d6a2e172c676c5a84ff48a89781d34c09f9389066900"
+      "sha256": "deaf797a66b9ce84031ede557a4a189dd0234b0f9bfe5b0cf312d57fa976014c"
     },
     {
       "path": "weaponArtMap.json",
-      "sha256": "161421051385add1496d4442f881ededfdf122f4737ddee412498fe8959384fd"
+      "sha256": "f24e7a714b767c5f8385d10d097c750b69a14a6adb1e881830df33a2552d1d5c"
     },
     {
       "path": "signatureMap.json",
@@ -1356,11 +1356,23 @@
     },
     {
       "path": "assets/roles/displays/cn-1090.webp",
-      "sha256": "f7cdf0f4e9a5d20de4f34c7fc31cc6d8d4c4a428e68522d06c01de1de1b7c7c7"
+      "sha256": "74cc852e9c6e731f256145feec68f157c3827ec7cfe21a690c5837662c1809bb"
     },
     {
       "path": "assets/roles/illustrations/cn-1090.webp",
-      "sha256": "13ed5fe4f0b28fcd223c0ec6f0cb43d7990d77e841504ee57ba5f1e2492aa654"
+      "sha256": "c63aef00ccf08463f60f3477bf5b016309996ce407272a109eb0a9f12b65feab"
+    },
+    {
+      "path": "assets/roles/heads/1090.png",
+      "sha256": "f8ea223967c8cc1db27337969801bccafea48cba45ad4ccb4b941e5fa2fa16d0"
+    },
+    {
+      "path": "assets/roles/closeups/1090.webp",
+      "sha256": "e237ae18e5df632a4292da1653e2325016b9cd91f025fcaba8ee6237c00fa77d"
+    },
+    {
+      "path": "assets/weapons/Weapon_Lisbeth_5.webp",
+      "sha256": "8c66cf57eafc51d12b798690dabb4231219e17a505a7a4960e3e49c3edb162d1"
     }
   ],
   "calendar": {

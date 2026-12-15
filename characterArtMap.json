@@ -1,6 +1,6 @@
 {
   "source": "https://gf2.pde.tw/roleinfo/?role=55",
-  "generatedAt": "2026-12-15T10:55:33.895Z",
+  "generatedAt": "2026-12-15T13:31:08.424Z",
   "catalogPreviews": {
     "莉絲貝特": {
       "path": "../assets/catalog/previews/cn-lisbeth.webp",
@@ -477,7 +477,10 @@
     "莉絲貝特": {
       "officialId": 1090,
       "display": "../assets/roles/displays/cn-1090.webp",
-      "illustration": "../assets/roles/illustrations/cn-1090.webp"
+      "illustration": "../assets/roles/illustrations/cn-1090.webp",
+      "head": "../assets/roles/heads/1090.png",
+      "closeup": "../assets/roles/closeups/1090.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Lisbeth.webp"
     }
   },
   "wallpapers": {
@@ -1928,11 +1931,16 @@
       }
     },
     "../assets/roles/displays/cn-1090.webp": {
-      "inset": "inset(9.22% 19.78% 15.19% 8.44%)",
+      "inset": "inset(9.24% 19.72% 15.11% 8.40%)",
       "size": [
-        900,
-        803
-      ]
+        1298,
+        1158
+      ],
+      "portrait": {
+        "centerX": 623,
+        "top": 117,
+        "height": 468
+      }
     },
     "../assets/roles/displays/manual-mityl.webp": {
       "inset": "inset(12.52% 5.70% 14.51% 14.85%)",
@@ -2822,12 +2830,17 @@
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/cn-1090.webp": {
-      "inset": "inset(0.00% 2.80% 0.00% 2.93%)",
+      "inset": "inset(0.00% 1.86% 0.00% 2.58%)",
       "size": [
-        820,
-        807
+        970,
+        955
       ],
-      "drawerClearCorners": true
+      "drawerClearCorners": true,
+      "portrait": {
+        "centerX": 486,
+        "top": 4,
+        "height": 351
+      }
     },
     "../assets/roles/illustrations/manual-mityl.webp": {
       "inset": "inset(0.19% 17.50% 0.00% 24.85%)",

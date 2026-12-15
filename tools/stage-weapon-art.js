@@ -12,6 +12,10 @@ async function stageWeapons(directory, report, plan, weapons) {
   const warn = (item, reason) => plan.manual.push({item, source: PAGE_URL, reason});
   if (entries.some(entry => entry.warning)) warn("武器圖庫", "圖庫暫時無法讀取，請稍後重試");
   const referenced = new Set(Object.values(plan.signatures));
+  for (const pool of plan.calendar?.entries || []) if (pool.weapon) referenced.add(pool.weapon);
+  for (const pool of plan.calendar?.selections || []) {
+    for (const weapon of pool.weapons) referenced.add(weapon);
+  }
   for (const name of referenced) {
     if (weapons.weapons[name]?.startsWith("../assets/weapons/")) continue;
     const matches = entries.filter(entry => entry.name === name);

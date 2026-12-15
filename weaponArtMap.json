@@ -73,18 +73,11 @@
     "阿爾克納": "../assets/weapons/Weapon_BpRFssr001_5.webp",
     "絕密手稿": "../assets/weapons/Weapon_BpSMGssr001_5.webp",
     "喧鬧惡靈": "../assets/weapons/Weapon_BpHRssr001_5.webp",
-    "告死鳥": "../assets/catalog/previews/cn-gaosiniao.webp"
+    "告死鳥": "../assets/weapons/Weapon_Lisbeth_5.webp"
   },
   "source": "https://gf2.mcc.wiki/weapon",
   "rarity": 5,
   "presentation": {
-    "../assets/catalog/previews/cn-gaosiniao.webp": {
-      "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
-      "size": [
-        405,
-        163
-      ]
-    },
     "../assets/weapons/Weapon_AA12_5.webp": {
       "inset": "inset(21.88% 6.64% 1.56% 3.52%)",
       "size": [
@@ -325,6 +318,13 @@
     },
     "../assets/weapons/Weapon_Lewisgun_5.webp": {
       "inset": "inset(23.44% 9.77% 15.62% 10.16%)",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "../assets/weapons/Weapon_Lisbeth_5.webp": {
+      "inset": "inset(24.22% 3.91% 20.31% 4.30%)",
       "size": [
         256,
         128

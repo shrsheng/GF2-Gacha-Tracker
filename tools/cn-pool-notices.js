@@ -18,7 +18,10 @@ function traditional(text) {
 }
 
 function articleText(html) {
+  const rows = [...html.matchAll(/<div\b[^>]*class="tap-rich-content__row\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)];
+  if (rows.length) html = rows.map(row => row[1]).join("");
   return html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replaceAll("【","〖").replaceAll("】","〗")
     .replace(/<[^>]*>|&nbsp;|&#160;|\s/g, "").replaceAll("：", ":").replaceAll("～", "~");
 }
 
@@ -53,12 +56,18 @@ function readSchedule(text, start) {
   const ranges = /(?:(20\d\d)[年-])?(\d{1,2})[月-](\d{1,2})日?(?:版本)?(?:更新|维护)后[~至—-](?:(20\d\d)[年-])?(\d{1,2})[月-](\d{1,2})日?(\d{1,2}):(\d\d)/g;
   const periods = [];
   let from = 0;
-  for (const match of compact.matchAll(ranges)) {
+  const matches = [...compact.matchAll(ranges)];
+  for (const [index, match] of matches.entries()) {
     const section = compact.slice(from, match.index);
     from = match.index + match[0].length;
     const year = Number(start.slice(0, 4));
     if (isoDay(match[1] || year, match[2], match[3]) !== start) continue;
-    const label = [...section.matchAll(/定向采购|军备提升|自选采购|重逢采购/g)].at(-1)?.[0];
+    // The preceding card's fine print can mention a different pool.
+    // Prefer the current heading; if OCR lost it, check this card's own rules.
+    const title = section.split(/常规采购[〗\]]?/).at(-1);
+    const rules = compact.slice(from, matches[index + 1]?.index);
+    const label = [...title.matchAll(/定向采购|军备提升|自选采购|重逢采购/g)].at(-1)?.[0]
+      || rules.match(/(?:在|本|与)〖?(定向采购|军备提升|自选采购|重逢采购)/)?.[1];
     if (!label) continue;
     const endYear = match[4] || (Number(match[5]) < Number(match[2]) ? year + 1 : year);
     const end = isoDay(endYear, match[5], match[6]);
@@ -70,7 +79,8 @@ function readSchedule(text, start) {
 
 async function posterText(html) {
   const urls = new Set();
-  for (const [tag] of html.matchAll(/<img\b[^>]+>/gi)) {
+  const images = html.matchAll(/tap-rich-content__tap-image[^>]*>\s*(<img\b[^>]+>)/gi);
+  for (const [, tag] of images) {
     const url = tag.match(/https:\/\/img\d+-tc\.tapimg\.com\/moment\/etag\/[a-zA-Z0-9_.\/-]+/)?.[0];
     if (url) urls.add(url);
   }
@@ -113,8 +123,11 @@ async function enrichNotices(notices, downloadText, override = "", convert = tra
     const known = calendar?.entries.filter(row => row.server === "cn" && row.source === notice.sourceUrl);
     const existingChoice = calendar?.selections.find(row => row.server === "cn" && row.sourceUrl === notice.sourceUrl);
     if (dates[0] !== pool.start && known?.length === pool.pairs.length
+        && known.every(row => row.startsAt === pool.startsAt && row.endsAt)
         && pool.pairs.every(pair => known.some(row => row.doll === pair.doll && row.weapon === pair.weapon))
-        && (!pool.selection || existingChoice) && !pool.selectionWarning) continue;
+        && (!pool.selection || (existingChoice?.startsAt === pool.startsAt && existingChoice.endsAt
+          && existingChoice.dolls.join() === pool.selection.dolls.join()
+          && existingChoice.weapons.join() === pool.selection.weapons.join())) && !pool.selectionWarning) continue;
     notice.pool = pool;
     const periods = readSchedule(html, pool.start);
     // Retry just the missing part when a previous PR included only one pool.

@@ -4,7 +4,7 @@ const os = require("node:os");
 const path = require("node:path");
 const {createHash} = require("node:crypto");
 const {planUpdate, nextVersion, stageUpdate} = require("../tools/stage-pool-data-update");
-const {downloadAndOptimize} = require("../tools/update-cn-role-assets");
+const {parseLatestRoles, downloadAndOptimize} = require("../tools/update-cn-role-assets");
 
 const root = path.resolve(__dirname, "..");
 const base = {calendar: require("./fixtures/pool-catalog-regression.json"),
@@ -21,6 +21,9 @@ const report = (pending, candidates = [], server = "hao-asia") => ({sources: [
 ]});
 
 const updated = planUpdate(report([window, future, future]), base, now);
+const newPair = {...future, doll:"巡檢測試人形", weapon:"巡檢測試專武"};
+assert.equal(planUpdate(report([newPair]), base, now).signatures[newPair.doll], newPair.weapon);
+assert.ok(!Object.hasOwn(base.signatures, newPair.doll));
 assert.deepEqual(updated.rows.map(({action}) => action), ["更新", "新增"]);
 assert.equal(updated.calendar.entries.length, base.calendar.entries.length + 1);
 assert.equal(updated.rows[0].startsAt, "2026-12-10T11:00:00+08:00");
@@ -54,6 +57,24 @@ assert.equal(planUpdate(reportWithArt, base, now).manual.length, 1);
 const existing = {id: "1089", name: "卡蘿", displayUrl: asset, illustrationUrl: asset, sourceUrl: rolePage};
 assert.equal(planUpdate(report([], [existing]), base, now).roles.length, 0);
 
+// A role may already have both large images and still be missing its selector icon.
+const cdn = asset.slice(0, asset.lastIndexOf("/") + 1);
+const bundle = '{1:function(e){e.exports="' + cdn + 'head-Test_123.png"},2:function(e){e.exports="' + asset
+  + '"},mainList:[{id:987654321,name:"測試角色",headImg:__webpack_require__(1),roleImg:__webpack_require__(2),ilusUrl:__webpack_require__(2)}]}';
+const [discovered] = parseLatestRoles(bundle);
+assert.equal(discovered.headUrl, cdn + "head-Test_123.png");
+const oldArt = structuredClone(artwork);
+const previous = {officialId:Number(officialId), display:"../assets/roles/displays/cn-987654321.webp",
+  illustration:"../assets/roles/illustrations/cn-987654321.webp"};
+oldArt.roles[art.name] = previous;
+oldArt.presentation[previous.display] = {size:[900,803]};
+oldArt.presentation[previous.illustration] = {size:[970,955]};
+const inspected = {...discovered, sourceUrl:rolePage, displaySize:[1298,1158], illustrationSize:[820,807]};
+const changes = () => planUpdate(report([], [inspected]), {...base, artwork:oldArt}, now).roles;
+assert.deepEqual(changes()[0].files.map(file => file.field), ["head","display"]);
+previous.head = "../assets/roles/heads/987654321.png";
+oldArt.presentation[previous.display].size = inspected.displaySize;
+assert.deepEqual(changes(), []);
 async function testStaging() {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "gf2gt-data-test-"));
   const topFiles = ["poolCatalog.json", "characterArtMap.json", "weaponArtMap.json", "data-update-manifest.json"];

@@ -6,6 +6,7 @@ const {downloadAndOptimize, officialArtworkUrl} = require("./update-cn-role-asse
 
 const {stageCn} = require("./cn-pool-notices");
 const {stageWeapons} = require("./stage-weapon-art");
+const {auditPoolRelease} = require("./audit-pool-release");
 const root = path.resolve(__dirname, "..");
 const rolePage = "https://gf2.sunborngame.com/main/roleInfo";
 const taiwanFeed = "https://steamcommunity.com/games/3308670/rss/?l=tchinese";
@@ -92,7 +93,7 @@ function proposedArtwork(report, calendar, artwork, manual) {
     const canonicalName = name => Object.hasOwn(calendar.aliases || {}, name) ? calendar.aliases[name] : name;
     const candidates = source.candidates || [];
     for (const candidate of candidates) {
-      const {id, name, displayUrl, illustrationUrl} = candidate;
+      const {id, name} = candidate;
       const canonical = canonicalName(name);
       const conflicting = candidates.some(other => other !== candidate
         && (other.id === id || canonicalName(other.name) === canonical));
@@ -101,13 +102,40 @@ function proposedArtwork(report, calendar, artwork, manual) {
         other !== canonical && String(role.officialId) === id);
       if (candidate.sourceUrl !== rolePage || !/^\d{1,9}$/.test(id) || !knownNames.has(canonical)
         || (existing?.officialId != null && String(existing.officialId) !== id) || otherName
-        || !officialArtworkUrl(displayUrl) || !officialArtworkUrl(illustrationUrl) || conflicting) {
+        || conflicting || ["headUrl","displayUrl","illustrationUrl"].some(key => candidate[key] && !officialArtworkUrl(candidate[key]))) {
         manual.push({item: name, source: rolePage, reason: "需確認官方角色對應或素材來源"});
         continue;
       }
       const files = [];
-      if (!existing?.display) files.push({field: "display", dir: "displays", url: displayUrl});
-      if (!existing?.illustration) files.push({field: "illustration", dir: "illustrations", url: illustrationUrl});
+      const warn = reason => manual.push({item: name, source: rolePage, reason});
+      if (candidate.sizeWarning) warn("部分圖片無法核對尺寸，保留既有圖片");
+      for (const field of ["head", "display", "illustration"]) {
+        const url = candidate[field + "Url"];
+        const current = existing?.[field];
+        if (!url || (field === "head" && !/\/head-[\w-]+\.png$/.test(url))) {
+          if (!current) warn("缺少官網" + ({head:"獨立頭像", display:"展示圖", illustration:"立繪"})[field]);
+          continue;
+        }
+        const dir = field + "s";
+        if (!current) {
+          files.push({field, dir, url});
+          continue;
+        }
+        if (field === "head") continue;
+        const size = candidate[field + "Size"];
+        const previous = artwork.presentation?.[current]?.size;
+        if (!previous || !Array.isArray(size) || size.length !== 2 || !size.every(Number.isSafeInteger)) continue;
+        const [width, height] = size;
+        const [oldWidth, oldHeight] = previous;
+        if (width < oldWidth || height < oldHeight || (width === oldWidth && height === oldHeight)) continue;
+        const ownPath = "../assets/roles/" + dir + "/";
+        if (Math.abs(width / height - oldWidth / oldHeight) >= 0.005
+            || ![ownPath + "cn-" + id + ".webp", ownPath + "official-" + id + ".png"].includes(current)) {
+          warn("官網有較大圖片，請確認構圖及檔名後更新");
+          continue;
+        }
+        files.push({field, dir, url, replace: current.slice(3), size});
+      }
       if (files.length) planned.push({id, name: canonical, files});
     }
   }
@@ -123,6 +151,12 @@ function planUpdate(report, current, now = Date.now()) {
   const calendar = structuredClone(current.calendar);
   const manual = [];
   const rows = proposedRows(report, calendar, signatures, now, manual);
+  for (const {doll, weapon} of rows) {
+    if (Object.hasOwn(signatures, doll) && signatures[doll] !== weapon) {
+      throw new Error("公告中的人形與專武配對有衝突 " + doll);
+    }
+    signatures[doll] = weapon;
+  }
   const cn = stageCn(report, calendar, signatures, now, manual);
   rows.push(...cn.rows);
   const roles = proposedArtwork(report, calendar, artwork, manual);
@@ -166,15 +200,32 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
   if (roles.length) {
     for (const {id, name, files: assets} of roles) {
       const role = {...artwork.roles[name], officialId: Number(id)};
-      for (const {field, dir, url} of assets) {
-        const file = `assets/roles/${dir}/cn-${id}.webp`;
+      for (const {field, dir, url, replace, size} of assets) {
+        const file = replace || (field === "head" ? "assets/roles/heads/" + id + ".png" : `assets/roles/${dir}/cn-${id}.webp`);
         const target = path.join(directory, file);
-        if (fs.existsSync(target)) throw new Error(`美術輸出路徑已存在 ${file}`);
-        await download(url, target);
+        if (!replace && fs.existsSync(target)) throw new Error(`美術輸出路徑已存在 ${file}`);
+        fs.mkdirSync(path.dirname(target), {recursive:true});
+        await download(url, target, size);
         role[field] = "../" + file;
         files.push(file);
       }
       artwork.roles[name] = role;
+    }
+    const headIndex = "assets/roles/heads/head-map.json";
+    const headPath = path.join(directory, headIndex);
+    const newHeads = roles.filter(role => role.files.some(asset => asset.field === "head"));
+    if (newHeads.length && fs.existsSync(headPath)) {
+      const index = readJson(headPath);
+      for (const {id, name, files:assets} of newHeads) {
+        const source = assets.find(asset => asset.field === "head").url;
+        index.roles = index.roles.filter(entry => String(entry.id) !== id);
+        index.roles.push({id:Number(id), name, file:id + ".png", source});
+      }
+      index.roles.sort((a,b) => a.id - b.id);
+      index.count = index.roles.length;
+      index.generatedAt = taipeiIso(now).slice(0,10);
+      writeJson(headPath, index);
+      files.push(headIndex);
     }
     artwork.sources = [...new Set([...(artwork.sources || [artwork.source].filter(Boolean)), rolePage])];
     artwork.generatedAt = new Date(now).toISOString();
@@ -207,10 +258,11 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
     run(directory, process.execPath, "tools/prepare-data-update.js", "--check");
     files.push("data-update-manifest.json");
   }
-  return {version, files, rows, roles, selections, manual};
+  const audit = auditPoolRelease(directory, now);
+  return {version, files, rows, roles, selections, manual, audit};
 }
 
-function reviewText({version, files, rows, roles, selections, manual}) {
+function reviewText({version, files, rows, roles, selections, manual, audit}) {
   const lines = [version ? `## GF2GT 資料更新 ${version}` : "## 本次沒有可自動更新的資料"];
   if (rows.length || selections.length) {
     lines.push("", "### 卡池時程（台灣時間，結束時間為關池時刻）", "");
@@ -228,12 +280,18 @@ function reviewText({version, files, rows, roles, selections, manual}) {
   const weaponFiles = files.filter(file => file.startsWith("assets/weapons/"));
   if (weaponFiles.length) lines.push("", "### 新增專武圖", "", ...weaponFiles.map(file => "- " + file));
   if (roles.length) lines.push("", "### 陸服官網美術", "", ...roles.map(role =>
-    `- ${role.name} · ${role.files.map(asset => asset.field === "display" ? "展示圖" : "立繪").join("、")} · [官方角色頁](${rolePage})`));
+    `- ${role.name} · ${role.files.map(asset => ({head:"頭像", display:"展示圖", illustration:"立繪"})[asset.field] + (asset.replace ? "升級" : "")).join("、")} · [官方角色頁](${rolePage})`));
+  lines.push("", "### 圖鑑檢查", "", "圖鑑詳情 " + audit.details + " 筆，已核對圖片 " + audit.images + " 張。");
+  if (audit.missing.length) lines.push("", "待補美術　" + audit.missing.join("、"));
+  if (audit.unmapped.length) {
+    lines.push("", "開放中或即將開放的卡池有物件尚未對應遊戲道具表　" + audit.unmapped.join("、"),
+      "圖鑑可依公告顯示。抽卡紀錄識別需另行更新對應地區的遊戲 Table。");
+  }
   if (manual.length) {
     lines.push("", "### 待核對", "");
     for (const item of manual) lines.push("- " + item.item + " · " + item.reason + " · [來源](" + item.source + ")");
   }
-  if (version) lines.push("", "資料格式、圖片與更新清單已驗證。合併後，使用者可在 GF2GT 更新資料表與美術。");
+  if (version) lines.push("", "合併後，使用者可在 GF2GT 更新資料表與美術。");
   return lines.join("\n") + "\n";
 }
 

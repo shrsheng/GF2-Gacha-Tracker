@@ -609,9 +609,21 @@ ipcMain.handle("update-item-map", async () => {
       if(fileUrl.protocol!=="https:") throw new Error("資料更新網址必須使用 HTTPS");
       const bundledPath = path.join(__dirname, relativePath);
       let buffer;
-      if (relativePath.startsWith("assets/") && local === destination && fs.existsSync(bundledPath)) {
+      const poolArchive = relativePath === "poolMap.generated.json" || relativePath === "poolHistory.json";
+      if ((poolArchive || relativePath.startsWith("assets/")) && local === destination && fs.existsSync(bundledPath)) {
         const bundled = fs.readFileSync(bundledPath);
         if (crypto.createHash("sha256").update(bundled).digest("hex") === sourceHash) buffer = bundled;
+      }
+      // Account loading also saves merged history. Compare its normalized bytes
+      // before counting an unchanged bundled archive as another download.
+      if (buffer && poolArchive) {
+        const merged = mergeStoredPoolArchive(relativePath, JSON.parse(buffer.toString("utf8")));
+        const stored = crypto.createHash("sha256").update(JSON.stringify(merged, null, 2)).digest("hex");
+        if (stored === localHash) {
+          archiveDigests[relativePath] = {source:sourceHash, stored};
+          unchangedCount++;
+          continue;
+        }
       }
       const restored = Boolean(buffer);
       if (!buffer) {
