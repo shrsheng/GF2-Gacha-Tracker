@@ -1,5 +1,5 @@
 const fs = require("fs");
-const os = require("os");
+const {saveRoleArtwork} = require("./role-artwork");
 const path = require("path");
 const { spawnSync } = require("child_process");
 
@@ -37,23 +37,17 @@ function parseRoles(html) {
     }));
 }
 
-async function downloadAndOptimize(url, destination, maxSize, quality = 82) {
+async function downloadArtwork(url, destination, wallpaper = false) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${response.status} ${url}`);
-
-  const inputFile = path.join(os.tmpdir(), `gf2-role-${process.pid}-${Math.random().toString(16).slice(2)}`);
-  fs.writeFileSync(inputFile, Buffer.from(await response.arrayBuffer()));
-  const result = spawnSync("convert", [inputFile, "-resize", `${maxSize}x${maxSize}>`, "-quality", String(quality), destination], {
-    encoding: "utf8"
-  });
-  fs.unlinkSync(inputFile);
-
-  if (result.status !== 0) {
-    throw new Error(`ImageMagick failed for ${url}: ${result.stderr}`);
+  const input = Buffer.from(await response.arrayBuffer());
+  if (!wallpaper) {
+    saveRoleArtwork(input, destination);
+    return;
   }
-  if (!fs.existsSync(destination) || fs.statSync(destination).size === 0) {
-    throw new Error(`Optimized image is empty: ${url}`);
-  }
+  const result = spawnSync("convert", ["png:-", "-resize", "1920x1920>", "-quality", "80", destination], {input});
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`ImageMagick failed for ${url}: ${result.stderr}`);
 }
 
 async function runQueue(tasks, concurrency = 4) {
@@ -78,42 +72,24 @@ async function main() {
   const existingManifest = fs.existsSync(manifestFile)
     ? JSON.parse(fs.readFileSync(manifestFile, "utf8"))
     : { roles: {}, wallpapers: {} };
-  const legacyNames = new Set(roles.map(role => role.name));
-  const manifest = {
-    source: pageUrl,
-    generatedAt: new Date().toISOString(),
-    roles: Object.fromEntries(
-      Object.entries(existingManifest.roles || {}).filter(([name]) => !legacyNames.has(name))
-    ),
-    wallpapers: existingManifest.wallpapers || {},
-    sources: existingManifest.sources || [pageUrl]
-  };
+  const manifest = {...existingManifest, source:pageUrl, generatedAt:new Date().toISOString()};
   const tasks = [];
-
-  roles.forEach((role, index) => {
-    const id = String(index).padStart(3, "0");
-    const illustrationRelative = `../assets/roles/illustrations/${id}.webp`;
-    const illustrationFile = path.join(illustrationDir, `${id}.webp`);
-    manifest.roles[role.name] = { illustration: illustrationRelative };
-    if (!missingOnly || !fs.existsSync(illustrationFile) || fs.statSync(illustrationFile).size === 0) {
-      tasks.push(async () => {
-        console.log(`[${index + 1}/${roles.length}] illustration ${role.name}`);
-        await downloadAndOptimize(role.illustrationUrl, illustrationFile, 820, 82);
-      });
-    }
-
-    if (role.displayUrl) {
-      const displayRelative = `../assets/roles/displays/${id}.webp`;
-      const displayFile = path.join(displayDir, `${id}.webp`);
-      manifest.roles[role.name].display = displayRelative;
-      if (!missingOnly || !fs.existsSync(displayFile) || fs.statSync(displayFile).size === 0) {
-        tasks.push(async () => {
-          console.log(`[${index + 1}/${roles.length}] display ${role.name}`);
-          await downloadAndOptimize(role.displayUrl, displayFile, 900, 82);
-        });
+  for (const role of roles) {
+    const entry = manifest.roles[role.name] || {};
+    for (const field of ["illustration", "display"]) {
+      const url = role[field + "Url"];
+      if (!url) continue;
+      const filename = Buffer.from(role.name).toString("hex") + ".webp";
+      const relative = entry[field] || `../assets/roles/${field}s/tw-${filename}`;
+      const destination = path.resolve(projectRoot, "src", relative);
+      if (path.dirname(destination) !== path.join(roleRoot, field + "s")) throw new Error("角色圖片路徑錯誤");
+      if (!missingOnly || !fs.statSync(destination, {throwIfNoEntry:false})?.size) {
+        tasks.push(() => downloadArtwork(url, destination));
       }
+      entry[field] = relative;
     }
-  });
+    manifest.roles[role.name] = entry;
+  }
 
   Object.entries(wallpaperUrls).forEach(([name, url]) => {
     const relative = `../assets/roles/wallpapers/${name}.webp`;
@@ -122,7 +98,7 @@ async function main() {
     if (!missingOnly || !fs.existsSync(wallpaperFile) || fs.statSync(wallpaperFile).size === 0) {
       tasks.push(async () => {
         console.log(`[wallpaper] ${name}`);
-        await downloadAndOptimize(url, wallpaperFile, 1920, 80);
+        await downloadArtwork(url, wallpaperFile, true);
       });
     }
   });

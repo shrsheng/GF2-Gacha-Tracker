@@ -2,9 +2,13 @@ name: 卡池資料每日巡檢
 
 on:
   schedule:
-    - cron: "17 1 * * *" # 09:17 Asia/Taipei
+    - cron: "17 5 * * *" # 13:17 Asia/Taipei
   workflow_dispatch:
     inputs:
+      cn_dates:
+        description: "陸服海報補登（結束日 08:59）開池日,定向結束日,自選結束日。例 2026-12-15,2027-01-05,2027-01-26"
+        type: string
+        required: false
       preview_only:
         description: 只產生巡檢報告與更新摘要
         type: boolean
@@ -37,24 +41,25 @@ jobs:
           node tools/prepare-data-update.js --check
           node tests/pool-catalog.test.js
           node tests/character-art-assets.test.js
-      - name: 收集待確認公告與美術
+      - name: 準備美術及公告辨識工具
         run: |
-          mkdir -p "$RUNNER_TEMP/pool-data-review"
-          node tools/check-pool-updates.js > "$RUNNER_TEMP/pool-data-review/pool-data-review.json"
-      - name: 準備美術處理工具
-        run: |
-          if ! command -v convert >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y imagemagick
-          fi
+          sudo apt-get update
+          sudo apt-get install -y imagemagick opencc tesseract-ocr tesseract-ocr-chi-sim
           python3 -m venv "$RUNNER_TEMP/gf2gt-art"
           "$RUNNER_TEMP/gf2gt-art/bin/python3" -m pip install Pillow==13.0.0
           echo "$RUNNER_TEMP/gf2gt-art/bin" >> "$GITHUB_PATH"
+      - name: 收集待確認公告與美術
+        env:
+          CN_DATES: ${{ inputs.cn_dates }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pool-data-review"
+          node tools/check-pool-updates.js > "$RUNNER_TEMP/pool-data-review/pool-data-review.json"
       - name: 整理更新並驗證
         id: proposal
         run: |
           review="$RUNNER_TEMP/pool-data-review"
           node tests/pool-data-automation.test.js
+          node tests/cn-pool-notices.test.js
           node tools/stage-pool-data-update.js "$review/pool-data-review.json" "$review"
           node tools/prepare-data-update.js --check
           node tests/pool-catalog.test.js

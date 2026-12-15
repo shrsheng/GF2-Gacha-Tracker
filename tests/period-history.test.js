@@ -14,8 +14,8 @@ const document = {
   querySelectorAll(){return [];}, querySelector(){return null;},
   getElementById(id){
     if(!elements.has(id)) elements.set(id, {
-      innerHTML:"", textContent:"", handlers:{}, classList:{add(){},remove(){},toggle(){}},
-      querySelector(){return {textContent:""};}, addEventListener(type, listener){this.handlers[type]=listener;}
+      innerHTML:"", textContent:"", handlers:{}, dataset:{}, classList:{add(){},remove(){},toggle(){}},
+      querySelector(){return {textContent:""};}, querySelectorAll(){return [];}, addEventListener(type, listener){this.handlers[type]=listener;}
     });
     return elements.get(id);
   }
@@ -132,6 +132,10 @@ test(6,"跨期保底：本期 50／菁英 66／UP 86",()=>{
     assert.deepEqual(rows(html)[0].cells.slice(1,4),["UP","66 抽＊","86 抽＊"]);
     assert.equal((html.match(/class="period-cost-note"/g)||[]).length,1);
     assert.equal(run("getPoolStats(poolName).total"),86);
+    const drawer = run('renderRecordedPeriodEvents(poolName, getPeriodKey(records.at(-1)), {compact:true})');
+    assert.match(drawer, /period-event-table is-compact/);
+    assert.match(drawer, /<small class="period-event-time">2026-10-08 21:00:49<\/small>/);
+    assert.deepEqual(rows(drawer).map(row=>row.cells.slice(1)),[["UP","66 抽＊","86 抽＊"]]);
   }
 });
 test(7,"同秒多次同名出貨依遊戲原始順序",()=>{
@@ -169,7 +173,7 @@ test(9,"無重複常駐備註，統一行高及抽數說明",()=>{
   const html=card(render("定向採購"),"定向採購｜米蒂爾");
   const visible=html.replace(/<[^>]*>/g,"");
   assert.equal((visible.match(/含前期累積抽數/g)||[]).length,1);
-  assert.doesNotMatch(visible,/本期取得|含抽歪成本/);
+  assert.doesNotMatch(visible,/本期獲取(?!明細)|含抽歪成本/);
   assert.match(html,/popovertarget="periodCostHelp"/);
   assert.match(htmlSource,/id="periodCostHelp" popover/);
   assert.match(css,/\.period-event-table th,\.period-event-table td \{[^}]*height: 28px/);
@@ -178,7 +182,7 @@ test(10,"常規與新手隱藏不適用欄位",()=>{
   for(const [id,type] of [["1001",1],["1101",2]]){
     setRecords(draws(id,type,"2026-09-01",8,"1027"));
     const html=render(sources[type]);
-    assert.deepEqual([...html.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match=>match[1]),["出貨物件","菁英出貨","出貨時間"]);
+    assert.deepEqual([...html.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match=>match[1]),["獲取物件","菁英獲取間隔","獲取時間"]);
     assert.equal(rows(html)[0].cells.length,3);
   }
 });
@@ -200,7 +204,7 @@ test(11,"未識別、未知 UP、未出貨及未取得 UP",()=>{
   assert.deepEqual(rows(render("自選人形"))[0].cells.slice(1,4),["未知","1 抽","未知"]);
   run("poolMap=map");
   setRecords(draws("236001",3,"2026-09-10",20));
-  assert.match(render("定向採購"),/本期尚無菁英出貨/);
+  assert.match(render("定向採購"),/本期尚無菁英獲取/);
   assert.equal(rows(render("定向採購")).length,0);
   setRecords(draws("236001",3,"2026-09-10",20,"1027"));
   assert.equal(rows(render("定向採購"))[0].cells[3],"—");
@@ -247,7 +251,7 @@ test(14,"原始紀錄與總抽數保持一致，摘要相容",()=>{
     ...draws("236001",3,"2026-09-03",4,"1074")]);
   const summaryHtml=render("定向採購");
   assert.deepEqual(rows(summaryHtml).map(row=>row.cells.slice(2,4)),[["9 抽","—"],["4 抽","20 抽"]]);
-  assert.match(summaryHtml,/已記錄 UP 取得成本：20 抽/);
+  assert.match(summaryHtml,/已記錄 UP 獲取成本：20 抽/);
   assert.doesNotMatch(summaryHtml,/瓊玖（歪）：16 抽/);
 });
 assert.equal(passed,14);

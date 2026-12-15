@@ -53,13 +53,25 @@ const before = JSON.stringify(datedRecords);
 const activity = stats.computeMonthlyActivity(datedRecords, record => record.pulls);
 assert.equal(activity.months.length, 12);
 assert.equal(activity.months[0].month, "2025-11");
-assert.deepEqual(activity.months[1], {month:"2025-12",pulls:4,elites:0});
-assert.deepEqual(activity.months[2], {month:"2026-01",pulls:1,elites:1});
-assert.deepEqual(activity.months[3], {month:"2026-02",pulls:0,elites:0});
-assert.deepEqual(activity.months[4], {month:"2026-03",pulls:1,elites:1});
-assert.deepEqual(activity.months.at(-1), {month:"2026-10",pulls:2,elites:0});
+assert.deepEqual(activity.months[1], {month:"2025-12",pulls:4,elites:0,pools:{"常規採購":{pulls:4,elites:0}}});
+assert.deepEqual(activity.months[2], {month:"2026-01",pulls:1,elites:1,pools:{"自選人形":{pulls:1,elites:1}}});
+assert.deepEqual(activity.months[3], {month:"2026-02",pulls:0,elites:0,pools:{}});
+assert.deepEqual(activity.months[4], {month:"2026-03",pulls:1,elites:1,pools:{"新手採購":{pulls:1,elites:1}}});
+assert.deepEqual(activity.months.at(-1), {month:"2026-10",pulls:2,elites:0,pools:{"軍備提升":{pulls:2,elites:0}}});
 assert.equal(activity.excludedPulls, 45);
 assert.equal(JSON.stringify(datedRecords), before);
 assert.deepEqual(stats.computeMonthlyActivity([], () => 1), {months:[],excludedPulls:0});
+
+const mixed = stats.computeMonthlyActivity(
+  [...stats.GENERAL_RECRUITMENT_POOLS].map((source,index) =>
+    ({source,time:"2026-12-01",rarity:index%2 ? "橙色" : "藍色",pulls:index+1})), record=>record.pulls
+).months[0];
+const groups = stats.MONTHLY_ACTIVITY_GROUPS.map(({sources}) => sources.reduce((totals,source) => {
+  const pool = mixed.pools[source];
+  return [totals[0]+pool.pulls,totals[1]+pool.elites];
+},[0,0]));
+assert.deepEqual(groups,[[1,0],[2,1],[7,1],[11,1]]);
+assert.equal(groups.reduce((total,[pulls])=>total+pulls,0),mixed.pulls);
+assert.equal(groups.reduce((total,[,elites])=>total+elites,0),mixed.elites);
 
 console.log("overview-stats tests passed");

@@ -6,6 +6,30 @@ const map = JSON.parse(fs.readFileSync("characterArtMap.json", "utf8"));
 const itemMap = JSON.parse(fs.readFileSync("itemMap.json", "utf8"));
 const signatureMap = JSON.parse(fs.readFileSync("signatureMap.json", "utf8"));
 const rolesWithHeads = Object.entries(map.roles).filter(([, role]) => role.head);
+const {validateCatalogData} = require("../src/catalog-data-format");
+validateCatalogData("characterArtMap.json", map);
+for (const [name,role] of Object.entries(map.roles)) {
+  if (role.closeup) {
+    assert.equal(role.closeup, `../assets/roles/closeups/${role.officialId}.webp`);
+    assert.ok(fs.existsSync(path.join("src",role.closeup)), `${name} 缺少近景圖`);
+  }
+  if (!map.presentation[role.illustration]?.portrait) continue;
+  assert.ok(map.presentation[role.display]?.portrait, `${name} 缺少對應的 display 特寫設定`);
+}
+const illustration = map.roles["阿斯緹亞"].illustration;
+const layout = map.presentation[illustration];
+assert.ok(layout.portrait.height >= 640, "阿斯緹亞戰報裁切後應保有足夠像素");
+assert.ok(map.presentation[map.roles["阿斯緹亞"].display].size[1] >= 1158);
+assert.ok(map.roles["索米"].closeup);
+assert.throws(() => validateCatalogData("characterArtMap.json", {
+  roles:{"索米":{...map.roles["索米"],closeup:"https://example.com/art.webp"}}
+}), /格式錯誤/);
+for (const badCrop of [{height:0}, {top:layout.size[1]}, {centerX:-1}, {height:"100%"}]) {
+  const invalid = {...layout, portrait:{...layout.portrait,...badCrop}};
+  assert.throws(() => validateCatalogData("characterArtMap.json", {
+    roles:{}, presentation:{[illustration]:invalid}
+  }), /格式錯誤/);
+}
 
 assert.ok(rolesWithHeads.length >= 70, "保留既有 70 位角色的官方獨立頭像");
 for (const [name, role] of rolesWithHeads) {

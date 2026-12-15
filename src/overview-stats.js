@@ -6,6 +6,12 @@
   ]);
 
   const UP_POOLS = new Set(["定向採購", "軍備提升", "自選人形", "自選武器"]);
+  const MONTHLY_ACTIVITY_GROUPS = [
+    {key:"target", label:"定向採購", sources:["定向採購"]},
+    {key:"weapon", label:"軍備提升", sources:["軍備提升"]},
+    {key:"standard", label:"常規／新手", sources:["常規採購","新手採購"]},
+    {key:"selected", label:"自選招募", sources:["自選人形","自選武器"]}
+  ];
 
   function summarizeUpOutcomes(records, classifier) {
     let upCount = 0, offRateCount = 0, unknownCount = 0, provisionalCount = 0;
@@ -16,7 +22,7 @@
       if (status === "up") upCount++;
       else if (status === "off") offRateCount++;
       else if (status === "unknown") unknownCount++;
-      if (["candidate", "inferred", "external-schedule"].includes(value?.confidence)) provisionalCount++;
+      if (["candidate", "inferred", "external-schedule", "mainland-id"].includes(value?.confidence)) provisionalCount++;
     }
     const known = upCount + offRateCount;
     return {upCount, offRateCount, unknownCount, provisionalCount, upRate: known ? upCount / known : null};
@@ -57,9 +63,14 @@
         excludedPulls += getPullCount(record);
         continue;
       }
-      const entry = months.get(month) || {pulls: 0, elites: 0};
-      entry.pulls += getPullCount(record);
-      if (record.rarity === "橙色") entry.elites++;
+      const entry = months.get(month) || {pulls: 0, elites: 0, pools:{}};
+      const pool = entry.pools[record.source] ||= {pulls:0,elites:0};
+      const pulls = getPullCount(record);
+      const elites = record.rarity === "橙色" ? 1 : 0;
+      entry.pulls += pulls;
+      entry.elites += elites;
+      pool.pulls += pulls;
+      pool.elites += elites;
       months.set(month, entry);
     }
     if (!months.size) return {months: [], excludedPulls};
@@ -69,7 +80,7 @@
     const result = [];
     for (let index = start; index <= last; index++) {
       const year = Math.floor(index / 12), month = index % 12 + 1;
-      result.push({month: `${year}-${String(month).padStart(2,"0")}`, ...(months.get(index) || {pulls:0,elites:0})});
+      result.push({month: `${year}-${String(month).padStart(2,"0")}`, ...(months.get(index) || {pulls:0,elites:0,pools:{}})});
     }
     return {months: result, excludedPulls};
   }
@@ -88,13 +99,6 @@
     };
   }
 
-  function getLuckTone(metricType) {
-    if (metricType === "best") return { className: "luck-positive", label: "表現較佳" };
-    if (metricType === "worst") return { className: "luck-negative", label: "較高成本" };
-    if (metricType === "worstWithOffRate") return { className: "luck-warning", label: "含歪高成本" };
-    return { className: "luck-neutral", label: "尚未建立可靠基準" };
-  }
-
   function getSelectedFirstEliteStatus(records, getPeriodKey = record => record.periodId || JSON.stringify([record.source, record.id || record.time])) {
     const selectedRecords = records.filter(record =>
       record.source === "自選人形" || record.source === "自選武器"
@@ -102,22 +106,22 @@
     const poolCount = new Set(selectedRecords.map(getPeriodKey)).size;
     return {
       status: "unknown",
-      label: "首橙狀態：無法判定",
+      label: "首次菁英狀態：無法判定",
       detail: poolCount > 0
         ? `現有資料涵蓋 ${poolCount} 組卡池紀錄，但沒有能證明紀錄從第一抽開始的完整性標記。`
-        : "尚無自選池紀錄，無法判定首橙事件。"
+        : "尚無自選池紀錄，無法判定首次菁英事件。"
     };
   }
 
   global.gf2OverviewStats = Object.freeze({
     GENERAL_RECRUITMENT_POOLS,
     UP_POOLS,
+    MONTHLY_ACTIVITY_GROUPS,
     computeOverviewSummary,
     recruitmentMonth,
     computeMonthlyActivity,
     summarizeUpOutcomes,
     combineCompletedUpCosts,
-    getLuckTone,
     getSelectedFirstEliteStatus
   });
 })(window);

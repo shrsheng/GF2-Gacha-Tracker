@@ -239,7 +239,11 @@
     {"server":"cn","start":"2024-01-23","end":"2024-02-23","doll":"桑朵萊希","source":"cn-iop"},
     {"server":"cn","start":"2024-01-16","end":"2024-01-30","doll":"塞布麗娜","source":"cn-iop"},
     {"server":"cn","start":"2023-12-25","end":"2024-01-22","doll":"黛煙","source":"cn-iop"},
-    {"server":"cn","start":"2023-12-21","end":"2024-01-04","doll":"托洛洛","source":"cn-iop"}
+    {"server":"cn","start":"2023-12-21","end":"2024-01-04","doll":"托洛洛","source":"cn-iop"},
+    {"server":"cn","start":"2026-12-15","end":"2027-01-05","startsAt":"2026-12-15T12:00:00+08:00","endsAt":"2027-01-05T09:00:00+08:00","doll":"莉絲貝特","weapon":"告死鳥","source":"https://www.taptap.cn/moment/881634974992697998","endSourceUrl":"https://www.taptap.cn/moment/881544319788386321"},
+    {"server":"cn","start":"2026-12-15","end":"2027-01-05","startsAt":"2026-12-15T12:00:00+08:00","endsAt":"2027-01-05T09:00:00+08:00","doll":"針","weapon":"天鵝之死","source":"https://www.taptap.cn/moment/881634974992697998","endSourceUrl":"https://www.taptap.cn/moment/881544319788386321"},
+    {"server":"cn","start":"2026-12-15","end":"2027-01-05","startsAt":"2026-12-15T12:00:00+08:00","endsAt":"2027-01-05T09:00:00+08:00","doll":"威瑪西娜","weapon":"6P71","source":"https://www.taptap.cn/moment/881634974992697998","endSourceUrl":"https://www.taptap.cn/moment/881544319788386321"},
+    {"server":"cn","start":"2026-12-15","end":"2027-01-05","startsAt":"2026-12-15T12:00:00+08:00","endsAt":"2027-01-05T09:00:00+08:00","doll":"埃芙","weapon":"6P33","source":"https://www.taptap.cn/moment/881634974992697998","endSourceUrl":"https://www.taptap.cn/moment/881544319788386321"}
   ],
   "selections": [
     {"server":"intl","start":"2026-11-19","end":"2026-12-30","title":"自選採購","dolls":["羅蕾萊","春田","威瑪西娜","櫻花","萊婭","路易士","海倫"],"weapons":["潮湧夜曲","信仰棘光","6P71","緋紅契約","狡狐","玩具匠","謐語永護"],"source":"intl-selection-current","sourceUrl":"https://steamcommunity.com/games/3308670/announcements/detail/668382571964399711","startsAt":"2026-11-19T09:00:00+08:00","endsAt":"2026-12-30T19:00:00+08:00"},
@@ -257,11 +261,19 @@
     {"server":"cn","start":"2025-07-08","end":"2025-08-19","title":"自選採購","dolls":["可露凱","幼熙","秋樺","萊婭","春田","瑪綺朵"],"weapons":["斯庫拉","流光花火","逐光","狡狐","信仰棘光","苦澀焦糖"],"source":"cn-official-announcement","sourceUrl":"https://www.taptap.cn/moment/690267354621281220"},
     {"server":"cn","start":"2025-03-25","end":"2025-05-06","title":"自選採購","dolls":["維克托","比悠卡","安朵絲","萊娜"],"weapons":["報喪輕語","林野精靈","阿格萊亞","幼獅"],"source":"cn-official-announcement","sourceUrl":"https://www.taptap.cn/moment/653308298916793934","endSourceUrl":"https://gf2.mcc.wiki/doll/LennaSSR"},
     {"server":"cn","start":"2024-12-10","end":"2025-01-21","title":"自選採購","dolls":["烏爾麗德","索米","杜莎妮","朝暉"],"weapons":["流羽白英","未言使命","傳頌之詩","不留行"],"source":"cn-official-announcement","sourceUrl":"https://www.taptap.cn/moment/614127690483499685"},
-    {"server":"cn","start":"2024-08-27","end":"2024-10-09","title":"自選採購","dolls":["黛煙","桑朵萊希","萊娜","絳雨","瑪綺朵"],"weapons":["重弦","女僕準則","幼獅","躍虎","苦澀焦糖"],"source":"cn-official-announcement","sourceUrl":"https://www.taptap.cn/moment/575748541696182567"}
+    {"server":"cn","start":"2024-08-27","end":"2024-10-09","title":"自選採購","dolls":["黛煙","桑朵萊希","萊娜","絳雨","瑪綺朵"],"weapons":["重弦","女僕準則","幼獅","躍虎","苦澀焦糖"],"source":"cn-official-announcement","sourceUrl":"https://www.taptap.cn/moment/575748541696182567"},
+    {"server":"cn","start":"2026-12-15","end":"2027-01-26","startsAt":"2026-12-15T12:00:00+08:00","endsAt":"2027-01-26T09:00:00+08:00","title":"自選採購","dolls":["貝絲蒂","夏安","羅蕾萊","劉蒔","瑪綺朵","萊婭"],"weapons":["告死禮讚","夜行豆蔻","潮湧夜曲","絕影","苦澀焦糖","狡狐"],"source":"cn-official-announcement","sourceUrl":"https://www.taptap.cn/moment/881634974992697998","endSourceUrl":"https://www.taptap.cn/moment/881544319788386321"}
   ],
   "forecastData": {
     "asOf": "2026-12-04",
     "standardOnly": ["塞布麗娜", "瓊玖", "佩里緹亞"],
+    "teamGroups": {
+      "刀隊": ["針", "六分儀", "翡圖薩", "烏爾麗德", "克羅麗科"],
+      "燃燒": ["希麗雅", "桑朵萊希"],
+      "冷凝": ["伊格蕾塔", "瑪綺朵", "破壞者", "索米"],
+      "濁刻": ["代理人", "劉蒔"],
+      "電導": ["卡蘿", "絳雨"]
+    },
     "cnDebuts": [
       {
         "doll": "莉絲貝特",

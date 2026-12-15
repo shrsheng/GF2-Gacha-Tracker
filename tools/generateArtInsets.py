@@ -77,7 +77,7 @@ for path in sorted(paths):
         left, top, right, bottom = bounds
         # The display art supplies the upper-body card composition. Keep its
         # full top edge (including ears and raised equipment) and focus on
-        # the upper 80%; illustrations retain the entire figure in drawers.
+        # the upper 80%. Portraits use their own, hand-tuned framing.
         if "/displays/" in path:
             visible_height = bottom - top
             original_top = top
@@ -97,9 +97,22 @@ for path in sorted(paths):
             drawer_clear_corners.append(path)
 
 for file, mapping, assets in ((role_map_path, role_map, role_paths), (weapon_map_path, weapon_map, weapon_paths)):
+    previous = mapping.get("presentation", {})
     mapping["presentation"] = {}
     for asset in sorted(assets.intersection(insets)):
         layout = {"inset": insets[asset], "size": sizes[asset]}
+        old = previous.get(asset, {})
+        if old.get("portrait"):
+            ow, oh = old["size"]
+            width, height = sizes[asset]
+            # Preserve framing on a higher-resolution copy of the same composition.
+            if abs(width / ow - height / oh) < 0.005:
+                crop = old["portrait"]
+                layout["portrait"] = {
+                    "centerX": round(crop["centerX"] * width / ow),
+                    "top": round(crop["top"] * height / oh),
+                    "height": round(crop["height"] * height / oh),
+                }
         if asset in drawer_clear_corners:
             layout["drawerClearCorners"] = True
         mapping["presentation"][asset] = layout

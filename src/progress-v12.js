@@ -22,6 +22,12 @@ function characterTeamV12(name) {
   return characterProfileV12(name)?.team || "unknown";
 }
 
+function teamWatermarkV12(team) {
+  return team.logo
+    ? `<img class="character-team-watermark" src="${escapeHtml(team.logo)}" alt="" aria-hidden="true">`
+    : "";
+}
+
 function characterIdentityV12(name) {
   const profile = characterProfileV12(name);
   const team = teamDetailsV12(profile?.team);
@@ -29,14 +35,11 @@ function characterIdentityV12(name) {
   const icon = profession
     ? `<img class="character-profession-icon" src="${escapeHtml(profession.icon)}" alt="${escapeHtml(profession.name)}" title="${escapeHtml(profession.name)}">`
     : "";
-  const watermark = team.logo
-    ? `<img class="character-team-watermark" src="${escapeHtml(team.logo)}" alt="" aria-hidden="true" style="--team-inset:${escapeHtml(team.inset)}">`
-    : "";
   return {
     team: escapeHtml(team.name),
     teamTitle: escapeHtml(profile?.note || team.name),
     name: `<h3 class="character-name-with-profession">${icon}<span>${escapeHtml(name)}</span></h3>`,
-    watermark
+    watermark: teamWatermarkV12(team)
   };
 }
 
@@ -285,7 +288,7 @@ function filterSortV12(items,mode){
   return filtered.sort((a,b)=>{const av=valuesV12(a)[metric],bv=valuesV12(b)[metric];if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return-1;if(av!==bv)return(av-bv)*direction;return a.key.localeCompare(b.key)});
 }
 
-function metricsHtmlV12(item,extraClass=""){const metric=metricValuesV12(item);return`<div class="progress-card-metrics unified-up-metrics ${extraClass}"><div><span title="成本可確認的 UP 次數除以已完成的 UP 取得總成本">UP 機率</span><strong>${metric.upProbability}</strong></div><div><span title="已完成的 UP 取得總成本除以成本可確認的 UP 次數">平均 UP 抽數</span><strong>${metric.upCost}</strong></div><div><span title="已完成且成本可確認的 UP 出貨統計">命中率</span><strong>${metric.hitRate}</strong></div></div>`}
+function metricsHtmlV12(item,extraClass=""){const metric=metricValuesV12(item);return`<div class="progress-card-metrics unified-up-metrics ${extraClass}"><div><span title="成本可確認的 UP 次數除以已完成的 UP 獲取總成本">UP 機率</span><strong>${metric.upProbability}</strong></div><div><span title="已完成的 UP 獲取總成本除以成本可確認的 UP 次數">平均 UP 抽數</span><strong>${metric.upCost}</strong></div><div><span title="已完成且成本可確認的 UP 獲取統計">命中率</span><strong>${metric.hitRate}</strong></div></div>`}
 
 function combinedCardV12(item) {
   progressV12.cards.set(item.key, item);
@@ -306,11 +309,11 @@ function combinedCardV12(item) {
     </div>
     <div class="combined-loadout-body compact-loadout-summary">
       <div class="loadout-cost-panel">
-        <span title="已取得 UP 的已知抽卡成本，養成進度依所有已記錄取得計算">${cone}＋${tuning} 總成本</span>
+        <span title="已獲取 UP 的已知抽卡成本，養成進度依所有已記錄獲取計算">${cone}＋${tuning} 總成本</span>
         <strong>${item.acquisitionPulls}<small>抽${item.unknownCost ? "（已知）" : ""}</small></strong>
       </div>
       <div class="loadout-progress-panel">
-        <div><span title="依已記錄取得及額外取得推算">目前進度</span><strong>${character.ownedCount ? `${cone} 椎` : "無取得紀錄"}</strong><small>${signature.ownedCount ? `調校 ${tuning} 等` : "專武無取得紀錄"}</small></div>
+        <div><span title="依已記錄獲取及額外獲取推算">目前進度</span><strong>${character.ownedCount ? `${cone} 椎` : "無獲取紀錄"}</strong><small>${signature.ownedCount ? `調校 ${tuning} 等` : "專武無獲取紀錄"}</small></div>
         ${renderVisualArt(weapon, "loadout-signature-art", item.signatureName)}
       </div>
     </div>
@@ -326,8 +329,8 @@ function unitCardV12(item) {
   const identity = isWeapon ? null : characterIdentityV12(item.name);
   const art = isWeapon ? item.art : characterArtMap.roles?.[item.name]?.display || item.art;
   const progress = isWeapon
-    ? item.ownedCount ? `調校 ${Math.min(item.ownedCount, 6)} 等` : "無取得紀錄"
-    : item.ownedCount ? `${Math.min(6, Math.max(item.ownedCount - 1, 0))} 椎` : "無取得紀錄";
+    ? item.ownedCount ? `調校 ${Math.min(item.ownedCount, 6)} 等` : "無獲取紀錄"
+    : item.ownedCount ? `${Math.min(6, Math.max(item.ownedCount - 1, 0))} 椎` : "無獲取紀錄";
   return `<article class="character-stat-card period-stat-card aggregate-unit-card is-${item.itemKind}" tabindex="0" role="button" data-progress-v12="${escapeHtml(item.key)}">
     <div class="period-card-visual">
       ${identity?.watermark || ""}
@@ -337,14 +340,14 @@ function unitCardV12(item) {
     </div>
     <div class="period-result-summary">
       <div class="unit-cost"><span>${item.unknownCost ? "已知 UP 成本" : "總成本"}</span><strong>${item.up ? item.acquisitionPulls : "—"}${item.up ? "<small>抽</small>" : ""}</strong></div>
-      <div class="unit-result"><span>菁英出貨</span><strong>${item.elite} 次</strong><small>${item.up} UP／${item.off} 歪${costNoteV12(item)}</small></div>
+      <div class="unit-result"><span>菁英獲取</span><strong>${item.elite} 次</strong><small>${item.up} UP／${item.off} 歪${costNoteV12(item)}</small></div>
     </div>
     ${metricsHtmlV12(item)}
     <div class="progress-card-footer"><span>查看完整分析</span><b>→</b></div>
   </article>`;
 }
 
-function toolbarV12(mode){const sorts=[["recent","近期取得"],["pullsDesc","總抽數最多"],["pullsAsc","總抽數最少"],["averageDesc","UP 平均成本最高"],["averageAsc","UP 平均成本最低"],["upRateDesc","UP 命中率最高"],["name","名稱排序"]],filters=mode==="combined"?[["all","全部"],["character","有本體取得紀錄"],["weapon","有專武取得紀錄"],["sixOne","已完成 6+1"],["sixSix","已完成 6+6"]]:[["all","全部"],["limited",mode==="weapon"?"軍備提升":"限定 UP"],["selected",mode==="weapon"?"自選武器":"自選招募"],["offRate","有抽歪紀錄"]];if(!filters.some(option=>option[0]===progressV12.filter))progressV12.filter="all";progressSortSelect.innerHTML=sorts.map(option=>`<option value="${option[0]}"${option[0]===progressV12.sort?" selected":""}>${option[1]}</option>`).join("");progressFilterSelect.innerHTML=filters.map(option=>`<option value="${option[0]}"${option[0]===progressV12.filter?" selected":""}>${option[1]}</option>`).join("");progressSearchInput.value=progressV12.search}
+function toolbarV12(mode){const sorts=[["recent","近期獲取"],["pullsDesc","總抽數最多"],["pullsAsc","總抽數最少"],["averageDesc","平均 UP 抽數最高"],["averageAsc","平均 UP 抽數最低"],["upRateDesc","UP 命中率最高"],["name","名稱排序"]],filters=mode==="combined"?[["all","全部"],["character","有本體獲取紀錄"],["weapon","有專武獲取紀錄"],["sixOne","已完成 6+1"],["sixSix","已完成 6+6"]]:[["all","全部"],["limited",mode==="weapon"?"軍備提升":"限定 UP"],["selected",mode==="weapon"?"自選武器":"自選招募"],["offRate","有抽歪紀錄"]];if(!filters.some(option=>option[0]===progressV12.filter))progressV12.filter="all";progressSortSelect.innerHTML=sorts.map(option=>`<option value="${option[0]}"${option[0]===progressV12.sort?" selected":""}>${option[1]}</option>`).join("");progressFilterSelect.innerHTML=filters.map(option=>`<option value="${option[0]}"${option[0]===progressV12.filter?" selected":""}>${option[1]}</option>`).join("");progressSearchInput.value=progressV12.search}
 function renderProgressPageV12(){
   const mode=progressModeV12();
   progressV12.mode=mode;
@@ -362,7 +365,7 @@ function renderProgressPageV12(){
   const hasRecords=records.length>0 || externalAcquisitions.length>0;
   const filtered=available.length>0;
   document.getElementById("progressEmptyTitle").textContent=filtered?"沒有符合條件的紀錄":hasRecords?"此檢視尚無養成紀錄":"尚無抽卡紀錄";
-  document.getElementById("progressEmptyText").textContent=filtered?"可以修改名稱、排序或篩選條件。":hasRecords?"取得適用的人形或武器，或登記額外取得後即可查看。":"更新資料或匯入備份後，即可查看養成進度。";
+  document.getElementById("progressEmptyText").textContent=filtered?"可以修改名稱、排序或篩選條件。":hasRecords?"獲取適用的人形或武器，或登記額外獲取後即可查看。":"更新資料或匯入備份後，即可查看養成進度。";
   emptyClearProgressBtn.classList.toggle("hidden",!filtered);
   document.getElementById("progressEmptySyncBtn").classList.toggle("hidden",filtered||hasRecords);
   document.getElementById("progressEmptyImportBtn").classList.toggle("hidden",filtered||hasRecords);
@@ -375,20 +378,70 @@ function numberedDetailsV12(item){
   return sortByGameOrder(item.stat.upPullDetails).map((detail,index)=>({...detail,itemKind:item.itemKind,label:item.name,order:index+1})).reverse();
 }
 function itemPeriodsV12(item){if(item.kind!=="combined")return item.periods.map(period=>({...period,itemKind:item.itemKind}));return[...item.character.periods.map(period=>({...period,itemKind:"character"})),...item.signature.periods.map(period=>({...period,itemKind:"weapon"}))].sort((a,b)=>new Date(b.actualEnd||0)-new Date(a.actualEnd||0))}
-function drawerMetricsV12(item){const metric=metricValuesV12(item);return`<div class="drawer-metric-sections"><section><h4>出貨效率</h4><div class="drawer-metric-row drawer-metric-row-two"><div><span>菁英機率</span><b>${metric.eliteRate}</b></div><div><span>平均菁英抽數</span><b>${metric.eliteCost}</b></div></div></section><section><h4 title="依已完成且成本可確認的 UP 出貨計算，未完成墊抽與未歸屬抽歪保留在卡池統計">UP 表現</h4><div class="drawer-metric-row"><div><span title="成本可確認的 UP 次數除以已完成的 UP 取得總成本">UP 機率</span><b>${metric.upProbability}</b></div><div><span title="已完成的 UP 取得總成本除以成本可確認的 UP 次數">平均 UP 抽數</span><b>${metric.upCost}</b></div><div><span>命中率</span><b>${metric.hitRate}</b><em class="drawer-hit-summary"><span>${item.up} UP／${item.off} 歪</span>${item.unknownCost ? `<span class="drawer-confidence-note">成本未知 ${item.unknownCost} 次</span>` : ""}</em></div></div></section></div>`}
+function drawerMetricsV12(item){const metric=metricValuesV12(item);return`<div class="drawer-metric-sections"><section><h4>獲取效率</h4><div class="drawer-metric-row drawer-metric-row-two"><div><span>菁英機率</span><b>${metric.eliteRate}</b></div><div><span>平均菁英抽數</span><b>${metric.eliteCost}</b></div></div></section><section><h4 title="依已完成且成本可確認的 UP 獲取計算，未完成墊抽與未歸屬抽歪保留在卡池統計">UP 表現</h4><div class="drawer-metric-row"><div><span title="成本可確認的 UP 次數除以已完成的 UP 獲取總成本">UP 機率</span><b>${metric.upProbability}</b></div><div><span title="已完成的 UP 獲取總成本除以成本可確認的 UP 次數">平均 UP 抽數</span><b>${metric.upCost}</b></div><div><span>命中率</span><b>${metric.hitRate}</b><em class="drawer-hit-summary"><span>${item.up} UP／${item.off} 歪</span>${item.unknownCost ? `<span class="drawer-confidence-note">成本未知 ${item.unknownCost} 次</span>` : ""}</em></div></div></section></div>`}
 
 function characterDrawerClassV12(art, item) {
-  const clearCorners = getArtPresentation(art)?.drawerClearCorners;
+  const layout = getArtPresentation(art);
+  if (layout?.portrait) return "character-drawer-hero has-portrait";
+  const clearCorners = layout?.drawerClearCorners;
   const needsFooter = !clearCorners || item.unknownCost || item.externalCount || item.acquisitionPulls >= 100000;
   return `character-drawer-hero${needsFooter ? " has-art-footer" : ""}`;
 }
 
+function drawerPortraitV12(path, name, header = false, preferCloseup = true) {
+  const closeup = characterArtMap.roles?.[name]?.closeup;
+  if (!header && preferCloseup && closeup) {
+    return `<span class="drawer-character-art portrait-frame" data-art-size="600x800">
+      <img class="drawer-closeup" src="${escapeHtml(closeup)}" data-doll="${escapeHtml(name)}" decoding="async" alt="">
+    </span>`;
+  }
+  const {portrait, size} = getArtPresentation(path) || {};
+  if (!portrait || !size) {
+    if (!header) return renderVisualArt(path, "drawer-character-art", name);
+    const head = characterArtMap.roles?.[name]?.head;
+    return head ? `<img class="drawer-head-fallback" src="${escapeHtml(head)}" alt="">` : "";
+  }
+  const [width, height] = size;
+  const style = `--portrait-height:${height / portrait.height * 100}%;` +
+    `--portrait-x:${-portrait.centerX / width * 100}%;--portrait-top:${-portrait.top / portrait.height * 100}%`;
+  const frame = header ? "drawer-display" : "drawer-character-art";
+  return `<span class="${frame} portrait-frame" style="${style}" data-art-size="${width}x${height}">
+    <img src="${escapeHtml(path)}" alt="" decoding="async">
+  </span>`;
+}
+
+function renderDrawerPoolV12(period) {
+  const source = period.records[0]?.source ?? period.details[0]?.source;
+  const events = renderRecordedPeriodEvents(source, period.periodId, {compact:true});
+  return `<details class="drawer-period-card">
+    <summary>
+      <div class="drawer-period-heading">
+        <div><span>${period.itemKind === "weapon" ? "武器卡池" : "人形卡池"}</span><strong>${escapeHtml(period.name)}</strong></div>
+        <div class="drawer-list-cost"><span>${period.shared ? "本池總抽數" : "本期投入"}</span><b>${period.totalPulls} 抽</b></div>
+      </div>
+      <small>開放 ${escapeHtml(period.opening)}</small>
+      ${period.candidateWindow ? `<small>${escapeHtml(period.candidateWindow)}</small>` : ""}
+      <small>實際抽卡 ${escapeHtml(period.actualStart)} ～ ${escapeHtml(period.actualEnd)}</small>
+    </summary>
+    <div class="drawer-period-body">${events}</div>
+  </details>`;
+}
+
 function openDrawerV12(item,trigger){
   if(!item)return;progressV12.focus=trigger||document.activeElement;const combined=item.kind==="combined",isWeapon=!combined&&item.itemKind==="weapon";detailDrawerTitle.textContent=item.name;detailDrawerSubtitle.textContent=combined?`專武 ${item.signatureName}｜人形與專武合併統計`:`${isWeapon?"武器":"人形"}完整統計｜${item.periods.length} 期卡池`;
-  if(combined){const art=characterArtMap.roles?.[item.name]?.illustration,weapon=weaponArtMap.weapons?.[item.signatureName];drawerOverview.innerHTML=`<div class="drawer-hero ${characterDrawerClassV12(art,item)} combined-drawer-hero">${renderVisualArt(art, "drawer-character-art", item.name)}${renderVisualArt(weapon, "drawer-weapon-art", item.signatureName)}<div><span>${item.unknownCost ? "合計已知成本" : "合計總成本"}</span><strong>${item.acquisitionPulls} 抽</strong><small>${item.up} UP／${item.off} 歪${costNoteV12(item)}${item.externalCount?`｜額外 +${item.externalCount}`:""}</small></div></div><div class="drawer-section-title">取得成本</div><div class="drawer-kpis drawer-kpis-three"><div><span>人形總成本</span><strong>${item.character.acquisitionPulls} 抽</strong></div><div><span>武器總成本</span><strong>${item.signature.acquisitionPulls} 抽</strong></div><div><span>合計</span><strong>${item.acquisitionPulls} 抽</strong></div></div>${drawerMetricsV12(item)}`}
-  else{const progress=isWeapon?(item.ownedCount?`調校 ${Math.min(item.ownedCount,6)} 等`:"無取得紀錄"):(item.ownedCount?`${Math.min(6,Math.max(item.ownedCount-1,0))} 椎`:"無取得紀錄");drawerOverview.innerHTML=`<div class="drawer-hero ${isWeapon?"is-weapon":characterDrawerClassV12(item.art,item)}">${renderVisualArt(item.art, isWeapon ? "drawer-single-weapon-art" : "drawer-character-art", item.name)}<div><span>${item.unknownCost ? "已知成本" : "總成本"}</span><strong>${item.acquisitionPulls} 抽</strong><small>${progress}${costNoteV12(item)}${item.externalCount?`｜額外 +${item.externalCount}`:""}</small></div></div><div class="drawer-section-title">統計總覽</div><div class="drawer-kpis drawer-kpis-three"><div><span>參與卡池</span><strong>${item.periods.length} 期</strong></div><div><span>取得總成本</span><strong>${item.acquisitionPulls} 抽</strong></div><div><span>${isWeapon?"武器調校":"人形椎體"}</span><strong>${isWeapon?(item.ownedCount?`${Math.min(item.ownedCount,6)} 等`:"無取得紀錄"):(item.ownedCount?`${Math.min(6,Math.max(item.ownedCount-1,0))} 椎`:"無取得紀錄")}</strong></div></div>${drawerMetricsV12(item)}`}
-  const details=numberedDetailsV12(item);drawerRecords.innerHTML=details.length?`<div class="drawer-record-list">${details.map(detail=>`<article><div><strong>${detail.itemKind==="weapon"?`第 ${detail.order} 把`:`第 ${detail.order} 隻`}${combined?` · ${escapeHtml(detail.label)}`:""}</strong><small>${escapeHtml(detail.time||"日期未知")}</small></div><div class="drawer-list-cost"><span>UP 成本</span><b>${detail.count === null ? "未知" : `${detail.count} 抽`}</b></div></article>`).join("")}</div>`:`<div class="drawer-empty">尚無 UP 出貨紀錄</div>`;
-  const periods=itemPeriodsV12(item);drawerPools.innerHTML=periods.length?`<div class="drawer-pool-list">${periods.map(period=>`<article><div class="drawer-period-heading"><div><span>${period.itemKind==="weapon"?"武器卡池":"人形卡池"}</span><strong>${escapeHtml(period.name)}</strong></div><div class="drawer-list-cost"><span>${period.shared?"本池總抽數":"本期投入"}</span><b>${period.totalPulls} 抽</b></div></div><small>開放 ${escapeHtml(period.opening)}</small>${period.candidateWindow ? `<small>${escapeHtml(period.candidateWindow)}</small>` : ""}<small>實際抽卡 ${escapeHtml(period.actualStart)} ～ ${escapeHtml(period.actualEnd)}</small></article>`).join("")}</div>`:`<div class="drawer-empty">尚無可辨識的卡池履歷</div>`;
+  const role = isWeapon ? null : characterArtMap.roles?.[item.name];
+  document.getElementById("drawerHeadshot").innerHTML = role ? drawerPortraitV12(role.display, item.name, true) : "";
+  if(combined){const art=role?.illustration,weapon=weaponArtMap.weapons?.[item.signatureName];drawerOverview.innerHTML=`<div class="drawer-hero ${characterDrawerClassV12(art,item)} combined-drawer-hero">${drawerPortraitV12(art, item.name)}${renderVisualArt(weapon, "drawer-weapon-art", item.signatureName)}<div><span>${item.unknownCost ? "合計已知成本" : "合計總成本"}</span><strong>${item.acquisitionPulls} 抽</strong><small>${item.up} UP／${item.off} 歪${costNoteV12(item)}${item.externalCount?`｜額外 +${item.externalCount}`:""}</small></div></div><div class="drawer-section-title">獲取成本</div><div class="drawer-kpis drawer-kpis-three"><div><span>人形總成本</span><strong>${item.character.acquisitionPulls} 抽</strong></div><div><span>武器總成本</span><strong>${item.signature.acquisitionPulls} 抽</strong></div><div><span>合計</span><strong>${item.acquisitionPulls} 抽</strong></div></div>${drawerMetricsV12(item)}`}
+  else{const progress=isWeapon?(item.ownedCount?`調校 ${Math.min(item.ownedCount,6)} 等`:"無獲取紀錄"):(item.ownedCount?`${Math.min(6,Math.max(item.ownedCount-1,0))} 椎`:"無獲取紀錄");drawerOverview.innerHTML=`<div class="drawer-hero ${isWeapon?"is-weapon":characterDrawerClassV12(item.art,item)}">${isWeapon ? renderVisualArt(item.art, "drawer-single-weapon-art", item.name) : drawerPortraitV12(item.art, item.name)}<div><span>${item.unknownCost ? "已知成本" : "總成本"}</span><strong>${item.acquisitionPulls} 抽</strong><small>${progress}${costNoteV12(item)}${item.externalCount?`｜額外 +${item.externalCount}`:""}</small></div></div><div class="drawer-section-title">統計總覽</div><div class="drawer-kpis drawer-kpis-three"><div><span>參與卡池</span><strong>${item.periods.length} 期</strong></div><div><span>獲取總成本</span><strong>${item.acquisitionPulls} 抽</strong></div><div><span>${isWeapon?"武器調校":"人形椎體"}</span><strong>${isWeapon?(item.ownedCount?`${Math.min(item.ownedCount,6)} 等`:"無獲取紀錄"):(item.ownedCount?`${Math.min(6,Math.max(item.ownedCount-1,0))} 椎`:"無獲取紀錄")}</strong></div></div>${drawerMetricsV12(item)}`}
+  if (combined) {
+    drawerOverview.insertAdjacentHTML("afterbegin",'<button type="button" class="secondary-btn drawer-report-btn">分享戰報</button>');
+    drawerOverview.querySelector(".drawer-report-btn").addEventListener("click", () => openRecruitmentReport(item));
+  }
+  const details=numberedDetailsV12(item);drawerRecords.innerHTML=details.length?`<div class="drawer-record-list">${details.map(detail=>`<article><div><strong>${detail.itemKind==="weapon"?`第 ${detail.order} 把`:`第 ${detail.order} 隻`}${combined?` · ${escapeHtml(detail.label)}`:""}</strong><small>${escapeHtml(detail.time||"日期未知")}</small></div><div class="drawer-list-cost"><span>UP 成本</span><b>${detail.count === null ? "未知" : `${detail.count} 抽`}</b></div></article>`).join("")}</div>`:`<div class="drawer-empty">尚無 UP 獲取紀錄</div>`;
+  const periods=itemPeriodsV12(item);
+  drawerPools.innerHTML=periods.length
+    ? `<div class="drawer-pool-list">${periods.map(renderDrawerPoolV12).join("")}</div>`
+    : '<div class="drawer-empty">尚無可辨識的卡池履歷</div>';
   document.querySelectorAll("[data-drawer-tab]").forEach((button,index)=>button.classList.toggle("active",index===0));
   document.querySelectorAll(".drawer-panel").forEach((panel,index)=>panel.classList.toggle("active",index===0));
   openAppOverlay("detailDrawerShell",trigger||document.activeElement);

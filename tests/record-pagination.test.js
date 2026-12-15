@@ -11,7 +11,7 @@ const key = "gf2.records.pageSize";
 
 function element() {
   const children = [], classes = new Set(), events = new Map();
-  return {children, events, value:"", textContent:"", disabled:false,
+  return {children, events, dataset:{}, value:"", textContent:"", disabled:false,
     set innerHTML(value){this.markup=value;children.length=0;},
     get innerHTML(){return this.markup||"";},
     classList:{
@@ -21,6 +21,7 @@ function element() {
       toggle(name,state){state?classes.add(name):classes.delete(name);}
     },
     appendChild(child){children.push(child);},
+    querySelectorAll(){return [];},
     addEventListener(name,handler){events.set(name,handler);},
     focus(){this.focused=true;}
   };

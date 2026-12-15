@@ -93,14 +93,14 @@ async function testStaging() {
     fs.writeFileSync(manifestPath, JSON.stringify(previous));
 
     const originalFetch = global.fetch;
-    const mockDownload = async (url, target, size) => {
+    const mockDownload = async (url, target) => {
       try {
         global.fetch = async (request, options) => {
           assert.equal(request, asset);
           assert.equal(options.redirect, "error");
-          return new Response(fs.readFileSync(path.join(root, "assets/roles/heads/1089.png")));
+          return new Response(fs.readFileSync(path.join(root, "assets/roles/displays/official-1082.png")));
         };
-        await downloadAndOptimize(url, target, size);
+        await downloadAndOptimize(url, target);
       } finally {
         global.fetch = originalFetch;
       }
@@ -113,7 +113,16 @@ async function testStaging() {
       assert.equal(staged.files.find(entry => entry.path === file).sha256, sha(file));
     }
     const stagedArt = JSON.parse(fs.readFileSync(path.join(temporary, "characterArtMap.json")));
-    assert.ok(stagedArt.presentation[stagedArt.roles[art.name].display]);
+    for (const field of ["display","illustration"]) {
+      const path = stagedArt.roles[art.name][field];
+      assert.deepEqual(stagedArt.presentation[path].size, [1071,1158], "官網圖片應保留原始解析度");
+    }
+    for (const {display, illustration} of Object.values(base.artwork.roles)) {
+      for (const asset of [display, illustration]) {
+        const previousCrop = base.artwork.presentation[asset]?.portrait;
+        if (previousCrop) assert.deepEqual(stagedArt.presentation[asset].portrait, previousCrop);
+      }
+    }
     const again = await stageUpdate(temporary, reportWithArt, now, mockDownload);
     assert.deepEqual(again.files, []);
     assert.equal(JSON.parse(fs.readFileSync(manifestPath)).version, result.version);

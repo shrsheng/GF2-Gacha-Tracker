@@ -36,6 +36,9 @@
     const validScope = entry => entry && ["intl", "cn"].includes(entry.server) && dateRangeValid(entry);
     const nameList = value => Array.isArray(value) && value.every(name);
     const cnDebuts = forecast?.cnDebuts;
+    const teams = forecast?.teamGroups;
+    if (teams != null && (typeof teams !== "object" || Array.isArray(teams)
+      || !Object.values(teams).every(group => nameList(group) && group.length >= 2))) return false;
     const aliases = data?.aliases;
     if (aliases != null && (typeof aliases !== "object" || Array.isArray(aliases)
       || Object.entries(aliases).some(([key, value]) => !normalizedName(key) || !name(value) || !normalizedName(value)))) return false;
@@ -293,17 +296,6 @@
         || a.doll.localeCompare(b.doll, "zh-Hant"));
   }
 
-  function comparisonScale(rows) {
-    const gaps = rows.map(row => row.gap).filter(Number.isFinite);
-    const min = Math.min(0, ...gaps);
-    const max = Math.max(0, ...gaps);
-    const step = Math.max(30, Math.ceil((max - min) / 120) * 30);
-    const start = Math.floor(min / step) * step;
-    const end = Math.max(step, Math.ceil(max / step) * step);
-    const ticks = Array.from({length: (end - start) / step + 1}, (_, index) => start + index * step);
-    return {ticks, position: value => (value - start) * 100 / (end - start)};
-  }
-
   function buildCatalog({entries, selections, forecastData, aliases}) {
     const searchKey = createSearchKey(aliases ?? undefined);
     const standardOnly = new Set(forecastData?.standardOnly || legacyStandardOnly);
@@ -333,9 +325,194 @@
     const firstPools = {intl: firstDollPools(international, searchKey), cn: firstDollPools(regions.cn, searchKey)};
     const items = [...international, ...regions.cn].flatMap(pairItems).concat(selections.flatMap(selectionItems));
     const allItems = new Map(items.map(entry => [itemKey(entry), entry]));
-    const catalog = {regions, allItems, firstPools, cnFirstStarts, selections, searchKey,
+    const profiles = typeof module !== "undefined" && module.exports ? require("./doll-elements") : root.gf2DollElements || {};
+    const teamGroups = Object.values(forecastData?.teamGroups || {}).map(names => new Set(names.map(searchKey)));
+    const history = {cn: poolHistory(china, searchKey), intl: poolHistory(international, searchKey)};
+    const catalog = {regions, allItems, firstPools, cnFirstStarts, selections, searchKey, profiles, teamGroups, history,
+      standardOnly: new Set([...standardOnly].map(searchKey)),
       forecast: buildForecast(international, cnFirstStarts, future, standardOnly, forecastData)};
     return {...catalog, comparison: compareDebuts(catalog, standardOnly)};
+  }
+
+  function poolHistory(rows, key) {
+    const history = new Map();
+    for (const row of [...rows].sort((a,b) => a.start.localeCompare(b.start))) {
+      if (!row.doll || !row.end) continue;
+      const id = key(row.doll);
+      if (!history.has(id)) history.set(id, []);
+      const dates = history.get(id);
+      if (dates.at(-1)?.start !== row.start) dates.push(row);
+    }
+    return history;
+  }
+
+  function partnerScore(catalog, debut, candidate) {
+    const {profiles, teamGroups, searchKey} = catalog;
+    const first = profiles[debut.doll];
+    const other = profiles[candidate.doll];
+    // Team mechanics such as melee support can span multiple elements.
+    const sharedTeam = teamGroups.some(group => group.has(searchKey(debut.doll)) && group.has(searchKey(candidate.doll)));
+    const sharedElement = first?.element && first.element === other?.element;
+    if (!sharedTeam && !sharedElement) return 0;
+    const support = role => role === "支援" || role === "防衛";
+    const complementary = first && other && support(first.role) !== support(other.role);
+    return (sharedTeam ? 4 : 0) + (sharedElement ? 2 : 0) + (complementary ? 1 : 0);
+  }
+
+  function orderedLineup(catalog, rows, leadsById) {
+    const debut = [], first = [], later = [];
+    for (const row of rows) {
+      if (!row.doll) {
+        later.push(row);
+        continue;
+      }
+      const dates = catalog.history[row.server].get(catalog.searchKey(row.doll));
+      if (!dates || dates[0].start >= row.start) debut.push(row);
+      else if (dates[1]?.start === row.start) first.push(row);
+      else later.push(row);
+    }
+    const partners = [];
+    for (const lead of debut) {
+      if (leadsById && !leadsById.has(catalog.searchKey(lead.doll))) continue;
+      let best = 0;
+      let index = -1;
+      later.forEach((candidate, i) => {
+        if (!candidate.doll) return;
+        const score = partnerScore(catalog, lead, candidate);
+        if (score > best) {
+          best = score;
+          index = i;
+        }
+      });
+      if (index >= 0) partners.push(...later.splice(index, 1));
+    }
+    return {debut, first, partners, later};
+  }
+
+  function mainlandReruns(catalog, leads, today) {
+    const dates = new Set(leads.map(lead => catalog.firstPools.cn.get(catalog.searchKey(lead.doll))?.start));
+    const leadsById = new Set(leads.map(lead => catalog.searchKey(lead.doll)));
+    const partners = [], later = [];
+    let capacity = 0;
+    for (const start of dates) {
+      if (!start || start > today) continue;
+      const rows = catalog.regions.cn.filter(row => row.doll && row.end && row.start === start);
+      const byId = new Map(rows.map(row => [catalog.searchKey(row.doll), row]));
+      capacity = Math.max(capacity, byId.size);
+      const lineup = orderedLineup(catalog, [...byId.values()], leadsById);
+      partners.push(...lineup.partners);
+      later.push(...lineup.later);
+    }
+    return {partners, later, capacity};
+  }
+
+  function forecastLineups(catalog, region, now = Date.now(), limit = Infinity, after = taipeiDay(now)) {
+    if (!["intl", "cn"].includes(region)) return [];
+    const {profiles, searchKey} = catalog;
+    const today = taipeiDay(now);
+    const rows = catalog.regions[region].filter(entry => entry.doll && !catalog.standardOnly.has(catalog.searchKey(entry.doll)));
+    const confirmed = rows.filter(entry => entry.end);
+    const past = confirmed.filter(entry => entry.start <= today);
+    const openings = [...new Set(past.map(entry => day(entry.start)))].sort((a,b) => a-b).slice(-12);
+    const gaps = openings.slice(1).map((start,index)=>start-openings[index]);
+    const cycle = mode(gaps);
+    if (openings.length < 4 || cycle !== 21) return [];
+    const interval = cycle * (region === "intl" ? 4 : 3);
+    const history = catalog.history[region];
+    const observed = [...history.values()].filter(appearances =>
+      !catalog.standardOnly.has(searchKey(appearances[0].doll)) &&
+      appearances.length >= 2 && appearances[0].start >= "2025-01-01" && appearances[1].start <= today);
+    const hits = observed.filter(([first,next])=>day(next.start)-day(first.start)===interval).length;
+    const high = observed.length >= 8 && hits / observed.length >= .8;
+    const debutRows = region === "intl" ? catalog.regions.future.flatMap(entry => {
+      const prediction = catalog.forecast.forecasts.get(entry.doll);
+      return prediction ? [{...entry,start:prediction.start,announced:prediction.confirmed}] : [];
+    }) : [];
+    // Each projected debut can itself supply the first rerun four periods later.
+    const firstReruns = [];
+    for (const [id, appearances] of history) {
+      if (appearances.length === 1 && !catalog.standardOnly.has(id)) firstReruns.push(appearances[0]);
+    }
+    for (const entry of debutRows) {
+      if (!history.has(searchKey(entry.doll))) firstReruns.push(entry);
+    }
+    const dates = new Set(debutRows.map(entry => entry.start));
+    const lastDebut = [...dates].sort().at(-1);
+    const rerunsByDate = new Map();
+    for (const entry of firstReruns) {
+      const date = iso(day(entry.start) + interval);
+      if (lastDebut && date > lastDebut) continue;
+      if (!rerunsByDate.has(date)) rerunsByDate.set(date, new Map());
+      rerunsByDate.get(date).set(searchKey(entry.doll), entry);
+      dates.add(date);
+    }
+    const proposals = [];
+    const suggested = new Set();
+    for (const date of [...dates].sort()) {
+      if (proposals.length >= limit) break;
+      if (date <= after || confirmed.some(entry=>entry.start===date)) continue;
+      const open = day(date);
+      const make = (entry,kind,reason,confidence) => ({doll:entry.doll,weapon:entry.weapon,
+        element:profiles[entry.doll]?.element,kind,reason,confidence, date,predicted:true});
+      const entries = debutRows.filter(entry=>entry.start===date).map(entry =>
+        make(entry,"debut",entry.announced ? "已公布登場" : "預估首發",entry.announced ? "announced" : "estimated"));
+      for (const entry of rerunsByDate.get(date)?.values() || []) {
+        entries.push(make(entry, "first-rerun", "預估復刻", high ? "high" : "estimated"));
+      }
+      const leads = entries.filter(entry => entry.kind === "debut");
+      if (leads.length) {
+        const {partners, later, capacity} = mainlandReruns(catalog, leads, today);
+        const occupied = new Set(entries.map(entry => searchKey(entry.doll)));
+        function include(row, kind) {
+          const id = searchKey(row.doll);
+          if (occupied.has(id) || suggested.has(id) || catalog.standardOnly.has(id)) return;
+          const previous = history.get(id)?.filter(pool => pool.start <= today);
+          if (!previous || previous.length < 2) return;
+          const latest = previous.at(-1);
+          // Keep the teammate even when a double debut produced two first reruns.
+          // Only fill spare slots from the rest of that CN lineup.
+          if (kind === "later-rerun" && (entries.length >= capacity || open - day(latest.start) < 3 * cycle)) return;
+          entries.push(make(latest, kind, "預估復刻", "inferred"));
+          occupied.add(id);
+          suggested.add(id);
+        }
+        for (const partner of partners) include(partner, "team-rerun");
+        for (const rerun of later) include(rerun, "later-rerun");
+      }
+      if (entries.length) proposals.push({date,entries});
+    }
+    return proposals;
+  }
+
+  function planSchedule(catalog, now = Date.now()) {
+    const today = taipeiDay(now);
+    const schedule = new Map();
+    function add(doll, entry) {
+      if (!schedule.has(doll)) schedule.set(doll, []);
+      schedule.get(doll).push(entry);
+    }
+    for (const rows of catalog.history.intl.values()) {
+      rows.forEach((row, index) => {
+        const status = scheduleStatus(row, now);
+        add(row.doll, {date:row.start, status, occurrence:index + 1});
+      });
+    }
+    // Keep elapsed estimates pending until actual pool data replaces them.
+    const latest = catalog.regions.intl.filter(row => row.doll && row.start <= today)
+      .map(row => row.start).sort().at(-1);
+    const counts = new Map();
+    for (const period of forecastLineups(catalog, "intl", now, Infinity, latest)) {
+      for (const entry of period.entries) {
+        const key = catalog.searchKey(entry.doll);
+        const occurrence = (counts.get(key) ?? catalog.history.intl.get(key)?.length ?? 0) + 1;
+        counts.set(key, occurrence);
+        const predicted = entry.confidence !== "announced";
+        const days = day(period.date) - day(today);
+        const early = predicted && days > catalog.forecast.cycle ? days - catalog.forecast.cycle : null;
+        add(entry.doll, {date:period.date, occurrence, predicted, early, status:days > 0 ? "upcoming" : "awaiting"});
+      }
+    }
+    return schedule;
   }
 
   function plannedPeriods(catalog, options, now) {
@@ -378,7 +555,10 @@
         if (!groups.has(key)) groups.set(key, {start: entry.start, end: entry.end, entries: []});
         groups.get(key).entries.push(entry);
       }
-      for (const group of groups.values()) group.entries.sort((a, b) => Number(Boolean(isDebut(b))) - Number(Boolean(isDebut(a))));
+      for (const group of groups.values()) {
+        const {debut, first, partners, later} = orderedLineup(catalog, group.entries);
+        group.entries = [...debut, ...first, ...partners, ...later];
+      }
     }
     const selections = kind === "featured" ? [] : catalog.selections
       .filter(entry => entry.server === region && inYear(entry)
@@ -438,7 +618,7 @@
       .sort((a, b) => direction * a.start.localeCompare(b.start) || a.type - b.type);
   }
 
-  function mount({page, data, escape, art, hasRecords, periodDetails, signatureFor}) {
+  function mount({page, data, escape, art, hasRecords, periodDetails, signatureFor, openPlan, isPlanned}) {
     let catalog = data ? buildCatalog(data) : null;
     const searchKey = value => catalog.searchKey(value);
     const byId = id => page.querySelector(`#${id}`);
@@ -453,16 +633,15 @@
     const timelineKind = byId("poolCatalogTimelineKind");
     const detailKind = byId("poolCatalogDetailKind");
     const comparisonKind = byId("poolCatalogComparisonKind");
-    const comparisonMode = byId("poolCatalogComparisonMode");
-    const comparisonButtons = [...comparisonMode.querySelectorAll("button")];
     const year = byId("poolCatalogYear");
     const sort = byId("poolCatalogSort");
     const recordsOnly = byId("poolCatalogRecordsOnly");
     const clear = byId("poolCatalogClear");
     const initial = {region: "intl", query: "", year: "all", kind: "all", sort: "desc"};
-    const preferences = {timeline: {...initial, comparisonKind: "all", comparisonMode: "chart"},
+    const preferences = {timeline: {...initial, comparisonKind: "all"},
       detail: {...initial, recordsOnly: false}};
     let forecastsOpen = false;
+    let rosterOpen = true;
     let selected = null;
     let view = "timeline";
     let lastDay = "";
@@ -493,7 +672,21 @@
       detail.focus({preventScroll: true});
     }
 
-    function lineupCard(entry) {
+    function lineupCard(entry, forecastRegion = null) {
+      if (forecastRegion) {
+        const weapon = entry.weapon || signatureFor?.(entry.doll);
+        const target = {doll:entry.doll, weapon, date:entry.date, predicted:entry.confidence !== "announced"};
+        const plan = forecastRegion === "intl" ? planButton(target, "加入計畫") : "";
+        return `<article class="pc-lineup-card pc-predicted">
+          <div class="pc-portrait-button">${art(entry.doll, 3, "pc-portrait")}
+            <small>${escape(entry.reason)}</small><strong>${escape(entry.doll)}</strong>
+          </div>
+          <div class="pc-lineup-foot">
+            ${weapon ? `<span class="pc-weapon">${art(weapon, 4, "pc-weapon-art", true)}<span>${escape(weapon)}</span></span>` : ""}
+            ${plan}
+          </div>
+        </article>`;
+      }
       const [featured, weapon] = pairItems(entry);
       const portrait = art(featured.name, featured.type, featured.type === 4 ? "pc-portrait pc-standalone-weapon" : "pc-portrait");
       const signature = entry.doll ? signatureFor?.(entry.doll) : "";
@@ -532,11 +725,6 @@
     function renderComparison(state, now) {
       const rows = filterComparison(catalog.comparison, state, now, searchKey);
       byId("poolCatalogCount").textContent = `${rows.length} 位人形`;
-      for (const button of comparisonButtons) {
-        const active = button.dataset.catalogCompareMode === state.comparisonMode;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", String(active));
-      }
       const currentDisclosure = lineups.querySelector("[data-catalog-forecast]");
       if (currentDisclosure) forecastsOpen = currentDisclosure.open;
       if (!rows.length) {
@@ -548,10 +736,9 @@
       const history = rows.filter(row => !announced.includes(row) && !estimated.includes(row));
       const disclosure = content => estimated.length ? `<details class="pc-compare-forecast" data-catalog-forecast${forecastsOpen ? " open" : ""}>
         <summary><strong>預估卡池</strong><span>${estimated.length} 位</span></summary>${content}</details>` : "";
-      const tableMode = state.comparisonMode === "table";
       const time = value => `<time datetime="${value}">${date(value)}</time>`;
       const timing = entry => `<button type="button" class="pc-compare-date" data-catalog-open="${escape(itemKey(pairItems(entry)[0]))}" aria-label="查看${entry.server === "intl" ? "國際服" : "陸服"}${escape(entry.doll)}首發卡池">
-        <strong>${time(entry.start)}</strong>${tableMode && entry.end ? `<small>至 ${time(entry.end)}</small>` : ""}</button>`;
+        <strong>${time(entry.start)}</strong>${entry.end ? `<small>至 ${time(entry.end)}</small>` : ""}</button>`;
       const internationalTiming = row => {
         if (row.intl) {
           const upcoming = scheduleStatus(row.intl, now) === "upcoming";
@@ -563,8 +750,8 @@
           : latest < taipeiDay(now) ? "預估日期已過" : "預估登場";
         return `<div class="pc-compare-date pc-compare-estimate">
           <small class="${confirmed ? "pc-compare-announced" : "pc-muted"}">${label}</small><strong>${time(start)}<small>（週${weekdays[weekday(day(start))]}）</small></strong>
-          ${tableMode && end ? `<small>至 ${time(end)}</small>` : ""}
-          ${tableMode && earliest && latest ? `<small>可能 ${time(earliest)} – ${time(latest)}</small>` : ""}
+          ${end ? `<small>至 ${time(end)}</small>` : ""}
+          ${earliest && latest ? `<small>可能 ${time(earliest)} – ${time(latest)}</small>` : ""}
         </div>`;
       };
       const differences = row => {
@@ -580,52 +767,50 @@
       const chinaTiming = row => row.cn
         ? `${row.cn.end ? "" : '<span class="pc-compare-announced">已公布登場日</span>'}${timing(row.cn)}`
         : '<span class="pc-muted">未收錄</span>';
-      if (tableMode) {
-        const table = group => group.length ? `<div class="pc-compare-scroll" role="region" aria-label="兩服人形首發排程" tabindex="0">
-        <table class="pc-compare-table" aria-label="國際服與陸服首發日期比較">
-          <thead><tr><th scope="col">人形</th><th scope="col">國際服首發</th><th scope="col">陸服首發</th><th scope="col">排程差異</th></tr></thead>
-          <tbody>${group.map(row => `<tr><th scope="row">${doll(row)}</th>
-            <td>${internationalTiming(row)}</td><td>${chinaTiming(row)}</td>
-            <td><div class="pc-compare-differences">${differences(row)}</div></td></tr>`).join("")}</tbody>
-        </table></div>` : "";
-        lineups.innerHTML = table(announced) + disclosure(table(estimated)) + table(history);
-        return;
-      }
+      const table = group => group.length ? `<div class="pc-compare-scroll" role="region" aria-label="兩服人形首發排程" tabindex="0">
+      <table class="pc-compare-table" aria-label="國際服與陸服首發日期比較">
+        <thead><tr><th scope="col">人形</th><th scope="col">國際服首發</th><th scope="col">陸服首發</th><th scope="col">排程差異</th></tr></thead>
+        <tbody>${group.map(row => `<tr><th scope="row">${doll(row)}</th>
+          <td>${internationalTiming(row)}</td><td>${chinaTiming(row)}</td>
+          <td><div class="pc-compare-differences">${differences(row)}</div></td></tr>`).join("")}</tbody>
+      </table></div>` : "";
+      lineups.innerHTML = table(announced) + disclosure(table(estimated)) + table(history);
+    }
 
-      const {ticks, position} = comparisonScale(catalog.comparison);
-      const tickLabels = ticks.map(value => `<span style="--pc-position:${position(value)}%">${value}</span>`).join("");
-      const guides = ticks.map(value => `<i style="--pc-position:${position(value)}%"></i>`).join("");
-      const cnPosition = position(0);
-      const plot = row => {
-        if (row.gap === null) return '<div class="pc-gap-track is-unavailable" aria-hidden="true"></div>';
-        const intlPosition = position(row.gap);
-        const estimated = row.prediction && !row.prediction.confirmed;
-        return `<div class="pc-gap-track${estimated ? " is-estimated" : ""}${row.gap === 0 ? " is-same-day" : ""}" aria-hidden="true">
-          ${guides}<i class="pc-gap-link" style="--pc-position:${Math.min(cnPosition, intlPosition)}%;--pc-length:${Math.abs(intlPosition - cnPosition)}%"></i>
-          <i class="pc-gap-marker is-cn" style="--pc-position:${cnPosition}%"></i>
-          <i class="pc-gap-marker is-intl" style="--pc-position:${intlPosition}%"></i></div>`;
-      };
-      const chartRows = group => group.length ? `<ul class="pc-gap-rows">${group.map(row => `<li class="pc-gap-row">${doll(row)}
-        <div class="pc-gap-plot">${plot(row)}<div class="pc-gap-dates"><div><span>陸服</span>${chinaTiming(row)}</div>
-          <div><span>國際服</span><div>${internationalTiming(row)}</div></div></div></div>
-        <div class="pc-compare-differences">${differences(row)}</div></li>`).join("")}</ul>` : "";
-      lineups.innerHTML = `<section class="pc-gap-chart" aria-label="兩服人形首發時差圖">
-        <header class="pc-gap-heading"><strong>以陸服首發為 0 天</strong><div class="pc-gap-legend">
-          <span><i class="is-cn" aria-hidden="true"></i>陸服</span><span><i class="is-intl" aria-hidden="true"></i>國際服</span>
-          <span><i class="is-estimated" aria-hidden="true"></i>預估</span></div></header>
-        <div class="pc-gap-axis" aria-hidden="true"><div class="pc-gap-ticks">${tickLabels}</div><span>天</span></div>
-        ${chartRows(announced)}${disclosure(chartRows(estimated))}${chartRows(history)}</section>`;
+    function planButton(entry, label) {
+      if (!openPlan || !entry.doll) return "";
+      const tracked = isPlanned?.(entry);
+      if (tracked) label = "已加入";
+      return `<button type="button" class="pc-plan-button${tracked ? " is-tracked" : ""}" title="${escape(label + "：" + entry.doll)}" aria-label="${escape(label + "：" + entry.doll)}" data-catalog-plan="${escape(JSON.stringify(entry))}"><span>${label}</span></button>`;
+    }
+
+    function renderPredictedLineups(state, now) {
+      if (state.kind === "selection") return "";
+      const {region} = state;
+      const open = lineups.querySelector("[data-predicted-lineups]");
+      if (open) rosterOpen = open.open;
+      const term = searchKey(state.query);
+      const periods = forecastLineups(catalog,region,now).filter(period =>
+        (!state.year || state.year === "all" || period.date.startsWith(state.year)) &&
+        period.entries.some(entry=>[entry.doll,entry.weapon || signatureFor?.(entry.doll)].some(value=>value && searchKey(value).includes(term))));
+      if (!periods.length) return "";
+      return `<details class="pc-prediction-section pc-compare-forecast" data-predicted-lineups ${rosterOpen ? "open" : ""}>
+          <summary><strong>${region === "cn" ? "陸服" : "國際服"}陣容預估</strong></summary>
+          <div class="pc-prediction-list${region === "cn" ? " is-cn" : ""}">
+            ${periods.map(period => `<article class="pc-period">
+              <h3 class="pc-period-dates"><time datetime="${period.date}">${date(period.date)}</time></h3>
+              <div class="pc-lineup-grid">${period.entries.map(entry => lineupCard(entry, region)).join("")}</div>
+            </article>`).join("")}
+          </div></details>`;
     }
 
     function renderTimeline(state, now = Date.now()) {
-      if (state.region === "compare") {
-        renderComparison(state, now);
-        return;
-      }
+      if (state.region === "compare") return renderComparison(state, now);
       const periods = timelinePeriods(catalog, state, now);
       const term = searchKey(state.query);
       byId("poolCatalogCount").textContent = `${periods.length} 組期別`;
-      lineups.innerHTML = periods.map(period => {
+      const predicted = renderPredictedLineups(state, now);
+      const timeline = periods.map(period => {
         const classes = period.selection ? "pc-period pc-selection-period" : "pc-period";
         const label = period.provisional
           ? period.confirmed ? (period.status === "upcoming" ? "已公布登場日" : "已到公布日期 · 待確認")
@@ -638,12 +823,13 @@
         const cards = period.selection ? selectionCard(period.selection, term)
           : `<div class="pc-lineup-grid">${period.entries.map(entry => lineupCard(entry)).join("")}</div>`;
         return `<article class="${classes}"><h3 class="pc-period-dates">${status}${dates}</h3>${cards}</article>`;
-      }).join("") || empty("沒有符合條件的卡池。");
+      }).join("");
+      lineups.innerHTML = predicted + timeline || empty("沒有符合條件的卡池。");
     }
 
     function renderDetail(entry) {
       if (!entry) {
-        detail.innerHTML = empty("選擇一期卡池，即可查看開放期間與出貨紀錄。");
+        detail.innerHTML = empty("選擇一期卡池，即可查看開放期間與獲取紀錄。");
         return;
       }
       const { name, type, start, end } = entry;
@@ -657,16 +843,17 @@
         ${candidateList(entry.candidates, type === 6 ? 3 : 4, searchKey(preferences.detail.query), false)}</section>` : "";
       const metrics = stats ? `<div class="pc-metrics">
         <div><span>本期總抽數</span><strong>${stats.pulls} 抽</strong></div>
-        <div><span>菁英出貨</span><strong>${stats.elites} 次</strong></div>
+        <div><span>菁英獲取</span><strong>${stats.elites} 次</strong></div>
         <div><span>UP／歪</span><strong>${stats.up}／${stats.off}</strong>${stats.unknown ? `<small>未知 ${stats.unknown} 次</small>` : ""}</div>
-        </div><section class="pc-events"><h4>本期出貨明細</h4><p class="pc-actual-dates">實際抽卡 ${escape(date(stats.firstPull))}${stats.lastPull !== stats.firstPull ? ` – ${escape(date(stats.lastPull))}` : ""}</p>${stats.eventsHtml}</section>`
+        </div><section class="pc-events"><h4>本期獲取明細</h4><p class="pc-actual-dates">實際抽卡 ${escape(date(stats.firstPull))}${stats.lastPull !== stats.firstPull ? ` – ${escape(date(stats.lastPull))}` : ""}</p>${stats.eventsHtml}</section>`
         : `<div class="pc-empty">${!end ? "結束日期待官方公布" : entry.server === "cn" ? "陸服開放時程" : "此期沒有可確認的本機抽卡紀錄。"}</div>`;
       detail.innerHTML = `<header class="pc-detail-hero${type === 4 ? " pc-detail-weapon" : ""}${candidates ? " pc-detail-selection" : ""}">
           ${candidates ? "" : art(name, type, "pc-hero-art")}<div class="pc-detail-title">
           <span class="pc-pool-tag">${poolLabels[type]}</span><h3>${escape(name)}</h3>
           ${profile ? `<small>${profile}</small>` : ""}
           <div class="pc-detail-dates"><small>${end ? "卡池開放期間" : "已公布登場日"}</small>${dateRange(start, end)}</div></div>
-        </header><div class="pc-detail-body">${candidates}${metrics}${related.length ? `<section class="pc-related">
+        </header><div class="pc-detail-body">${entry.server === "intl" && type === 3 ?
+          planButton({doll:name,weapon:entry.weapon || signatureFor?.(name),date:start},"加入抽卡計畫") : ""}${candidates}${metrics}${related.length ? `<section class="pc-related">
         <h4>${candidates ? "其他期別" : "同一 UP 的其他期別"}</h4>${related.map(item =>
           `<button type="button" data-catalog-related="${escape(itemKey(item))}">${dateRange(item.start, item.end)}</button>`
         ).join("")}</section>` : ""}</div>`;
@@ -693,6 +880,7 @@
     }
 
     function render() {
+      if (view === "plan") return;
       if (!catalog) return;
       const state = preferences[view];
       const inTimeline = view === "timeline";
@@ -700,8 +888,10 @@
       const dates = compare ? catalog.comparison.flatMap(row => [row.intlStart, row.cn?.start]).filter(Boolean)
         : catalog.regions[state.region].map(entry => entry.start);
       if (!compare) dates.push(...catalog.selections.filter(entry => entry.server === state.region).map(entry => entry.start));
-      if (inTimeline && state.region === "intl") {
-        dates.push(...plannedPeriods(catalog, {region: "intl"}, Date.now()).map(entry => entry.start));
+      if (inTimeline && !compare) {
+        const now = Date.now();
+        if (state.region === "intl") dates.push(...plannedPeriods(catalog,{region:"intl"},now).map(entry => entry.start));
+        dates.push(...forecastLineups(catalog,state.region,now).map(period=>period.date));
       }
       const years = [...new Set(dates.map(value => value.slice(0, 4)))].sort().reverse();
       if (!years.includes(state.year)) state.year = "all";
@@ -714,7 +904,6 @@
       timelineKind.classList.toggle("hidden", !inTimeline || compare);
       detailKind.classList.toggle("hidden", inTimeline);
       comparisonKind.classList.toggle("hidden", !compare);
-      comparisonMode.classList.toggle("hidden", !compare);
       timelineKind.value = inTimeline ? state.kind : "all";
       detailKind.value = inTimeline ? "all" : state.kind;
       comparisonKind.value = state.comparisonKind || "all";
@@ -723,7 +912,7 @@
       updateClear(state);
       byId("poolCatalogTitle").textContent = inTimeline ? "卡池一覽" : "圖鑑詳情";
       byId("poolCatalogContext").textContent = compare ? "依同一人形對照兩服的定向採購首發日期與登場順序。"
-        : inTimeline ? "依開放日期瀏覽 UP 人形、軍備和自選卡池。" : "查看各期卡池、候選名單與出貨紀錄。";
+        : inTimeline ? "依開放日期瀏覽 UP 人形、軍備和自選卡池。" : "查看各期卡池、候選名單與獲取紀錄。";
       byId("poolCatalogNote").textContent = compare ? "預估依國際服換池週期與陸服首發順序排列，實際日期以官方公告為準。"
         : state.region === "cn" ? "陸服早期軍備及部分自選期別仍待補齊。" : "";
       byId("poolCatalogNote").classList.toggle("hidden", state.region === "intl");
@@ -741,6 +930,8 @@
 
     function show(target) {
       view = target;
+      panel.classList.toggle("hidden", view === "plan");
+      byId("planPage").hidden = view !== "plan";
       for (const button of viewButtons) {
         const active = button.dataset.catalogView === view;
         button.classList.toggle("active", active);
@@ -750,22 +941,21 @@
     }
 
     page.addEventListener("click", event => {
-      if (!catalog) return;
       const tab = event.target.closest("[data-catalog-view]");
       if (tab) {
         show(tab.dataset.catalogView);
         return;
       }
+      if (!catalog || view === "plan") return;
       const region = event.target.closest("[data-catalog-region]");
       if (region) {
         preferences[view].region = region.dataset.catalogRegion;
         render();
         return;
       }
-      const mode = event.target.closest("[data-catalog-compare-mode]");
-      if (mode) {
-        preferences.timeline.comparisonMode = mode.dataset.catalogCompareMode;
-        renderTimeline(preferences.timeline);
+      const plan = event.target.closest("[data-catalog-plan]");
+      if (plan) {
+        openPlan?.(JSON.parse(plan.dataset.catalogPlan));
         return;
       }
       const card = event.target.closest("[data-catalog-open], [data-catalog-related]");
@@ -837,6 +1027,7 @@
     root.addEventListener("focus", checkSchedule);
     return {
       refresh,
+      planSchedule: () => catalog ? planSchedule(catalog) : new Map(),
       replaceData(next) {
         catalog = buildCatalog(next);
         refresh();
@@ -844,8 +1035,8 @@
     };
   }
 
-  const api = {mount, buildCatalog, filterPeriods, filterDetailItems, filterComparison, comparisonScale, timelinePeriods, plannedPeriods, scheduleStatus, validateData, overlayPoolTable,
-    itemKey, recordIdentity, poolLabels};
+  const api = {mount, buildCatalog, filterPeriods, filterDetailItems, filterComparison, timelinePeriods, plannedPeriods, forecastLineups, scheduleStatus, validateData, overlayPoolTable,
+    planSchedule, taipeiDay, itemKey, recordIdentity, poolLabels};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.gf2PoolCatalog = api;
 })(typeof window === "undefined" ? globalThis : window);

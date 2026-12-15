@@ -14,9 +14,16 @@ function validateCatalogData(relativePath, data) {
   const optionalPreviews = previews => previews == null || object(previews) && Object.values(previews).every(preview =>
     object(preview) && string(preview.path) && /^\.\.\/assets\/catalog\/previews\/[a-z\d_-]+\.webp$/.test(preview.path)
       && string(preview.source) && preview.source.startsWith("https://"));
+  // Source pixels. A negative top adds headroom above an edge-to-edge illustration.
+  const validPortrait = ({portrait, size}) => portrait == null || object(portrait)
+    && Number.isSafeInteger(portrait.centerX) && portrait.centerX >= 0 && portrait.centerX < size[0]
+    && Number.isSafeInteger(portrait.top) && portrait.top >= -size[1] / 4 && portrait.top < size[1]
+    && Number.isSafeInteger(portrait.height) && portrait.height >= size[1] / 10
+    && portrait.top + portrait.height <= size[1] && portrait.top + portrait.height > 0;
   const optionalPresentation = presentation => presentation == null || object(presentation) &&
     Object.entries(presentation).every(([asset, layout]) => artPath(asset) && object(layout) && insetValid(layout.inset)
       && Array.isArray(layout.size) && layout.size.length === 2 && layout.size.every(value => Number.isSafeInteger(value) && value > 0)
+      && validPortrait(layout)
       && (layout.drawerClearCorners == null || typeof layout.drawerClearCorners === "boolean"));
   const optionalProfiles = profiles => profiles == null || object(profiles) && object(profiles.roles)
     && object(profiles.professions) && object(profiles.teams) && !Object.hasOwn(profiles.teams,"unknown")
@@ -34,7 +41,8 @@ function validateCatalogData(relativePath, data) {
     valid = Object.values(data).every(string);
   } else if (valid && relativePath === "characterArtMap.json") {
     valid = object(data.roles) && Object.values(data.roles).every(role => object(role) &&
-      ["head","display","illustration"].every(field => role[field] == null || string(role[field]))) &&
+      ["head","display","illustration"].every(field => role[field] == null || string(role[field]))
+      && (role.closeup == null || artPath(role.closeup))) &&
       (data.wallpapers == null || object(data.wallpapers)) && optionalPreviews(data.catalogPreviews)
       && optionalProfiles(data.profiles) && optionalPresentation(data.presentation);
   } else if (valid && relativePath === "weaponArtMap.json") {

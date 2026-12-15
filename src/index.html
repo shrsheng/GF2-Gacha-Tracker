@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>少女前線2：追放 抽卡統計工具</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="recruitment-tools.css">
   <link rel="stylesheet" href="pool-catalog.css">
 </head>
 <body>
@@ -38,15 +39,10 @@
           <div class="dropdown dropdown-right">
             <button id="moreFunctionsBtn" class="icon-btn dropdown-btn" aria-label="更多功能" aria-expanded="false" aria-controls="moreFunctionsMenu">•••<span id="updateNoticeBadge" class="update-notice-badge hidden" aria-hidden="true">!</span></button>
             <div class="dropdown-content" id="moreFunctionsMenu">
-              <button id="syncSettingBtn">同步設定</button>
-              <button id="importBtn">匯入備份／gfl2help</button>
-              <button id="importManualBtn">匯入手動紀錄</button>
-              <button id="exportBtn">匯出 JSON</button>
-              <button id="exportManualTemplateBtn">下載手動模板</button>
-              <button id="updateItemMapBtn"><span id="catalogUpdateLabel">更新資料表與美術</span><span id="catalogUpdateNotice" class="menu-update-notice hidden">有新版</span></button>
-              <button id="fullSyncBtn">完整同步／校驗</button>
-              <button id="checkUpdateBtn">檢查程式更新<span id="appUpdateNotice" class="menu-update-notice hidden">有新版</span></button>
-              <button id="clearBtn" class="danger-menu-item">清除全部紀錄</button>
+              <button id="syncSettingBtn" type="button" aria-controls="syncSettingPanel" aria-expanded="false"><strong>同步設定</strong><small>設定本帳號的同步網址和授權</small></button>
+              <button type="button" data-utility-open="transfer" aria-haspopup="dialog"><strong>匯入與備份</strong><small>匯入紀錄、匯出 JSON、下載模板</small></button>
+              <button type="button" data-utility-open="updates" aria-haspopup="dialog"><strong>程式與資料更新</strong><span id="menuUpdateNotice" class="menu-update-notice hidden">有新版</span><small>檢查程式版本、更新資料表與美術</small></button>
+              <button type="button" data-utility-open="maintenance" aria-haspopup="dialog"><strong>進階維護</strong><small>完整校驗或清除目前帳號紀錄</small></button>
             </div>
           </div>
         </div>
@@ -87,17 +83,17 @@
       <div id="externalAcquisitionModal" class="account-modal hidden" role="dialog" aria-modal="true" aria-labelledby="externalAcquisitionModalTitle">
         <div class="account-modal-backdrop" data-close-external-acquisition></div>
         <section class="account-modal-panel external-acquisition-panel">
-          <header><div><span>ELMO // OWNERSHIP LOG</span><h2 id="externalAcquisitionModalTitle">額外取得管理</h2></div><button id="closeExternalAcquisitionBtn" aria-label="關閉">×</button></header>
+          <header><div><span>ELMO // OWNERSHIP LOG</span><h2 id="externalAcquisitionModalTitle">額外獲取管理</h2></div><button id="closeExternalAcquisitionBtn" aria-label="關閉">×</button></header>
           <div class="external-acquisition-body">
             <p class="external-safety-note">只更新持有與養成進度，不會加入抽卡紀錄，也不影響機率、平均成本、命中率或歐非排名。</p>
             <form id="externalAcquisitionForm" class="external-acquisition-form">
               <label>類型<select id="externalItemType"><option value="character">人形</option><option value="weapon">武器</option></select></label>
-              <label class="external-name-field">名稱（僅菁英）<select id="externalItemName" required><option value="" disabled selected>請選擇菁英人形</option></select></label>
+              <div class="picker-field external-name-field"><label for="externalItemName">名稱（僅菁英）</label><div><select id="externalItemName" required><option value="" disabled selected>請選擇菁英人形</option></select><button type="button" data-picker="externalItemName" aria-haspopup="dialog">搜尋</button></div></div>
               <label>數量<input id="externalQuantity" type="number" min="1" max="20" value="1" required></label>
-              <label>取得管道<select id="externalSourceType"><option value="anniversary_select">周年／活動自選</option><option value="package">禮包購買</option><option value="event_gift">活動贈送</option><option value="shop_exchange">商店兌換</option><option value="compensation">補償</option><option value="other">其他</option></select></label>
-              <label>取得日期<input id="externalAcquiredAt" type="date"></label>
+              <label>獲取管道<select id="externalSourceType"><option value="anniversary_select">周年／活動自選</option><option value="package">禮包購買</option><option value="event_gift">活動贈送</option><option value="shop_exchange">商店兌換</option><option value="compensation">補償</option><option value="other">其他</option></select></label>
+              <label>獲取日期<input id="externalAcquiredAt" type="date"></label>
               <label class="external-note-field">備註<input id="externalNote" maxlength="80" placeholder="選填"></label>
-              <button class="primary-btn" type="submit">新增額外取得</button>
+              <button class="primary-btn" type="submit">新增額外獲取</button>
             </form>
             <div class="external-list-heading"><h3>目前帳號紀錄</h3><span id="externalAcquisitionCount">0 筆</span></div>
             <div id="externalAcquisitionList" class="external-acquisition-list"></div>
@@ -117,11 +113,12 @@
       </div>
 
       <section id="syncSettingPanel" class="sync-panel hidden">
+        <p class="sync-setting-help">請貼上同一帳號的抽卡紀錄網址和同步授權憑證。儲存後按「更新資料」開始同步。</p>
         <input id="gachaUrlInput" type="text" aria-label="抽卡紀錄網址" placeholder="抽卡紀錄網址（gachaUrl）">
         <input id="accessTokenInput" type="password" aria-label="同步授權憑證" placeholder="Authorization / AccessToken">
         <button id="saveSyncConfigBtn" class="primary-btn">儲存設定</button>
       </section>
-      <div class="sync-message-row"><span id="syncStatus">尚未同步</span></div>
+      <div class="sync-message-row"><span id="syncStatus" aria-live="polite">正在讀取帳號資料…</span></div>
       <div id="syncProgress" class="sync-progress hidden" role="status" aria-live="polite">
         <div class="sync-progress-track"><span id="syncProgressBar"></span></div>
         <div><strong id="syncProgressTitle">準備同步</strong><small id="syncProgressDetail">正在確認同步設定…</small></div>
@@ -143,16 +140,17 @@
           </div>
           <div class="kpi-grid">
             <article class="kpi-card kpi-neutral"><span>累計抽數 <button class="metric-info" data-tooltip="一般招募的總抽數。不含服裝池與神秘箱。" aria-label="累計抽數說明">i</button></span><strong id="overallTotal">0</strong><small>一般招募</small></article>
-            <article class="kpi-card kpi-neutral"><span>菁英總數 <button class="metric-info" data-tooltip="一般招募中取得的菁英人形與菁英武器總數。" aria-label="菁英總數說明">i</button></span><strong id="overallOrange">0</strong><small>人形＋武器</small></article>
-            <article class="kpi-card kpi-cost-card"><span>平均出貨成本 <button class="metric-info" data-tooltip="每菁英投入：一般招募總抽數除以菁英數，包含目前墊抽。UP 平均成本：取得 UP 的累計抽數除以成本可確認的 UP 次數，包含抽歪，不含未完成墊抽。" aria-label="平均出貨成本說明">i</button></span><div class="dual-kpi"><div><small>每菁英投入</small><strong id="overallAverage">—</strong></div><div><small>UP 平均成本</small><strong id="overallUpAverage">—</strong></div></div><small id="overallAverageDetail">依現有紀錄計算</small></article>
-            <article class="kpi-card kpi-rate-card"><span>UP 命中率 <button class="metric-info" data-tooltip="UP 次數除以 UP 與歪的合計。只計有 UP 的限定池與自選池，並保留自選池首橙保底結果。" aria-label="UP 命中率說明">i</button></span><strong id="overallUpRate">—</strong><small id="overallUpDetail">尚無資料</small></article>
+            <article class="kpi-card kpi-neutral"><span>菁英總數 <button class="metric-info" data-tooltip="一般招募中獲取的菁英人形與菁英武器總數。" aria-label="菁英總數說明">i</button></span><strong id="overallOrange">0</strong><small>人形＋武器</small></article>
+            <article class="kpi-card kpi-cost-card"><span>平均獲取抽數 <button class="metric-info" data-tooltip="平均菁英抽數：一般招募總抽數除以菁英數，包含目前墊抽。平均 UP 抽數：獲取 UP 的累計抽數除以成本可確認的 UP 次數，包含抽歪，不含未完成墊抽。" aria-label="平均獲取抽數說明">i</button></span><div class="dual-kpi"><div><small>平均菁英抽數</small><strong id="overallAverage">—</strong></div><div><small>平均 UP 抽數</small><strong id="overallUpAverage">—</strong></div></div><small id="overallAverageDetail">依現有紀錄計算</small></article>
+            <article class="kpi-card kpi-rate-card"><span>UP 命中率 <button class="metric-info" data-tooltip="UP 次數除以 UP 與歪的合計。只計有 UP 的限定池與自選池，並保留自選池首次菁英保底結果。" aria-label="UP 命中率說明">i</button></span><strong id="overallUpRate">—</strong><small id="overallUpDetail">尚無資料</small></article>
           </div>
 
+          <button type="button" id="overviewPlan" hidden></button>
           <div class="content-panel pool-performance-panel">
             <div class="panel-heading"><div><h2>主要卡池表現</h2></div></div>
             <div class="pool-mode-bar">
               <div class="pool-mode-tabs" role="tablist" aria-label="卡池統計模式">
-              <button type="button" role="tab" data-overview-mode="efficiency" aria-selected="true">出貨效率</button>
+              <button type="button" role="tab" data-overview-mode="efficiency" aria-selected="true">獲取效率</button>
               <button type="button" role="tab" data-overview-mode="up" aria-selected="false">UP 表現</button>
               <button type="button" role="tab" data-overview-mode="luck" aria-selected="false">歐非紀錄</button>
               <button id="overviewCustomTab" type="button" role="tab" data-overview-mode="custom" aria-selected="false" aria-expanded="false" aria-controls="overviewCustomBody">自選清單 <span id="overviewCustomCount">3</span> <b id="overviewCustomChevron" class="overview-custom-chevron" aria-hidden="true"></b></button>
@@ -167,11 +165,11 @@
             </div>
             <div id="poolSliderViewport" class="pool-slider-viewport" tabindex="0" aria-label="卡池表現卡片，可水平滑動">
             <div class="overview-grid pool-overview-grid">
-              <article class="overview-card"><h3>定向採購</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="targetTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英人形數</span><span class="stat-value" id="targetOrange">0</span></div><div class="stat-row"><span class="stat-label">平均抽數</span><span class="stat-value" id="targetAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="targetUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="targetBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="targetWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="targetWorstWithOffRate">-</span></div></article>
-              <article class="overview-card"><h3>軍備提升</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="weaponTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英武器數</span><span class="stat-value" id="weaponOrange">0</span></div><div class="stat-row"><span class="stat-label">平均抽數</span><span class="stat-value" id="weaponAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="weaponUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="weaponBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="weaponWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="weaponWorstWithOffRate">-</span></div></article>
-              <article class="overview-card"><h3>常規採購</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="standardTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英數</span><span class="stat-value" id="standardOrange">0</span></div><div class="stat-row"><span class="stat-label">菁英人形數</span><span class="stat-value" id="standardEliteCharacter">0</span></div><div class="stat-row"><span class="stat-label">菁英武器數</span><span class="stat-value" id="standardEliteWeapon">0</span></div><div class="stat-row"><span class="stat-label">平均抽數</span><span class="stat-value" id="standardAverage">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="standardBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="standardWorst">-</span></div></article>
-              <article class="overview-card"><h3>自選人形</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="selectCharTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英人形數</span><span class="stat-value" id="selectCharOrange">0</span></div><div class="stat-row"><span class="stat-label">平均抽數</span><span class="stat-value" id="selectCharAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="selectCharUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="selectCharBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="selectCharWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="selectCharWorstWithOffRate">-</span></div></article>
-              <article class="overview-card"><h3>自選武器</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="selectWeaponTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英武器數</span><span class="stat-value" id="selectWeaponOrange">0</span></div><div class="stat-row"><span class="stat-label">平均抽數</span><span class="stat-value" id="selectWeaponAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="selectWeaponUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="selectWeaponBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="selectWeaponWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="selectWeaponWorstWithOffRate">-</span></div></article>
+              <article class="overview-card"><h3>定向採購</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="targetTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英人形數</span><span class="stat-value" id="targetOrange">0</span></div><div class="stat-row"><span class="stat-label">平均菁英抽數</span><span class="stat-value" id="targetAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="targetUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="targetBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="targetWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="targetWorstWithOffRate">-</span></div></article>
+              <article class="overview-card"><h3>軍備提升</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="weaponTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英武器數</span><span class="stat-value" id="weaponOrange">0</span></div><div class="stat-row"><span class="stat-label">平均菁英抽數</span><span class="stat-value" id="weaponAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="weaponUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="weaponBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="weaponWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="weaponWorstWithOffRate">-</span></div></article>
+              <article class="overview-card"><h3>常規採購</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="standardTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英數</span><span class="stat-value" id="standardOrange">0</span></div><div class="stat-row"><span class="stat-label">菁英人形數</span><span class="stat-value" id="standardEliteCharacter">0</span></div><div class="stat-row"><span class="stat-label">菁英武器數</span><span class="stat-value" id="standardEliteWeapon">0</span></div><div class="stat-row"><span class="stat-label">平均菁英抽數</span><span class="stat-value" id="standardAverage">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="standardBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="standardWorst">-</span></div></article>
+              <article class="overview-card"><h3>自選人形</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="selectCharTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英人形數</span><span class="stat-value" id="selectCharOrange">0</span></div><div class="stat-row"><span class="stat-label">平均菁英抽數</span><span class="stat-value" id="selectCharAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="selectCharUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="selectCharBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="selectCharWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="selectCharWorstWithOffRate">-</span></div></article>
+              <article class="overview-card"><h3>自選武器</h3><div class="stat-row"><span class="stat-label">總抽數</span><span class="stat-value" id="selectWeaponTotal">0</span></div><div class="stat-row"><span class="stat-label">菁英武器數</span><span class="stat-value" id="selectWeaponOrange">0</span></div><div class="stat-row"><span class="stat-label">平均菁英抽數</span><span class="stat-value" id="selectWeaponAverage">-</span></div><div class="stat-row"><span class="stat-label">UP／歪</span><span class="stat-value" id="selectWeaponUpSummary">-</span></div><div class="stat-row"><span class="stat-label">最歐</span><span class="stat-value" id="selectWeaponBest">-</span></div><div class="stat-row"><span class="stat-label">最非</span><span class="stat-value" id="selectWeaponWorst">-</span></div><div class="stat-row"><span class="stat-label">最非含歪</span><span class="stat-value" id="selectWeaponWorstWithOffRate">-</span></div></article>
             </div></div>
             <div id="poolSliderIndicator" class="pool-slider-indicator" aria-live="polite"><span></span><small>1 / 2</small></div>
           </div>
@@ -181,23 +179,26 @@
                 <div class="activity-metric-switch" role="group" aria-label="招募趨勢指標"><button type="button" class="active" data-activity-metric="pulls" aria-pressed="true">抽數</button><button type="button" data-activity-metric="elites" aria-pressed="false">菁英</button></div>
               </header>
               <div id="overviewMonthlyActivity" class="overview-monthly-activity"></div>
+              <div id="overviewActivityBreakdown" class="activity-breakdown" hidden></div>
               <p id="overviewActivityNote" class="overview-activity-note"></p>
             </section>
             <section class="overview-activity-panel overview-recent-panel">
-              <header><div><h2>近期菁英出貨</h2><p>最近 6 次出貨及菁英出貨間隔</p></div></header>
+              <header><div><h2>近期菁英獲取</h2><p>最近 6 次獲取及各次間隔</p></div></header>
               <div id="overviewRecentElites" class="overview-recent-elites"></div>
             </section>
           </div>
         </section>
 
         <section id="specialPage" class="page-section">
-          <div class="section-title-row"><div><h2>養成成本紀錄</h2><p>僅比較已完成指定養成目標的人形與專武組合</p></div></div>
-          <div class="milestone-grid">
-            <article class="milestone-card"><div class="milestone-title"><span>6＋1</span><small>6 椎＋第 1 把專武</small></div><div class="milestone-row"><span id="bestSixPlusOneLabel">最歐</span><strong id="bestSixPlusOne">尚無完成紀錄</strong></div><div class="milestone-row"><span id="worstSixPlusOneLabel">最非</span><strong id="worstSixPlusOne">尚無完成紀錄</strong></div></article>
-            <article class="milestone-card milestone-card-legend"><div class="milestone-title"><span>6＋6</span><small>6 椎＋專武調校 6 等</small></div><div class="milestone-row"><span id="bestSixPlusSixLabel">最歐</span><strong id="bestSixPlusSix">尚無完成紀錄</strong></div><div class="milestone-row"><span id="worstSixPlusSixLabel">最非</span><strong id="worstSixPlusSix">尚無完成紀錄</strong></div></article>
+          <div class="tab-bar catalog-view-tabs" id="srTabs">
+            <button class="active" data-sr-tab="summary" aria-pressed="true">紀錄總覽</button>
+            <button data-sr-tab="ten" aria-pressed="false">十連高光</button>
+            <button data-sr-tab="wall" aria-pressed="false">收集成就</button>
           </div>
-          <div class="section-title-row luck-heading"><div><h2>抽卡高光</h2><p>從歷史紀錄中挑出的幸運瞬間與難忘旅程</p></div></div>
-          <div id="specialHighlights" class="highlight-grid"></div>
+          <div data-sr-panel="summary">
+            <div id="srBest"></div>
+            <div id="srRanks"></div>
+            <div id="srFun"></div>
           <div class="section-title-row special-pool-heading"><div><h2>各池戰績</h2><p>連勝、連敗與十連高光一次比較</p></div></div>
           <div class="overview-grid special-grid">
             <article class="overview-card"><h3>定向採購</h3><div class="stat-row streak-up"><span class="stat-label">最大連續不歪</span><span class="stat-value" id="targetMaxUpStreak">-</span></div><div class="stat-row streak-off"><span class="stat-label">最大連續抽歪</span><span class="stat-value" id="targetMaxOffStreak">-</span></div><div class="record-divider"></div><div class="special-record"><span>十連高光</span><div id="targetMaxEliteBatch">-</div></div></article>
@@ -206,8 +207,37 @@
             <article class="overview-card"><h3>自選人形</h3><div class="stat-row streak-up"><span class="stat-label">最大連續不歪</span><span class="stat-value" id="selectCharMaxUpStreak">-</span></div><div class="stat-row streak-off"><span class="stat-label">最大連續抽歪</span><span class="stat-value" id="selectCharMaxOffStreak">-</span></div><div class="record-divider"></div><div class="special-record"><span>十連高光</span><div id="selectCharMaxEliteBatch">-</div></div></article>
             <article class="overview-card"><h3>自選武器</h3><div class="stat-row streak-up"><span class="stat-label">最大連續不歪</span><span class="stat-value" id="selectWeaponMaxUpStreak">-</span></div><div class="stat-row streak-off"><span class="stat-label">最大連續抽歪</span><span class="stat-value" id="selectWeaponMaxOffStreak">-</span></div><div class="record-divider"></div><div class="special-record"><span>十連高光</span><div id="selectWeaponMaxEliteBatch">-</div></div></article>
           </div>
-          <div class="section-title-row ranking-heading"><div><h2>個人排行榜</h2><p>依每次菁英間隔、抽歪紀錄與目前養成投入排序</p></div></div>
-          <div id="specialRankings" class="ranking-grid"></div>
+            <div id="specialRankings" class="ranking-grid"></div>
+          </div>
+          <div data-sr-panel="ten" hidden>
+            <div id="srAwards"></div>
+            <section id="srBatches" aria-labelledby="srBatchTitle">
+              <header>
+                <h3 id="srBatchTitle" aria-live="polite">含菁英的十連</h3>
+                <div class="sr-batch-actions">
+                  <button type="button" data-award="-1" hidden>全部十連</button>
+                  <div id="srBatchPages" hidden>
+                    <button type="button" data-step="-1" aria-label="上一頁">‹</button>
+                    <span id="srPageNumber" aria-live="polite"></span>
+                    <button type="button" data-step="1" aria-label="下一頁">›</button>
+                  </div>
+                  <button type="button" id="srToggle" aria-expanded="false" aria-controls="srBatchList">展開</button>
+                </div>
+              </header>
+              <div id="srBatchList" hidden></div>
+            </section>
+          <div class="section-title-row luck-heading"><div><h2>抽卡高光</h2><p>從歷史紀錄中挑出的幸運瞬間與難忘旅程</p></div></div>
+          <div id="specialHighlights" class="highlight-grid"></div>
+          </div>
+          <div data-sr-panel="wall" hidden>
+            <div id="srCollection"></div>
+
+          <div class="section-title-row"><div><h2>養成成本紀錄</h2><p>僅比較已完成指定養成目標的人形與專武組合</p></div></div>
+          <div class="milestone-grid">
+            <article class="milestone-card"><div class="milestone-title"><span>6＋1</span><small>6 椎＋第 1 把專武</small></div><div class="milestone-row"><span id="bestSixPlusOneLabel">最歐</span><strong id="bestSixPlusOne">尚無完成紀錄</strong></div><div class="milestone-row"><span id="worstSixPlusOneLabel">最非</span><strong id="worstSixPlusOne">尚無完成紀錄</strong></div></article>
+            <article class="milestone-card milestone-card-legend"><div class="milestone-title"><span>6＋6</span><small>6 椎＋專武調校 6 等</small></div><div class="milestone-row"><span id="bestSixPlusSixLabel">最歐</span><strong id="bestSixPlusSix">尚無完成紀錄</strong></div><div class="milestone-row"><span id="worstSixPlusSixLabel">最非</span><strong id="worstSixPlusSix">尚無完成紀錄</strong></div></article>
+          </div>
+          </div>
         </section>
 
         <section id="historyPage" class="page-section">
@@ -215,23 +245,29 @@
             <div id="analysisCategoryTabs" class="analysis-category-tabs" role="tablist" aria-label="招募類型">
               <button class="active" data-analysis-category="limited">限定招募</button><button data-analysis-category="standard">常規招募</button><button data-analysis-category="selected">自選招募</button><button data-analysis-category="special">特殊招募</button>
             </div>
-            <label>具體卡池<select id="analysisPoolFilter"></select></label>
+            <div class="analysis-pool-control">
+              <span id="analysisPoolLabel">具體卡池</span>
+              <div id="analysisPoolTabs" class="analysis-pool-tabs" role="tablist" aria-labelledby="analysisPoolLabel"></div>
+            </div>
           </div>
 
           <div id="recruitmentGeneralAnalysis">
             <div class="analysis-kpi-grid" id="analysisKpis"></div>
             <div id="analysisSupplemental" class="analysis-supplemental"></div>
             <section class="elite-history-shell">
-              <header class="elite-history-toolbar"><div><h3>菁英出貨歷史</h3><p>顯示目前卡池的全部菁英事件；兩種視圖共用排序與出貨間隔</p></div><div class="elite-history-actions"><div role="tablist" aria-label="菁英歷史視圖"><button class="active" data-elite-view="portrait">頭像圖表</button><button data-elite-view="timeline">詳細時間軸</button></div><div class="elite-filter-tabs" role="group" aria-label="UP 狀態篩選"><button class="active" data-elite-filter="all">全部</button><button data-elite-filter="up">UP</button><button data-elite-filter="off">歪</button></div></div></header>
+              <header class="elite-history-toolbar"><div><h3>菁英獲取紀錄</h3></div><div class="elite-history-actions"><div role="tablist" aria-label="菁英歷史視圖"><button class="active" data-elite-view="portrait">頭像圖表</button><button data-elite-view="timeline">詳細時間軸</button></div><div class="elite-filter-tabs" role="group" aria-label="UP 狀態篩選"><button class="active" data-elite-filter="all">全部</button><button data-elite-filter="up">UP</button><button data-elite-filter="off">歪</button></div></div></header>
+              <div id="elitePeriodScope" class="elite-period-scope hidden" tabindex="-1">
+                <span id="elitePeriodScopeLabel"></span><button type="button" data-clear-elite-period>清除期別篩選</button>
+              </div>
               <div id="recentEliteList" class="recent-elite-list portrait-elite-grid"></div>
               <div id="eliteTimelineScale" class="elite-timeline-scale hidden" aria-hidden="true"></div>
               <div id="eliteTimelineList" class="elite-timeline-list elite-bar-list hidden"></div>
-              <aside id="eliteEventDetail" class="elite-event-detail hidden" aria-live="polite"></aside>
+              <aside id="eliteEventDetail" class="elite-event-detail hidden" tabindex="-1" aria-label="菁英獲取詳情"></aside>
             </section>
 
             <details id="advancedAnalysisDetails" class="advanced-analysis-panel">
-              <summary><span><strong>進階分析</strong><small>招募結果與出貨抽數分布</small></span><b>展開</b></summary>
-              <div class="advanced-analysis-body"><div class="analysis-chart-grid"><article class="analysis-chart-card composition-chart-card"><header><div><h3>招募結果組成</h3><p>菁英與紫色物件</p></div></header><div id="recruitmentCompositionChart" class="recruitment-composition-chart"></div></article><article class="analysis-chart-card distribution-chart-card"><header><div><h3>抽數分布</h3><p id="distributionChartDescription">每次菁英出貨所需抽數</p></div><div class="distribution-view-tabs" role="tablist" aria-label="抽數分布項目"><button class="active" type="button" data-distribution-view="elite">菁英出貨</button><button type="button" data-distribution-view="up">UP 取得</button></div></header><div id="pullDistributionChart" class="pull-distribution-chart"></div></article></div></div>
+              <summary><span><strong>進階分析</strong><small>招募結果與獲取抽數分布</small></span><b>展開</b></summary>
+              <div class="advanced-analysis-body"><div class="analysis-chart-grid"><article class="analysis-chart-card composition-chart-card"><header><div><h3>招募結果組成</h3><p>菁英與紫色物件</p></div></header><div id="recruitmentCompositionChart" class="recruitment-composition-chart"></div></article><article class="analysis-chart-card distribution-chart-card"><header><div><h3>抽數分布</h3><p id="distributionChartDescription">每次菁英獲取所需抽數</p></div><div class="distribution-view-tabs" role="tablist" aria-label="抽數分布項目"><button class="active" type="button" data-distribution-view="elite">菁英獲取</button><button type="button" data-distribution-view="up">UP 獲取</button></div></header><div id="pullDistributionChart" class="pull-distribution-chart"></div></article></div></div>
             </details>
 
             <section class="period-history-section"><div class="subsection-heading"><h3>各期卡池履歷</h3><span>按各期卡池整理；未識別紀錄不合併</span></div><div id="periodHistoryList" class="period-history-list"></div></section>
@@ -239,10 +275,10 @@
               <header><h4 id="periodCostHelpTitle">抽數說明</h4><button type="button" popovertarget="periodCostHelp" popovertargetaction="hide" aria-label="關閉抽數說明">×</button></header>
               <dl>
                 <dt>本期總抽數</dt><dd>本期實際投入，包含目前墊抽。</dd>
-                <dt>菁英出貨</dt><dd>距離上一次菁英出貨的累積抽數。</dd>
-                <dt>UP 取得成本</dt><dd>距離上一次 UP 出貨的累積抽數，包含途中抽歪。</dd>
+                <dt>菁英獲取間隔</dt><dd>兩次獲取菁英之間的抽數。</dd>
+                <dt>UP 獲取成本</dt><dd>距離上一次 UP 獲取的累積抽數，包含途中抽歪。</dd>
                 <dt>＊</dt><dd>包含前期累積抽數。</dd>
-                <dt>—</dt><dd>本次抽歪，尚未取得 UP。</dd>
+                <dt>—</dt><dd>本次抽歪，尚未獲取 UP。</dd>
                 <dt>未知</dt><dd>資料不足，無法確認結果或完整成本。</dd>
               </dl>
             </aside>
@@ -253,9 +289,23 @@
 
         <section id="catalogPage" class="page-section">
           <div class="tab-bar catalog-view-tabs" role="group" aria-label="卡池圖鑑檢視">
-            <button type="button" data-catalog-view="detail" aria-controls="poolCatalogDetails" aria-pressed="false">圖鑑詳情</button>
             <button type="button" class="active" data-catalog-view="timeline" aria-controls="poolCatalogLineups" aria-pressed="true">卡池一覽</button>
+            <button type="button" data-catalog-view="detail" aria-controls="poolCatalogDetails" aria-pressed="false">圖鑑詳情</button>
+            <button type="button" id="openRecruitmentPlan" data-catalog-view="plan" aria-controls="planPage" aria-pressed="false">抽卡計畫<span id="planCount" hidden></span></button>
           </div>
+          <section id="planPage" hidden aria-label="抽卡計畫">
+            <div class="pp-summary">
+              <header><h2>抽卡計畫</h2><button type="button" class="primary-btn" id="planAdd">＋ 新增目標</button></header>
+      <div class="plan-fields plan-target">
+        <label>已有專訪許可<input id="planTickets" type="number" min="0" max="1000000" step="1" value="0"></label>
+        <label>可用坍塌晶條<input id="planPieces" type="number" min="0" max="1000000" step="1" value="0"></label>
+      </div>
+              <div id="planTotals"></div>
+            </div>
+            <div id="planList"></div>
+            <details id="planArchive" hidden><summary>已完成與已結束</summary><div id="planPast"></div></details>
+            <p id="planError" role="status"></p>
+          </section>
           <section id="poolCatalogView" class="pool-catalog" aria-labelledby="poolCatalogTitle">
             <header class="pc-header">
               <div><h2 id="poolCatalogTitle">卡池圖鑑</h2><p id="poolCatalogContext"></p></div>
@@ -283,10 +333,6 @@
             </div>
             <div class="pc-caption">
               <label id="poolCatalogRecordsLabel" class="hidden"><input id="poolCatalogRecordsOnly" type="checkbox">只看有抽卡紀錄</label>
-              <div id="poolCatalogComparisonMode" class="pc-segmented hidden" role="group" aria-label="雙服比較顯示方式">
-                <button type="button" class="active" data-catalog-compare-mode="chart" aria-controls="poolCatalogLineups" aria-pressed="true">時差圖</button>
-                <button type="button" data-catalog-compare-mode="table" aria-controls="poolCatalogLineups" aria-pressed="false">比較表</button>
-              </div>
               <button type="button" id="poolCatalogClear" class="hidden">清除篩選</button>
               <span id="poolCatalogCount" aria-live="polite"></span>
             </div>
@@ -313,7 +359,7 @@
               </details>
             </div>
             <button id="clearProgressFiltersBtn" class="secondary-btn">清除條件</button><small id="progressResultSummary" aria-live="polite">0 張卡片</small></div>
-          <div id="combinedProgressPanel" class="progress-panel active"><div class="subsection-heading"><h3>人形與專武整合</h3><span>同一人形的限定、自選及專武紀錄合併顯示</span></div><div id="progressEmptyState" class="progress-empty-state hidden"><strong id="progressEmptyTitle">沒有符合條件的紀錄</strong><p id="progressEmptyText">可以修改名稱、排序或篩選條件。</p><div class="empty-state-actions"><button id="emptyClearProgressBtn" class="primary-btn">清除搜尋條件</button><button id="progressEmptySyncBtn" class="primary-btn hidden" data-empty-action="sync">更新資料</button><button id="progressEmptyImportBtn" class="secondary-btn hidden" data-empty-action="import">匯入備份</button><button id="progressEmptyExternalBtn" class="secondary-btn hidden" data-empty-action="external">登記額外取得</button></div></div><div id="combinedLoadoutStats" class="character-stats-grid"></div></div>
+          <div id="combinedProgressPanel" class="progress-panel active"><div class="subsection-heading"><h3>人形與專武整合</h3><span>同一人形的限定、自選及專武紀錄合併顯示</span></div><div id="progressEmptyState" class="progress-empty-state hidden"><strong id="progressEmptyTitle">沒有符合條件的紀錄</strong><p id="progressEmptyText">可以修改名稱、排序或篩選條件。</p><div class="empty-state-actions"><button id="emptyClearProgressBtn" class="primary-btn">清除搜尋條件</button><button id="progressEmptySyncBtn" class="primary-btn hidden" data-empty-action="sync">更新資料</button><button id="progressEmptyImportBtn" class="secondary-btn hidden" data-empty-action="import">匯入備份</button><button id="progressEmptyExternalBtn" class="secondary-btn hidden" data-empty-action="external">登記額外獲取</button></div></div><div id="combinedLoadoutStats" class="character-stats-grid"></div></div>
           <div id="characterProgressPanel" class="progress-panel"><div class="subsection-heading"><h3>人形完整統計</h3><span>同一人形的首次、復刻及自選招募紀錄合併顯示</span></div><div id="targetCharacterStats" class="character-stats-grid"></div></div>
           <div id="weaponProgressPanel" class="progress-panel"><div class="subsection-heading"><h3>武器完整統計</h3><span>同一武器的軍備提升、復刻及自選武器紀錄合併顯示</span></div><div id="weaponTargetStats" class="character-stats-grid"></div></div>
         </section>
@@ -328,17 +374,37 @@
           </div>
           <div id="mysteryAnalysisPanel" class="appearance-panel">
             <div id="mysterySummary" class="appearance-kpi-grid"></div>
-            <div class="content-panel mystery-panel"><div class="panel-heading"><div><h2>神秘箱獎勵紀錄</h2><p>限定獎品 0.28%／稀有獎品 3.92%，僅統計這兩個等級</p></div></div><div id="mysteryBreakdown" class="mystery-breakdown"></div></div>
+            <div class="content-panel mystery-panel"><div class="panel-heading"><div><h2>神秘箱獎勵紀錄</h2><p>限定與稀有獎品，以及對應的碎片換算</p></div></div><div id="mysteryBreakdown" class="mystery-breakdown"></div></div>
           </div>
         </section>
 
         <section id="recordsPage" class="page-section">
           <div class="data-action-grid">
-            <button data-data-action="sync"><span>↻</span><strong>同步紀錄</strong><small>從官方紀錄更新目前帳號</small></button>
-            <button data-data-action="account"><span>◎</span><strong>帳號管理</strong><small>切換、建立或修改帳號</small></button>
-            <button data-data-action="import"><span>⇩</span><strong>匯入資料</strong><small>備份、gfl2help 或手動紀錄</small></button>
-            <button data-data-action="export"><span>⇧</span><strong>匯出備份</strong><small>匯出目前帳號 JSON</small></button>
-            <button data-data-action="external"><span>＋</span><strong>額外取得</strong><small>登記禮包、自選或活動取得</small></button>
+            <button type="button" data-data-action="sync">
+              <span aria-hidden="true">↻</span><strong>同步紀錄</strong><small>更新目前帳號的抽卡紀錄</small>
+            </button>
+            <button type="button" aria-controls="syncSettingPanel" aria-expanded="false">
+              <span aria-hidden="true">⚙︎</span><strong>同步設定</strong><small>設定同步網址與授權</small>
+            </button>
+            <button type="button" data-data-action="account">
+              <span aria-hidden="true">◎</span><strong>帳號管理</strong><small>切換、新增或編輯帳號</small>
+            </button>
+            <button type="button" data-data-action="external">
+              <span aria-hidden="true">＋</span><strong>額外獲取</strong><small>補登禮包或活動獎勵</small>
+            </button>
+            <button type="button" data-utility-open="transfer" aria-haspopup="dialog">
+              <span aria-hidden="true">⇩</span><strong>匯入與備份</strong><small>匯入紀錄或下載模板</small>
+            </button>
+            <button type="button" data-data-action="export">
+              <span aria-hidden="true">⇧</span><strong>匯出備份</strong><small>匯出目前帳號的 JSON</small>
+            </button>
+            <button type="button" data-utility-open="updates" aria-haspopup="dialog">
+              <span aria-hidden="true">⇪</span><strong>程式與資料更新</strong><small>更新資料表、美術與程式</small>
+              <b role="img" id="centerUpdateNotice" class="hidden" aria-label="有可用更新" title="有可用更新">!</b>
+            </button>
+            <button type="button" data-utility-open="maintenance" aria-haspopup="dialog">
+              <span aria-hidden="true">⚒︎</span><strong>進階維護</strong><small>完整同步或清除紀錄</small>
+            </button>
           </div>
           <div class="content-panel records-panel">
             <div class="section-header records-section-header">
@@ -367,6 +433,42 @@
       </div>
     </main>
   </div>
+  <dialog id="accountRemovalDialog" class="import-source-dialog" aria-labelledby="accountRemovalTitle" aria-describedby="accountRemovalDescription">
+    <form method="dialog">
+      <header><h2 id="accountRemovalTitle">再次確認移除帳號</h2></header>
+      <div class="import-source-body">
+        <p id="accountRemovalName" class="account-removal-name"></p>
+        <p id="accountRemovalDescription">按下「永久移除帳號」後，這個帳號的抽卡紀錄、額外獲取與同步設定都會刪除。</p>
+        <div class="account-edit-actions">
+          <button id="cancelAccountRemovalBtn" class="secondary-btn" value="cancel" autofocus>取消</button>
+          <button class="danger-action-btn" value="remove">永久移除帳號</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="utilitiesDialog" class="import-source-dialog utilities-dialog" aria-labelledby="utilitiesTitle">
+    <header>
+      <h2 id="utilitiesTitle">匯入與備份</h2>
+      <form method="dialog"><button class="secondary-btn" autofocus>關閉</button></form>
+    </header>
+    <div class="utilities-body">
+      <section class="utility-group" data-utility-group="transfer" data-title="匯入與備份" hidden>
+        <button type="button" id="importBtn" data-utility-close><strong>匯入備份／gfl2help</strong><small>把 GF2GT 備份或 gfl2help 的抽卡紀錄合併到目前帳號。</small></button>
+        <button type="button" id="exportBtn" data-utility-close><strong>匯出 JSON 備份</strong><small>保存目前帳號的抽卡紀錄與額外獲取紀錄。</small></button>
+        <button type="button" id="importManualBtn" data-utility-close><strong>匯入手動紀錄</strong><small>匯入自行補登、且未被官方同步涵蓋的舊紀錄。</small></button>
+        <button type="button" id="exportManualTemplateBtn"><strong>下載手動紀錄模板</strong><small>下載 JSON 範例，填完後用「匯入手動紀錄」加入。</small></button>
+      </section>
+      <section class="utility-group" data-utility-group="updates" data-title="程式與資料更新" hidden>
+        <button type="button" id="updateItemMapBtn" data-utility-close><strong id="catalogUpdateLabel">更新資料表與美術</strong><span id="catalogUpdateNotice" class="menu-update-notice hidden">有新版</span><small>更新卡池、道具名稱與角色或武器圖片。</small></button>
+        <button type="button" id="openDataFolderBtn" data-utility-close><strong>開啟資料夾</strong><small>查看下載的資料表與圖片。角色圖片位於 assets / roles。</small></button>
+        <button type="button" id="checkUpdateBtn" data-utility-close><strong>檢查程式更新</strong><span id="appUpdateNotice" class="menu-update-notice hidden">有新版</span><small>查看 GF2GT 是否有新版可下載。</small></button>
+      </section>
+      <section class="utility-group" data-utility-group="maintenance" data-title="進階維護" hidden>
+        <button type="button" id="fullSyncBtn" data-utility-close><strong>完整同步／校驗</strong><small>懷疑紀錄有缺漏時，重新讀取官方可提供的完整紀錄並比對。</small></button>
+        <button type="button" id="clearBtn" class="danger-menu-item" data-utility-close><strong>清除本帳號抽卡紀錄</strong><small>清除目前帳號的抽卡紀錄，保留帳號與同步設定。</small></button>
+      </section>
+    </div>
+  </dialog>
   <dialog id="importSourceDialog" class="import-source-dialog" aria-labelledby="importSourceTitle">
     <form method="dialog">
       <header><h2 id="importSourceTitle">選擇匯入來源</h2></header>
@@ -380,17 +482,96 @@
   <div id="detailDrawerShell" class="detail-drawer-shell hidden" aria-hidden="true">
     <div class="detail-drawer-backdrop" data-close-detail-drawer></div>
     <aside class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detailDrawerTitle">
-      <header><div><span>ELMO // UNIT ARCHIVE</span><h2 id="detailDrawerTitle">人形詳情</h2><p id="detailDrawerSubtitle"></p></div><button id="closeDetailDrawerBtn" aria-label="關閉">×</button></header>
-      <div class="drawer-tabs" role="tablist" aria-label="詳細分析"><button class="active" data-drawer-tab="drawerOverview">統計總覽</button><button data-drawer-tab="drawerRecords">出貨紀錄</button><button data-drawer-tab="drawerPools">卡池履歷</button></div>
+      <header>
+        <div id="drawerHeadshot" aria-hidden="true"></div>
+        <div><span>ELMO // UNIT ARCHIVE</span><h2 id="detailDrawerTitle">人形詳情</h2><p id="detailDrawerSubtitle"></p></div>
+        <button id="closeDetailDrawerBtn" aria-label="關閉">×</button>
+      </header>
+      <div class="drawer-tabs" role="tablist" aria-label="詳細分析"><button class="active" data-drawer-tab="drawerOverview">統計總覽</button><button data-drawer-tab="drawerRecords">獲取紀錄</button><button data-drawer-tab="drawerPools">卡池履歷</button></div>
       <div id="drawerOverview" class="drawer-panel active"></div>
       <div id="drawerRecords" class="drawer-panel"></div>
       <div id="drawerPools" class="drawer-panel"></div>
     </aside>
   </div>
+  <dialog id="recruitmentPlan" class="recruitment-tool-dialog" aria-labelledby="recruitmentPlanTitle">
+    <header><div><h2 id="recruitmentPlanTitle">抽卡計畫</h2><p id="recruitmentPlanBanner"></p></div>
+      <form method="dialog"><button type="submit" class="secondary-btn" aria-label="關閉抽卡計畫">關閉</button></form></header>
+    <div class="recruitment-tool-body">
+
+      <div class="plan-fields plan-config">
+        <div class="picker-field"><label for="planDoll">目標人形</label><div><select id="planDoll"></select><button type="button" data-picker="planDoll" aria-haspopup="dialog">搜尋</button></div></div>
+        <label>目標期別<select id="planPeriod"></select></label>
+        <label>養成目標<select id="planPreset">
+          <option value="0+0">0+0 · 人形本體</option><option value="0+1">0+1 · 本體與專武</option>
+          <option value="6+1">6+1 · 六椎與專武</option><option value="6+6">6+6 · 滿椎與滿調校</option>
+          <option value="custom">自訂</option>
+        </select></label>
+      </div>
+      <div class="plan-lanes">
+        <fieldset class="plan-lane"><legend>定向採購 · 人形</legend>
+          <div class="plan-fields">
+            <label>目前持有<input id="planDollOwned" type="number" min="0" max="7" step="1"></label>
+            <label>目標隻數<input id="planDollTarget" type="number" min="0" max="7" step="1"></label>
+            <label>已墊抽<input id="planDollPity" type="number" min="0" max="79" step="1" placeholder="未知"></label>
+            <label>保底狀態<select id="planDollState"><option value="unknown">待確認</option><option value="normal">小保底</option><option value="guaranteed">大保底</option></select></label>
+          </div>
+          <output id="planDollResult"></output>
+        </fieldset>
+        <fieldset class="plan-lane"><legend>軍備提升 · 專武</legend>
+          <div class="plan-fields">
+            <label>目前持有<input id="planWeaponOwned" type="number" min="0" max="6" step="1"></label>
+            <label>目標把數<input id="planWeaponTarget" type="number" min="0" max="6" step="1"></label>
+            <label>已墊抽<input id="planWeaponPity" type="number" min="0" max="69" step="1" placeholder="未知"></label>
+            <label>保底狀態<select id="planWeaponState"><option value="unknown">待確認</option><option value="normal">小保底</option><option value="guaranteed">大保底</option></select></label>
+          </div>
+          <output id="planWeaponResult"></output>
+        </fieldset>
+      </div>
+      <div class="plan-metrics" aria-live="polite">
+        <div><span>建議準備</span><strong id="planRecommended"></strong></div>
+        <div><span>理論達成率 60%</span><strong id="planTheory"></strong></div>
+        <div id="planPersonalBox"><span>個人參考</span><strong id="planPersonal"></strong></div>
+        <div><span>保底上限</span><strong id="planCap"></strong></div>
+      </div>
+      <div class="plan-footer">
+        <output id="planSummary" aria-live="polite"></output>
+        <button type="button" class="secondary-btn" id="planUseRecords">還原帳號數據</button>
+        <button type="button" class="secondary-btn" id="planRemove" hidden>移除目標</button>
+        <button type="button" class="primary-btn" id="planSave">加入計畫</button>
+      </div>
+      <details class="recruitment-tool-note"><summary>試算方式</summary>
+        <p id="planSample"></p>
+        <p>人形與專武各自計算。完整 UP 少於 10 次採理論 60%，10～20 次加列個人參考，超過 20 次優先使用最近 20 次。個人參考取歷史抽數分布的第 60 百分位，樣本不足的部分採理論值。</p>
+        <p>各池的墊抽與大保底只套用於第一個仍需抽取該池的目標。可用抽數已扣除前面目標的建議抽數。未知時以 0 墊抽、小保底估算。150 晶條換 1 抽，兩池共用預算。</p>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="itemPicker" class="recruitment-tool-dialog" aria-labelledby="pickerTitle">
+    <header><h2 id="pickerTitle">選擇人形</h2><form method="dialog"><button class="secondary-btn">關閉</button></form></header>
+    <input id="pickerQuery" type="search" placeholder="搜尋人形或專武名稱" aria-label="搜尋人形或專武名稱" autocomplete="off">
+    <div id="pickerResults"></div>
+  </dialog>
+  <dialog id="recruitmentReport" class="recruitment-tool-dialog report-dialog" aria-labelledby="recruitmentReportTitle">
+    <header><h2 id="recruitmentReportTitle">抽卡戰報</h2>
+      <form method="dialog"><button type="submit" class="secondary-btn" aria-label="關閉抽卡戰報">關閉</button></form></header>
+    <div class="recruitment-tool-body">
+      <canvas id="reportCanvas" width="1200" height="640" role="img" aria-label="抽卡戰報預覽"></canvas>
+      <fieldset class="report-fields"><legend>分享資訊</legend>
+        <label><input type="checkbox" id="reportNickname">暱稱</label>
+        <label><input type="checkbox" id="reportUid">UID</label>
+      </fieldset>
+      <div class="plan-footer"><span id="reportStatus" role="status"></span><button type="button" class="primary-btn" id="saveRecruitmentReport">匯出 PNG</button></div>
+    </div>
+  </dialog>
   <script src="overview-stats.js"></script>
   <script src="pool-resolver.js"></script>
+  <script src="doll-elements.js"></script>
   <script src="pool-catalog.js"></script>
+  <script src="recruitment-tools.js"></script>
+  <script src="recruitment-probability.js"></script>
+  <script src="recruitment-tools-ui.js"></script>
   <script src="renderer.js"></script>
   <script src="progress-v12.js"></script>
+  <script src="special-records.js"></script>
 </body>
 </html>

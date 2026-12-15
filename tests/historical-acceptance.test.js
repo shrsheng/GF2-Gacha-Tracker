@@ -13,7 +13,7 @@ const fullMap = {...resolver.mergePools(baseline,historical),server:"台港澳�
 const source = fs.readFileSync("src/renderer.js","utf8");
 const elements = new Map();
 const document = {querySelectorAll(){return [];},getElementById(id) {
-  if (!elements.has(id)) elements.set(id,{innerHTML:"",textContent:"",querySelector(){return {textContent:""};},classList:{add(){},remove(){},toggle(){}}});
+  if (!elements.has(id)) elements.set(id,{innerHTML:"",textContent:"",dataset:{},querySelectorAll(){return [];},querySelector(){return {textContent:""};},classList:{add(){},remove(){},toggle(){}}});
   return elements.get(id);
 }};
 const window = {gf2PoolResolver:resolver};
@@ -57,6 +57,11 @@ function pulls(poolId,poolType,date,count,featured=null) {
 const evidence = compareRows(historical.externalComparisons,baseline);
 assert.deepEqual(evidence.counts,{S:76,D:22,M:8,T:2,I:2});
 assert.deepEqual(evidence.dates,{start:6,end:16});
+const overlappingMainlandTable = {...baseline, pools:[...baseline.pools,
+  {...baseline.pools[0], server:"dw-cn"},
+  {poolId:historical.pools[0].poolId, poolType:3, server:"dw-cn", featuredFiveStar:[]}
+]};
+assert.deepEqual(compareRows(historical.externalComparisons,overlappingMainlandTable),evidence);
 assert.equal(fullMap.poolCount,baseline.poolCount+historical.pools.length);
 assert.equal(historical.pools.filter(pool=>Array.isArray(pool.featuredFourStar)).length,8);
 for (const row of evidence.results.filter(row=>row.comparisonStatus==="D")) {

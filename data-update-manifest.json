@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.10.5",
+  "version": "2026.12.15.2",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
     {
@@ -20,11 +20,11 @@
     },
     {
       "path": "characterArtMap.json",
-      "sha256": "6bd2c32a7da1ea5e03c8c814f76229862be6664f276cc4cf65b57e406be1fba1"
+      "sha256": "66f73512ebc1e70d8bc7d6a2e172c676c5a84ff48a89781d34c09f9389066900"
     },
     {
       "path": "weaponArtMap.json",
-      "sha256": "1fd4a9e29921f3926edcd6cf996e489f330211a38ad2693f764804ca24fff4d4"
+      "sha256": "161421051385add1496d4442f881ededfdf122f4737ddee412498fe8959384fd"
     },
     {
       "path": "signatureMap.json",
@@ -40,11 +40,11 @@
     },
     {
       "path": "assets/roles/displays/cn-1089.webp",
-      "sha256": "4c17f72ca6fef35d45041a1f6568a1b6a86f8864fc38a56cb15e8040b329eae2"
+      "sha256": "380e09f009ff9aa310aa2226b2fa1c19beadb362e39dba9327bf23b4d46d1a6a"
     },
     {
       "path": "assets/roles/illustrations/cn-1089.webp",
-      "sha256": "4c31fbc99f4590f934a3330dfa4c87ea889540e7e14665c5e6a42db0376db659"
+      "sha256": "314177ee8dd39a218931a4eab249a37314b060e9ef590cb07da587c7d329b03a"
     },
     {
       "path": "assets/roles/heads/1089.png",
@@ -96,11 +96,11 @@
     },
     {
       "path": "assets/roles/illustrations/cn-1081.webp",
-      "sha256": "033844c82aa29d6a10a1384552b781a25d3435a7887de133f33a46ff910fd97e"
+      "sha256": "6103b7a0790c7ad3e50d5e08a03ab790b788aa4747659db4ccf04ccd8c5edd37"
     },
     {
       "path": "assets/roles/displays/cn-1081.webp",
-      "sha256": "5d23deebc6a24b53478335b0a8d0ccb439d2fe29ad7a64b35fb5ca681d1024a2"
+      "sha256": "8d777aff4f989c0585839d9cc63cc896489d8c4236f02509b036da27e69807ab"
     },
     {
       "path": "assets/roles/heads/1081.png",
@@ -108,11 +108,11 @@
     },
     {
       "path": "assets/roles/illustrations/cn-1080.webp",
-      "sha256": "7a545ee7bb89aafa103cf580d61d7961ce5209b159fbf6fd1f37c879db89c14d"
+      "sha256": "921730e7faa65118c2a164f97c699fa99ad65b83ad4f65ec07766cc2edcb54e6"
     },
     {
       "path": "assets/roles/displays/cn-1080.webp",
-      "sha256": "b9b0e3d6369a4fcdac32765ba9903c111fafa7f04bc6e63d4ac3736e118fc025"
+      "sha256": "526a795ff5b5ef2a2dfa8c1c8e00679049548a1f62aabb92f805cb806175b83c"
     },
     {
       "path": "assets/roles/heads/1080.png",
@@ -120,11 +120,11 @@
     },
     {
       "path": "assets/roles/illustrations/cn-1079.webp",
-      "sha256": "7c8b60189ed4399178203845ce7f913a2ce2ee51bfccf0047d63b728429c13a3"
+      "sha256": "fcf0d286bd7e3c1603aed20d076c50c8c38ec35702d6b5e4a79cf884c78abb8f"
     },
     {
       "path": "assets/roles/displays/cn-1079.webp",
-      "sha256": "daaf330e29a3cc9263bc05c051994653f046b4ba81eac0c3439d5270abb9322a"
+      "sha256": "e93222fae21a9cdde03c952fbcc4210efd857eb266f47419b3f273fbce576f9d"
     },
     {
       "path": "assets/roles/heads/1079.png",
@@ -132,11 +132,11 @@
     },
     {
       "path": "assets/roles/illustrations/cn-1078.webp",
-      "sha256": "ce360df94eaa0245d1acef621c0b5df139f1492577598b2fca90c8abd72156b4"
+      "sha256": "0d65c6e5547dedcfb80eec1d7eee3c2f2b5f351406f6ed70d0e024536b401587"
     },
     {
       "path": "assets/roles/displays/cn-1078.webp",
-      "sha256": "98d0e46aed8f3ecf46a7530b8bc21fa3f4f8e423874e6f1a9b99568e342cdb82"
+      "sha256": "b51f107d199f0a027145114a3a833c96c9ab12f020af899af6fabb8c01dc94cc"
     },
     {
       "path": "assets/roles/heads/1078.png",
@@ -144,11 +144,11 @@
     },
     {
       "path": "assets/roles/illustrations/cn-1063.webp",
-      "sha256": "c63ebb4f10bcc6630e0ef15396b001cbe003f40d29eedf2b2fc5bfec99d6851c"
+      "sha256": "de81f47cef66df7a7da1092e893b3edfff52fdc0c0a98c6c22fe6b49d010af5a"
     },
     {
       "path": "assets/roles/displays/cn-1063.webp",
-      "sha256": "8f467c34fd32aaa77bd8673f9af5eb474cb5537c54097d964baf5c85653c5388"
+      "sha256": "cb79736494392456817ba90c4d4aed6ad39c9e95ab0e0fe953aa276f3603c70c"
     },
     {
       "path": "assets/roles/heads/1063.png",
@@ -156,11 +156,11 @@
     },
     {
       "path": "assets/roles/illustrations/000.webp",
-      "sha256": "e0abbe7d7473f8ba3f82a34e1672b95bb7e0af91d65e1f5797dfd8363e063203"
+      "sha256": "ddddfa131512d22d138a44326eeb37f52f48b169849e2a062ce80b577617fc5b"
     },
     {
       "path": "assets/roles/displays/000.webp",
-      "sha256": "fe03e867bf050ef93508a4eb0484c71f914d303162a5bc49c5f6453ba6cae3f7"
+      "sha256": "3d6b6ef2000055b2b09d66c3b649725ea559a37cef79be618e7b9f2f3055aa57"
     },
     {
       "path": "assets/roles/heads/1039.png",
@@ -168,11 +168,11 @@
     },
     {
       "path": "assets/roles/illustrations/001.webp",
-      "sha256": "6700806010c9a33783a6b97372a26e05c10830bc1e7fd04fe6b0b99dac4c125d"
+      "sha256": "0e35da9536b49456fef08390b867569cc974e6ef80e24c8a3c8b69a6a5c20f7f"
     },
     {
       "path": "assets/roles/displays/001.webp",
-      "sha256": "662710fc2c54e664135f0ed51e7183790962f3534bf376401b45a5f447379107"
+      "sha256": "7e308aeb79a2190f61a9b4281e29cdceb49358a07659861f1370b41d7a525f0e"
     },
     {
       "path": "assets/roles/heads/1037.png",
@@ -180,11 +180,11 @@
     },
     {
       "path": "assets/roles/illustrations/002.webp",
-      "sha256": "45cec877b0b373603eeada00a5aac92964e37d4a5290244d65ea00a8eef68141"
+      "sha256": "862e439e2747cd82b2d55a757e391ca40828118aa0c2794e0da048d018139e25"
     },
     {
       "path": "assets/roles/displays/002.webp",
-      "sha256": "10da3d0dab287d87e6e55fee32b72013db429af2a0d7f8670f2343a51d322765"
+      "sha256": "e9cb5431d8b235952827948daac4b16284ae9ef4464993da653de8a78e6342c8"
     },
     {
       "path": "assets/roles/heads/1041.png",
@@ -192,11 +192,11 @@
     },
     {
       "path": "assets/roles/illustrations/003.webp",
-      "sha256": "a98f01e51c8e11ecd1b967c97305824b58d7f6950ad6550d2c8bf15ab656dabc"
+      "sha256": "b13f153a989fb47a47b6630bbfd092df19da13c4a3c9bc6a98edda3192ae6ed7"
     },
     {
       "path": "assets/roles/displays/003.webp",
-      "sha256": "c48e06d50523eae99f656d64fed4fbe043b220d6160a57f4c830c06d55e71d9b"
+      "sha256": "1565fd66f780f9a77137f107c88eb7ee350f73f895f7ac4ec79aaac6e1818660"
     },
     {
       "path": "assets/roles/heads/1017.png",
@@ -204,11 +204,11 @@
     },
     {
       "path": "assets/roles/illustrations/004.webp",
-      "sha256": "7eee65cdd1739b5e79391b66d9c1831a5bf03f328f6eb096d015bba3acbb8e84"
+      "sha256": "4c7d73a7e9d680b763e5c3506aed372b5c22c167c4b53dd5e200211ae9795b77"
     },
     {
       "path": "assets/roles/displays/004.webp",
-      "sha256": "855206038f4512a946d45f4af2dec010bc7c9f096df10cee5c343672ef453e4a"
+      "sha256": "a1b198ecd4dde276d41b1dac5cbb31bbc29e6f88041f1039ee63c0ee97405afa"
     },
     {
       "path": "assets/roles/heads/1008.png",
@@ -216,11 +216,11 @@
     },
     {
       "path": "assets/roles/illustrations/005.webp",
-      "sha256": "b3244216fb9083ab1e04bc2bcbbe445575347bc9d4543850b6651005b62d26b3"
+      "sha256": "f88d7d36368dc03d2d0f28db576f3d93530c8c2f84bffa3e8b81b8252efbd76a"
     },
     {
       "path": "assets/roles/displays/005.webp",
-      "sha256": "f1ca8714af8b49d6aceea7f01a611463eebc540feb84274b0471374f9838ab33"
+      "sha256": "b71f3273550dfdddfaf55495085f456b68470ea18ba0b47ef03e5971c632fe5c"
     },
     {
       "path": "assets/roles/heads/1001.png",
@@ -228,11 +228,11 @@
     },
     {
       "path": "assets/roles/illustrations/006.webp",
-      "sha256": "8d24aa550ce75fd0f7edf22dad3423e1d85291288df5012aad6e8d1656becb04"
+      "sha256": "a3068df1fa3b851731964aad9475b28b37c728c39193c8fe7388d42ffe75a7b7"
     },
     {
       "path": "assets/roles/displays/006.webp",
-      "sha256": "59e8f39c0c5da033829cca930809a28c191476a1a0fe365d435af1322720981f"
+      "sha256": "6e74e7edba09c070f413291a0005cdc6b55f07738f9ee5a25c2b00add1898d09"
     },
     {
       "path": "assets/roles/heads/1009.png",
@@ -240,11 +240,11 @@
     },
     {
       "path": "assets/roles/illustrations/007.webp",
-      "sha256": "e861cfa576a22ef3f39ad895daeaa13adb0a6d4fe1a68e407492eb23f495e130"
+      "sha256": "6a54ad5fd2c7d10c6ed859f8e7aac0419a73c9b18f0f1fe23176568c4e43b5af"
     },
     {
       "path": "assets/roles/displays/007.webp",
-      "sha256": "425b48773eac7b8797d99dd60d426ffe8809bf133fb732fac08cd507fdc081d0"
+      "sha256": "35293358332975fa18e3b216b0bacd5f5ecf6d1534ec749fbfef71dc8770acba"
     },
     {
       "path": "assets/roles/heads/1021.png",
@@ -252,11 +252,11 @@
     },
     {
       "path": "assets/roles/illustrations/008.webp",
-      "sha256": "c44d43859df785d2975b6e02403bc912fc9dd6ff8c74e83694c14cdf46b3ee44"
+      "sha256": "989999e3d516586b3d1fa9cdd26afbcd2754cec1af515925fc9da5dfc0d26e41"
     },
     {
       "path": "assets/roles/displays/008.webp",
-      "sha256": "db192f9222e64f554bfd4c70f698a2f53fa597bfdf1531f02ecd43c97cb00fb0"
+      "sha256": "554048bf8500d3fdb65a37b5c1204cda622e7f00e5183076a3c65246febdab9f"
     },
     {
       "path": "assets/roles/heads/1015.png",
@@ -264,11 +264,11 @@
     },
     {
       "path": "assets/roles/illustrations/009.webp",
-      "sha256": "486a8b04a9a38419b23797391b99d2660a7f0045dd1d765b5d0af5ec7537b1b8"
+      "sha256": "0e56e6ab5c2aaa03c2b7d6a86037408e3441892e651ef1a3e17d202ef53fb719"
     },
     {
       "path": "assets/roles/displays/009.webp",
-      "sha256": "c16ccb1ea0776af02ce7ceb412fbd5f81f3a780b90b1c8747ac2e017644fcd37"
+      "sha256": "ae73f8b9424ce38bf03767b8541f4fdc69c9b7a2bf051e28c3132ba5416a1124"
     },
     {
       "path": "assets/roles/heads/1025.png",
@@ -276,11 +276,11 @@
     },
     {
       "path": "assets/roles/illustrations/010.webp",
-      "sha256": "5651b03d4ded148ce70650db2dc1f7197da2bfe5437f3b05e2dd17b85dd37310"
+      "sha256": "e5e7f7a4bd833ab9a768f062b293f73e14f7fff749d3566760fb56f9737d23a0"
     },
     {
       "path": "assets/roles/displays/010.webp",
-      "sha256": "9b63b7b616ecaa7c34b22c1758b88e0508f40c59143321bf8da7b8473c419465"
+      "sha256": "a00ac4f129c60b69be7ccb1f3264d0890ef5d6bb0c7acacfd3813b8b0ca90f17"
     },
     {
       "path": "assets/roles/heads/1027.png",
@@ -288,11 +288,11 @@
     },
     {
       "path": "assets/roles/illustrations/011.webp",
-      "sha256": "6abd3970c7e5c5f4b2ff2da13d866ee1d11fba2e5fb01637ef35050cba881881"
+      "sha256": "71ce1ce87763199ce5cd9f3860f477756ecffacb220b6f3aebedf6ca7d9e1c1a"
     },
     {
       "path": "assets/roles/displays/011.webp",
-      "sha256": "17d07852a88dc11f807a33e24e9ac2616a5907c8446ce6af509c4f38e1b29cdd"
+      "sha256": "d5d4c3553adf1626fb7566e11a588ebe562106d0ed298c821c4c0f4b98466529"
     },
     {
       "path": "assets/roles/heads/1029.png",
@@ -300,11 +300,11 @@
     },
     {
       "path": "assets/roles/illustrations/012.webp",
-      "sha256": "2cad87b5a43b8830b2f0a3c1ea856810f927b16524e3c2cb6c0771cd19447e34"
+      "sha256": "8cf1a700252a3048df40e6efb14d9775d36a8217a7bec8cb6b3621ec22006d14"
     },
     {
       "path": "assets/roles/displays/012.webp",
-      "sha256": "71612973180f6041ed41a828fd76c9fe386eaf2a730b86c37068e8bc962611ba"
+      "sha256": "4de3d42428d04d9a96dc1e0a173cac8d9736baf635989682b549939a48315c22"
     },
     {
       "path": "assets/roles/heads/1022.png",
@@ -312,11 +312,11 @@
     },
     {
       "path": "assets/roles/illustrations/013.webp",
-      "sha256": "287007069f892e19df72d39f7c7c4ac44ada4c5a7d636dad8986d1b8160c5f68"
+      "sha256": "9b6f874c8b65f6e8438c2d4f81084f396f510dffdf12375ccfb3818ec268c06d"
     },
     {
       "path": "assets/roles/displays/013.webp",
-      "sha256": "8feaeaf108f4180893a14093059728e952a144187de162dc0f18b3ae1c2a1f90"
+      "sha256": "c23336f4b36f12f71c4cd74955961311a6b518e864fc6294ace8e6b04e75ed3b"
     },
     {
       "path": "assets/roles/heads/1024.png",
@@ -324,11 +324,11 @@
     },
     {
       "path": "assets/roles/illustrations/014.webp",
-      "sha256": "8b6afb860c1e6f1ded0b803bffbb646327c63d7b28b567a32500d6b12019df44"
+      "sha256": "61b629688afca8af4dad8446884c66115aac4e3b49257c1c272e86b8d0c7bebb"
     },
     {
       "path": "assets/roles/displays/014.webp",
-      "sha256": "8adfee0234f6200c85e98f08bdeb54584d58ecaa323f4237c0f9d237e82cef35"
+      "sha256": "2865d905a0bfa25c519462e7d2996ea2cada3687ba517f3b1d2f3ef5c83b1d98"
     },
     {
       "path": "assets/roles/heads/1026.png",
@@ -336,11 +336,11 @@
     },
     {
       "path": "assets/roles/illustrations/015.webp",
-      "sha256": "dffd1237919234cc3301c01b4652379e711d6de5c213365b2437fdfb9f5a7070"
+      "sha256": "1f17425b0e8672be20bf257d512c8611f94d2f26208081643b07805fe0d7c92c"
     },
     {
       "path": "assets/roles/displays/015.webp",
-      "sha256": "871509634c275e90255e35bafcd22d5f8dbdebbda4132af970a518d971fd1966"
+      "sha256": "85366c1702318d2b822ad065bd743332c139bb460d9f48d6b6413486aded68c0"
     },
     {
       "path": "assets/roles/heads/1033.png",
@@ -348,11 +348,11 @@
     },
     {
       "path": "assets/roles/illustrations/016.webp",
-      "sha256": "a932e2f1d88a5e812dc905c42684ab10e209f3f97145e860b331131757b00007"
+      "sha256": "1861e4a418cd9b6a4acadf6cf77adbb0834ba6548b4ab10977203cdf18117e3d"
     },
     {
       "path": "assets/roles/displays/016.webp",
-      "sha256": "67e5c7b6810b8896f729660b6c80dda23ee7f10557ef872a060899bd57f60787"
+      "sha256": "985cc0c87550042168439b0922ec2f9998667dc6c629bd364e5e2df6a3cb5ca7"
     },
     {
       "path": "assets/roles/heads/1038.png",
@@ -360,11 +360,11 @@
     },
     {
       "path": "assets/roles/illustrations/017.webp",
-      "sha256": "c015e06329c4006c99a47e0124cf4fee44fd8621e9787603bb24276af3a9c0df"
+      "sha256": "65619a2b0e4a5c4810ffc329285b05cc5d452b03ba0dcc8d541dbb886342ec24"
     },
     {
       "path": "assets/roles/displays/017.webp",
-      "sha256": "0a465f7a809e5179feb14549f8abbbc5b61a30fd643b9a3d4d5f3aaf0809b9db"
+      "sha256": "811bafe010e9a9f7adc3012fd932fe30697f47310eec6e19902e0c72f00baf28"
     },
     {
       "path": "assets/roles/heads/1034.png",
@@ -372,11 +372,11 @@
     },
     {
       "path": "assets/roles/illustrations/018.webp",
-      "sha256": "5484e07ea16a9fb4543f60f144dfd8c434697e718660f6bea2092479b7ea33f5"
+      "sha256": "9ba7e79c336846b670ec5aacdb686d7a93ceb0b72a52b8788d8e15f2dd80ee91"
     },
     {
       "path": "assets/roles/displays/018.webp",
-      "sha256": "1b8dd24fa92a3fe0f8b94d48485a17e56935c5ee08948a450ddaae350095a60f"
+      "sha256": "88bef98da4ef7029eb17c72404cca70b1cebedd082f515a02e8a6b6f5d9a233b"
     },
     {
       "path": "assets/roles/heads/1040.png",
@@ -384,11 +384,11 @@
     },
     {
       "path": "assets/roles/illustrations/019.webp",
-      "sha256": "def5abcc2b220a5920f64136d7ff6f35bf8d4b0d2a8c1dd38616c1332976c00c"
+      "sha256": "1ea2aa93930d92b93341208c0540671dcf6eb3b128ff43c15b77ee6144e0345b"
     },
     {
       "path": "assets/roles/displays/019.webp",
-      "sha256": "1148e84be6b4ec42d2aadd1329b0efffe17f385a4affb13acec04f5d6857f651"
+      "sha256": "72343ae55eb446e856406d6966837b7c917d61f643bf055d43f8ee5fc0cb3337"
     },
     {
       "path": "assets/roles/heads/1032.png",
@@ -396,11 +396,11 @@
     },
     {
       "path": "assets/roles/illustrations/020.webp",
-      "sha256": "58d7fda7e1195000bd5452d6823f17547dea22b34c2e21632a1bbc2fa1e7e7d2"
+      "sha256": "2107033d303af16d9ac5b3eab444e282ce8990bb612aaf49254b1052d0b9eefe"
     },
     {
       "path": "assets/roles/displays/020.webp",
-      "sha256": "e6e9f5f37875d52b333fa7020f8a89360a54f70b3d87d020d16c2185e9e9b458"
+      "sha256": "98583d1b440dfb03b54561ec8c85753bfc1d6725373beaa6d7486468c16a49a6"
     },
     {
       "path": "assets/roles/heads/1023.png",
@@ -408,11 +408,11 @@
     },
     {
       "path": "assets/roles/illustrations/021.webp",
-      "sha256": "262f83f07c5b33299bad6fccab5facfb5b47ed892c51717beeefc27b777687bb"
+      "sha256": "5e3dc84a2fd116fedd01f687d204e49e6e7f85aacb6538d990d183354fdd154f"
     },
     {
       "path": "assets/roles/displays/021.webp",
-      "sha256": "e0f907768c22da81cfb3222c33000fa9947cb5b11de039e90943c2d8c3e5b002"
+      "sha256": "5fe42734fff6f01930e29d7c777973726fc0f6444f76183373474c05d62af392"
     },
     {
       "path": "assets/roles/heads/1036.png",
@@ -420,11 +420,11 @@
     },
     {
       "path": "assets/roles/illustrations/022.webp",
-      "sha256": "5a9a2abcb795ab0ee9aad0c1581f97bcaaf7416cfb28bc66c53c2c1a9f26cf4f"
+      "sha256": "0f8d8f90c77cb4cd02680d355deac55dff4a17981db73b4e78edc5d14685c765"
     },
     {
       "path": "assets/roles/displays/022.webp",
-      "sha256": "019500e8c45c8b50f136832214ab47a2802175baedea6da38a9eb3ddede38b43"
+      "sha256": "620910b0c10f266ef6ff95611872fe3c228e9c079e7cc2c1346115fc51972725"
     },
     {
       "path": "assets/roles/heads/1028.png",
@@ -432,11 +432,11 @@
     },
     {
       "path": "assets/roles/illustrations/023.webp",
-      "sha256": "3349cf07cd442e83f41aaa7f9680f04858b6cadb7474b9d79407a381df9ed7de"
+      "sha256": "8337b509d619fb31a45c7962fe558a85165d5de1ac1e9a6c5bb828a970907127"
     },
     {
       "path": "assets/roles/displays/023.webp",
-      "sha256": "2117c98d8ded83b0182aa1f84f9546d3ccf295e28b12cc07d8491f8cc9127dd7"
+      "sha256": "875798445f8da7c2929dbd81fe8d7a7e8ea0ad11a297197bf818023d2c6a5168"
     },
     {
       "path": "assets/roles/heads/1052.png",
@@ -444,11 +444,11 @@
     },
     {
       "path": "assets/roles/illustrations/024.webp",
-      "sha256": "60a56d529387286de324ffc13b7fb1de0828df2b66a9f37f1f1b450c1c0c7571"
+      "sha256": "4afb313930068842d77c48c0170414cb9a047b4de236a9037f839acbc6330e29"
     },
     {
       "path": "assets/roles/displays/024.webp",
-      "sha256": "4576127bcd09d954db19fd2933d7020616f629c2d124d74f5598708a21939fe8"
+      "sha256": "4d5ba04d6c80ee06eadf53d7494c2929d58bd7027357e58b5c4ae52654d8ccb9"
     },
     {
       "path": "assets/roles/heads/1051.png",
@@ -456,11 +456,11 @@
     },
     {
       "path": "assets/roles/illustrations/025.webp",
-      "sha256": "a84015ea5e07a3b9e64d19a8437d4022bcb8f94852a7065458bef3dca0612750"
+      "sha256": "fcfaaaaf26a263582161d388954e331d44e6c64f6442d60c23a474a73051abdd"
     },
     {
       "path": "assets/roles/displays/025.webp",
-      "sha256": "faef00325826ad5a9f8cb30f952f70cb777e5efa4dd656298e7a9e597b6bbdae"
+      "sha256": "0704a0475c5f4463041294848e6a653dffb4569f51ef476e696c67bd05cb42bf"
     },
     {
       "path": "assets/roles/heads/1044.png",
@@ -468,11 +468,11 @@
     },
     {
       "path": "assets/roles/illustrations/026.webp",
-      "sha256": "b1093b137c100eddffbb6666cee343ad9fa8a5b681c96f6fb35a6ecc0a7f98d8"
+      "sha256": "b9d49d866a84d49568600c828b9e4e119b74f93ffb1428d9de14a48be3657df8"
     },
     {
       "path": "assets/roles/displays/026.webp",
-      "sha256": "35eeac584d2dff3b4acd84d131bbeab92e2ef67f21db44c2e9fea8613cd5739a"
+      "sha256": "259b7a469f8878e8a8783426d979db3808759cb14d5af0a077fa8457fa176e4e"
     },
     {
       "path": "assets/roles/heads/1054.png",
@@ -480,11 +480,11 @@
     },
     {
       "path": "assets/roles/illustrations/027.webp",
-      "sha256": "85ae51f0172aff05afc61e32bd74ae0c7a71d75c8cc1fc2a34663dbece45cfd2"
+      "sha256": "f6515a261d9d71a4267528e9b7828f5d7ec16d43800eadf59f9f37b857ca6d23"
     },
     {
       "path": "assets/roles/displays/027.webp",
-      "sha256": "6f92aec52773a214435e17c65e061fd7f0c4d539903a756581cfc7e381f557a1"
+      "sha256": "066943e1ca8dd9537a10f2fe49db369f787ff57a23f6b267e5e78707bbef613a"
     },
     {
       "path": "assets/roles/heads/1050.png",
@@ -492,11 +492,11 @@
     },
     {
       "path": "assets/roles/illustrations/028.webp",
-      "sha256": "dffbd2e94defb3362fd4054e0a89a86ea94f22faeff5bf664f611527a8c65fad"
+      "sha256": "52f16acca62a60ca6dd0501eabaf1743a01fa4497ad32e34d5d1874df8b02fc0"
     },
     {
       "path": "assets/roles/displays/028.webp",
-      "sha256": "c67cb4bcdaf7ceb7a1b185f606b38b1e3109b0c3720f131923b98e4f78624528"
+      "sha256": "7abdd90c300063efe87f251bae12ebf57dc532a7ee1736890fcdc9094033e81e"
     },
     {
       "path": "assets/roles/heads/1047.png",
@@ -504,11 +504,11 @@
     },
     {
       "path": "assets/roles/illustrations/029.webp",
-      "sha256": "c9e13c928c078276b52b2e5972c060065116eea73306611b585d18c19996aef3"
+      "sha256": "cf72150a11cb3d0060dfe0d4337933db3d021e456b680b70f1f62c8d33ae256d"
     },
     {
       "path": "assets/roles/displays/029.webp",
-      "sha256": "d7eda505c3771456a577520d3049820f74eff984b09a11bc053e61a8b4d9a2dc"
+      "sha256": "b46bd1eddc81e66debec011bf2a016677566d3c3d7896d3d79464582ba827ffb"
     },
     {
       "path": "assets/roles/heads/1053.png",
@@ -516,11 +516,11 @@
     },
     {
       "path": "assets/roles/illustrations/030.webp",
-      "sha256": "611f1f0b428e87e6dcd0bab83affcdd6aa1ff327676affa58f805f1c62073957"
+      "sha256": "2d9d819fb05cfe35784f814d8e4d31d4186d5e2ece4438d15a8c22260fa7516d"
     },
     {
       "path": "assets/roles/displays/030.webp",
-      "sha256": "8fc969aaa504f0e3f15bc041564f6f94683e7c40a30a81f1a2ed330e61840a66"
+      "sha256": "9441107abf707f87562d41cd88b199bb19cabf7aa8ee06cfa5bd8696693b17e1"
     },
     {
       "path": "assets/roles/heads/1043.png",
@@ -528,11 +528,11 @@
     },
     {
       "path": "assets/roles/illustrations/031.webp",
-      "sha256": "566544b6be6936a168d678d43f0f0e22d4277faa84a05e70f23adf55a740f864"
+      "sha256": "a3d1ff81e9371fee6ae69c7918addea6dafe900cf3badadb68ad5044a4d7a313"
     },
     {
       "path": "assets/roles/displays/031.webp",
-      "sha256": "1b88d53ee9eb14997675f9c7ce220fa1d5f732117e872a0bc2fb1a09a4b36769"
+      "sha256": "8040b0875d1e3e1b05b32e2e42e72b7119c9c2b2861f1ccb94b78c47488c6cf5"
     },
     {
       "path": "assets/roles/heads/1048.png",
@@ -540,11 +540,11 @@
     },
     {
       "path": "assets/roles/illustrations/032.webp",
-      "sha256": "7b5a0773fd465952a6d817bd2043b9679b14c074ee18a24dc8cafac0f09399bb"
+      "sha256": "07d063f001c86dee7dd722b52a69be00a68777a2f327535c386514b97dd5bc05"
     },
     {
       "path": "assets/roles/displays/032.webp",
-      "sha256": "68001a244d416d1e8facccbe6f700f570ef1753c3a5cc6beda3aa5f5e51546ea"
+      "sha256": "f8967b073690c01d94893d02f54327059e2a7c571a149a315df36a49075f59e9"
     },
     {
       "path": "assets/roles/heads/1055.png",
@@ -552,11 +552,11 @@
     },
     {
       "path": "assets/roles/illustrations/033.webp",
-      "sha256": "85b850e5088f1afe2cf7ccfd44cb2197ab6d5c39f383496e0a929869439765ad"
+      "sha256": "3dd36134a14cb941d4933b75f1c1f52d7b51fa9ddd7ee2c46e325a56dc2cb834"
     },
     {
       "path": "assets/roles/displays/033.webp",
-      "sha256": "25d40e7b68c16768a99b074cc89bf54b187da96b9c113c21d94ba69a6be2ff64"
+      "sha256": "024e57f008d8326a9a76ca1ba543cc0205341d4663ade97fc55103a0517df167"
     },
     {
       "path": "assets/roles/heads/1042.png",
@@ -564,11 +564,11 @@
     },
     {
       "path": "assets/roles/illustrations/034.webp",
-      "sha256": "79fbfe29e99c9547491781d7c9e2d404dd074720922d885a8ec2bd671cd88926"
+      "sha256": "47e47d82d35a221917c926742dfabc69aa3afd77f13302f186910005bce97783"
     },
     {
       "path": "assets/roles/displays/034.webp",
-      "sha256": "9307a2e0c567d146234e0fe4211f058de9c976344ad4c9c2d9b7a2590071e8a5"
+      "sha256": "7bda2f03680165af280c8965558a4172ac764dc3d5ebbef3b7c15ad1b17d985c"
     },
     {
       "path": "assets/roles/heads/1045.png",
@@ -576,11 +576,11 @@
     },
     {
       "path": "assets/roles/illustrations/035.webp",
-      "sha256": "d59ed34b1ee9f5eb08861d6795b6bafee26b141d9072316fc50eaf2147c860e8"
+      "sha256": "363081b8181754803ab370bce3f54df5f5a32061ce441c880d4a76dd9b5019f8"
     },
     {
       "path": "assets/roles/displays/035.webp",
-      "sha256": "16816816cc46bc549f061e7c8791e6f72b59b2b4e3c1c16c21c3841cf8a48bef"
+      "sha256": "952437adacfea16191da50ec08a1fb47a18817a0d0374360008b2da5b867884e"
     },
     {
       "path": "assets/roles/heads/1035.png",
@@ -588,11 +588,11 @@
     },
     {
       "path": "assets/roles/illustrations/036.webp",
-      "sha256": "c9f87b627672d81cd246ddc26b65ff07c196d1372d95e8920c921ad115cf352b"
+      "sha256": "00a4c7e01024c3a819246f93f9ac4773e711c177d8d229fc47668b049a05c394"
     },
     {
       "path": "assets/roles/displays/036.webp",
-      "sha256": "d69acf4e1f11c38cd19e9b8af47d9f17ac9c25252bf0da08636de10564fbdbef"
+      "sha256": "08a0ea85639e57843dcfbc9c746c06d94ce9e6136eed6d43dce761eb80620ba3"
     },
     {
       "path": "assets/roles/heads/1064.png",
@@ -600,11 +600,11 @@
     },
     {
       "path": "assets/roles/illustrations/037.webp",
-      "sha256": "6b1a7af9a1e02238d6e4b62378d85c453c26c3ed83535f333b403d6b33122671"
+      "sha256": "16db1e558bda51dce72325344ff1aefc38ae4202392da0fc076d5fe9eb3433f8"
     },
     {
       "path": "assets/roles/displays/037.webp",
-      "sha256": "23daec556eec9dbe41bc3d93dc68e2ba84a8fa43d21ca9e51e12f832bbe7c4c7"
+      "sha256": "815316b24fac911da0916437ec7c71749c2090eae4aa0ba2f238212726651555"
     },
     {
       "path": "assets/roles/heads/1059.png",
@@ -612,11 +612,11 @@
     },
     {
       "path": "assets/roles/illustrations/038.webp",
-      "sha256": "5bc5bc21502df3f11cdfbc017b7983cdaff820b3a7af7f4b1d00e4a465df2d6c"
+      "sha256": "30d623fd1862311b939b6301aabd6c4f4b454c0e4d46c66dcfb0ba3f1ea03bb1"
     },
     {
       "path": "assets/roles/displays/038.webp",
-      "sha256": "dbc1673111c8f69ad67e10eb4531bda86dd71f83722423f4941ea754fab40f31"
+      "sha256": "549b1666e863ed6a5608a815283f7f4d3853b61a559aeb32b1ec38eac1caf0fe"
     },
     {
       "path": "assets/roles/heads/1056.png",
@@ -624,11 +624,11 @@
     },
     {
       "path": "assets/roles/illustrations/039.webp",
-      "sha256": "37369687ad1989c540b58dff5c41891bbd8b556b0b988379ac81d71e7836b433"
+      "sha256": "3903ec09e13b8a7f3b444a3d2c5cfadd40736e48a348e9a4aac215ffecb94355"
     },
     {
       "path": "assets/roles/displays/039.webp",
-      "sha256": "653978a1c7e5957d5310a243fd024119adac83668160553661d43c05cf5a6a55"
+      "sha256": "cba3585a745c9f6140ab28d3c34d2ad6fb9f6c78daf8fc0f9d28b5c926ef6f6b"
     },
     {
       "path": "assets/roles/heads/1013.png",
@@ -636,11 +636,11 @@
     },
     {
       "path": "assets/roles/illustrations/040.webp",
-      "sha256": "5530dc3db88b0b26ff7c60d9c7e23465d03286b3ad5758033772b34703e6cbe7"
+      "sha256": "c2cf31da1486c84a00ff91dc585419256b25f8ee67f1fe6bffdfb731d42d517e"
     },
     {
       "path": "assets/roles/displays/040.webp",
-      "sha256": "516286bc05fb264047b6e4cd1893981426e633dd308063c2574cf7ddec4b0f33"
+      "sha256": "fe52a4cbc26720beec6e6908918d258ef727abab386abc1d4053284c0af2d803"
     },
     {
       "path": "assets/roles/heads/1057.png",
@@ -648,11 +648,11 @@
     },
     {
       "path": "assets/roles/illustrations/041.webp",
-      "sha256": "e731231cce53648a0539a6268f028073b3cb812cc09792580bb6c31669a50d48"
+      "sha256": "9aba90edd9f7165e40c6fb0ec67970a7deae758870e6ab6e6f43e288eb01c57a"
     },
     {
       "path": "assets/roles/displays/041.webp",
-      "sha256": "5b53ae1dd942321ed0bfe35ae00be4431a31926995c298636e7392b33b8ee3a9"
+      "sha256": "43de855f7945859fac1258139fe8a314d43a35123d6c89d8ba8401800c31500e"
     },
     {
       "path": "assets/roles/heads/1062.png",
@@ -660,11 +660,11 @@
     },
     {
       "path": "assets/roles/illustrations/042.webp",
-      "sha256": "a83d01550efb4047ed20b34c78ca85fb8cd86a17e14de8ffd913b1d70e33425e"
+      "sha256": "fd21646981568ba76f27bdd09ff02953a802c26dc3992b6b49c0b03f8aefeb1e"
     },
     {
       "path": "assets/roles/displays/042.webp",
-      "sha256": "f66e62165dda124f7aaa2e77a664f68227ce5743ba4c6afe1122e16f78be8f20"
+      "sha256": "8e0bfbf29d1928e5de22c8a3b840fddd16979733d1d34e21ed57b815db703519"
     },
     {
       "path": "assets/roles/heads/1068.png",
@@ -672,11 +672,11 @@
     },
     {
       "path": "assets/roles/illustrations/043.webp",
-      "sha256": "0eb3c910b3f66bd3046a9028ba56274a3c7ded41ec3661e0a0a5c6d6090d5339"
+      "sha256": "c99be158ac74b214571ff285e5900cb3bc3275bf95851ed761c6ba30e0286b2b"
     },
     {
       "path": "assets/roles/displays/043.webp",
-      "sha256": "87e3fb18c32facaca3c4dd904c861b5ef2cc15bf6411222b943d8cba0f374669"
+      "sha256": "ec5b60937a5c5186dc6065502b9961e53ab23c57946c1b807f90fb4c0b0727fa"
     },
     {
       "path": "assets/roles/heads/1065.png",
@@ -684,11 +684,11 @@
     },
     {
       "path": "assets/roles/illustrations/044.webp",
-      "sha256": "0f889aee0575c51fff3436b1b9bb075cd71369003b03bbc35ae4e7ee6d3026d4"
+      "sha256": "7051947faae56258600a326b307102ad6a2b562ab840fa34f74ace5e731a062a"
     },
     {
       "path": "assets/roles/displays/044.webp",
-      "sha256": "cf5c60c30b391ed49fe0177fe2ae44691a38ec68395591e17737c544a33adb21"
+      "sha256": "e9cde9415db1de7d85df2e37fd4587ef0599516f22f3567c3e2f35a094a157ee"
     },
     {
       "path": "assets/roles/heads/1061.png",
@@ -696,11 +696,11 @@
     },
     {
       "path": "assets/roles/illustrations/045.webp",
-      "sha256": "d3451c7e415f3b812e419763d977ea169bbe6bbd98c7fc68b8807792ffe8bf63"
+      "sha256": "dd49ec5b4bcb7b2d99bcfb59a04012219f3d92133d22a69c361dc9008ef5b2c9"
     },
     {
       "path": "assets/roles/displays/045.webp",
-      "sha256": "551752dfd2c07f43a2235c216de8edcd062088917ed3271c48bc3dafa5419eb2"
+      "sha256": "8d0a0f555295ddf479ced8727a978e8614bd5c3f1a8f607a7f2e074e22895bff"
     },
     {
       "path": "assets/roles/heads/1066.png",
@@ -708,11 +708,11 @@
     },
     {
       "path": "assets/roles/illustrations/046.webp",
-      "sha256": "c5859b22d635c989966713dc2668396f5a99b001a0bacef20cd978dacdfc68b7"
+      "sha256": "641b67046ab4df5225b77cd3fc6535b2c0a04dfa27c7d6d0857d85057df8d491"
     },
     {
       "path": "assets/roles/displays/046.webp",
-      "sha256": "9758e05653bf9f6f3c5e7e4f607b73b8ad387584cd6de1dc1126c7464730289e"
+      "sha256": "292c5a0324dd808b9a512e5f7cec309ba5b1e7d6e624390f3c30a03b98e3503e"
     },
     {
       "path": "assets/roles/heads/1058.png",
@@ -720,11 +720,11 @@
     },
     {
       "path": "assets/roles/illustrations/047.webp",
-      "sha256": "d9e8ac169b2e13ee52a0dd85146c0b45c94bae4ca9b10f21d49059173688ff7a"
+      "sha256": "8c2c88a6a39afadbcc793d5acc01cd131ff0484a2936940e90e7d4a081c483fe"
     },
     {
       "path": "assets/roles/displays/047.webp",
-      "sha256": "ff59dbac051207e4b900153958142897d30dd2f36a34352b0a40c1f0e7d5648d"
+      "sha256": "f4bbd6fd2a85a7f638a79a30d57a1914a154f89618e910c08f4ad61f80975cc5"
     },
     {
       "path": "assets/roles/heads/1067.png",
@@ -732,11 +732,11 @@
     },
     {
       "path": "assets/roles/illustrations/048.webp",
-      "sha256": "415e2b7f0ef1c7a095838f207b1b2a467553e4fba4bd73f980e8af10920ecacf"
+      "sha256": "2b34ac4041b058ebe848fe678eb86ff810bf1bce8d3873a44290088fca1dc045"
     },
     {
       "path": "assets/roles/displays/048.webp",
-      "sha256": "d80221c67b6f46630b0ef9b4c610649e05e02df98a05b3c3865551b52ea978e1"
+      "sha256": "c6ab8ea90bfcce42446419bae5959c06c9014199fed2fede4a51658d5ff48440"
     },
     {
       "path": "assets/roles/heads/1060.png",
@@ -744,11 +744,11 @@
     },
     {
       "path": "assets/roles/illustrations/049.webp",
-      "sha256": "76654fc7f950edb264843967a0405f6b7125b7620550457015c43bb2c5b78d93"
+      "sha256": "99d372eb21c0070401aa1058aa82f0f01bce12d729cdbf8a42fd7e47b6e8d5cd"
     },
     {
       "path": "assets/roles/displays/049.webp",
-      "sha256": "43e5be1c633c499d386e2f8e1aa9034df6958a4611fb4c1105b83c67ab7ebb2f"
+      "sha256": "d3c2cd389b697a6157a94b4a6019934195ab0c9d7a5c0500c4fbb5a16c4982c2"
     },
     {
       "path": "assets/roles/heads/1071.png",
@@ -756,11 +756,11 @@
     },
     {
       "path": "assets/roles/illustrations/050.webp",
-      "sha256": "2e8e42bce860ad490ca2fad08c1b84041fe5b97a93da23b1e202f5c62a90692a"
+      "sha256": "f78e89cbae402316c0165511531ea0b667876e237f1c1a942016766e9ef6758f"
     },
     {
       "path": "assets/roles/displays/050.webp",
-      "sha256": "6526a2494fd51d44a1f4c7da4896cee1e2927c339fb861363b9e2243f6cd1f7b"
+      "sha256": "3984c625e20761f2b4545245492f222b264b54ba693ce0b5b85e0002b986dae4"
     },
     {
       "path": "assets/roles/heads/1069.png",
@@ -768,11 +768,11 @@
     },
     {
       "path": "assets/roles/illustrations/051.webp",
-      "sha256": "fcb5644e5a62a08ddf2376f73b496a06de05ccfd5cf5b1eb9c659f8ca1d42b84"
+      "sha256": "08624c5f3801ca40d9aad8bd78d773a23763b03076a451bcff4df92f32ffb5c2"
     },
     {
       "path": "assets/roles/displays/051.webp",
-      "sha256": "0a40f6fbba90c05b593e9a2aa908feb5fe9140e4de38684126a7095e31b6f472"
+      "sha256": "5141eab8b2f5b2d2da23619b400eb228c852eb1b5945cc098e8e740b3045c08a"
     },
     {
       "path": "assets/roles/heads/1049.png",
@@ -780,11 +780,11 @@
     },
     {
       "path": "assets/roles/illustrations/052.webp",
-      "sha256": "dde40fe7563a94010132ce6650af52061e53179dd18700210b5fbc9b25d2e2f3"
+      "sha256": "c92eb64f91d413b07b16db6568d06942e3679b02121acc62146306c921283537"
     },
     {
       "path": "assets/roles/displays/052.webp",
-      "sha256": "7cc9b6670ea7a213c5510dc79161fa5efdd16e9364bf9da7115dff679bc0c719"
+      "sha256": "93dbd785b71190e23111f90b7d51e8f802482f020582150a62980d3948ed6c8c"
     },
     {
       "path": "assets/roles/heads/1072.png",
@@ -792,11 +792,11 @@
     },
     {
       "path": "assets/roles/illustrations/053.webp",
-      "sha256": "a664b4bc4a68979bab543b2a5f22848fec7c50553445bbe669642f4e0168bc41"
+      "sha256": "b6ad6771ee6b71bb1cb38019ce19ec279c71b1dd744e20f4cf1d839bcf384043"
     },
     {
       "path": "assets/roles/displays/053.webp",
-      "sha256": "89322bbe09a9eec3ab2f6d8f5f73528d07bca0d6c2b0119aaffc4e0c09423a89"
+      "sha256": "5ab2ed47ffee33180e4386b29ec569333b45d6b04f6adb47048b8c8b00c1a96f"
     },
     {
       "path": "assets/roles/heads/1070.png",
@@ -804,11 +804,11 @@
     },
     {
       "path": "assets/roles/illustrations/054.webp",
-      "sha256": "b00efc653e2c9e36c3ac856820f8ae9674d0300a353975395392740e1284a74e"
+      "sha256": "7ff6f5ad5c9d5effdf22e08127447c6069e601b457fff98d59dfd190902207b8"
     },
     {
       "path": "assets/roles/displays/054.webp",
-      "sha256": "f39ade7681e73eb0a0e73ef9299577b2ebfdce8f7367e557552a7fda7e482f6d"
+      "sha256": "b5ada8ebccdb04f7ffa9e30c015bcf370ca2b64fbaf03c6ba8d17c64916ef36a"
     },
     {
       "path": "assets/roles/heads/1073.png",
@@ -816,11 +816,11 @@
     },
     {
       "path": "assets/roles/illustrations/055.webp",
-      "sha256": "62caed5c1643adca9335f76cdc1250265b3a9f4f3c8e011db8f10b86246ac96a"
+      "sha256": "584283d2013a6ddeae83c179b5f3e061f82404f2d48bef2db96504a76e243ab0"
     },
     {
       "path": "assets/roles/displays/055.webp",
-      "sha256": "35fbffbdc0ff7f4cd8ad205802a79d691c7093627526a8559d5fd75e8e0197e6"
+      "sha256": "291dd8bd466eea8e42c1e6cd9d4ce44d29b5832957cd4b955e9f61ab0cb726e8"
     },
     {
       "path": "assets/roles/heads/1074.png",
@@ -828,11 +828,11 @@
     },
     {
       "path": "assets/roles/illustrations/056.webp",
-      "sha256": "55de73300ad4ae87064f6a550ab0193b625c3aaa566f1b2d6868dd92d9c3efb0"
+      "sha256": "ec44b1ff1ac407bc9c7a62696280209045dcd97e7019a9af9a1205cd67bf4e01"
     },
     {
       "path": "assets/roles/displays/056.webp",
-      "sha256": "9d580dd95b888b9011b3f31b3eafbde88675a0333b19e243db376dafecf4237f"
+      "sha256": "62ef07de2e004fe7ba030a0940e165ea7db0f50a3f0f51fbe4a0430b1e0d0b3f"
     },
     {
       "path": "assets/roles/heads/1075.png",
@@ -840,11 +840,11 @@
     },
     {
       "path": "assets/roles/illustrations/manual-mityl.webp",
-      "sha256": "4d3c65ea2e1b8362a151cea33a4b2d5a71fa92042f22928bc1b7244561868db6"
+      "sha256": "7a182c046b147e8a466dad62ebce2ad6fe54ad47a3e3f52b923bd0e36f09ee91"
     },
     {
       "path": "assets/roles/displays/manual-mityl.webp",
-      "sha256": "7ecc27a5a4f1853daddf3ad0ecd66f555982904d28bb9a394755a6ccaad34ff4"
+      "sha256": "613d6af24729633076819608a76353a51ae1fa1f3fffe72d7ee7718ec2431f29"
     },
     {
       "path": "assets/roles/heads/1077.png",
@@ -852,11 +852,11 @@
     },
     {
       "path": "assets/roles/illustrations/manual-soppo.webp",
-      "sha256": "b5047e93192a099d7b9522e2eccfee439e98a400c297cd109776f34162dcf61d"
+      "sha256": "3b1a54761a7be833bc1986ed021099aa82169bd818386b725b6e1ef0703fff84"
     },
     {
       "path": "assets/roles/displays/manual-soppo.webp",
-      "sha256": "1d3f5d75a1e296f19e0e3c891f480d54522dca618fd24ad09a30441f8ab9d3b7"
+      "sha256": "cedb396a5987d9841615b80c16976ad1606af61847d79aa3fbdf2218be013ff3"
     },
     {
       "path": "assets/roles/heads/1076.png",
@@ -1269,10 +1269,102 @@
     {
       "path": "assets/roles/squads/GFL2_Team_16LAB.png",
       "sha256": "f7767977bd262932051baad998f2982c98dfeed2b8ba837d591157f6bb4a1638"
+    },
+    {
+      "path": "assets/roles/closeups/1089.webp",
+      "sha256": "88202a5673e9186ea1b15f1a952e05d693a456d8f519014ec46676a4e9d94cb2"
+    },
+    {
+      "path": "assets/roles/closeups/1081.webp",
+      "sha256": "f1181a1f909789326279caf8051a452f52cda0bbdcdbb6f951fe7d8ee9809db6"
+    },
+    {
+      "path": "assets/roles/closeups/1039.webp",
+      "sha256": "68b74c01ca3d679bd3853f830d1c8e45aed6f3865f4e0689f4b703b6389eab02"
+    },
+    {
+      "path": "assets/roles/closeups/1037.webp",
+      "sha256": "c96cea45a91d7ccab097afbca23fbaa767be2f3cc1ccdb5b18630e56b23bb05c"
+    },
+    {
+      "path": "assets/roles/closeups/1041.webp",
+      "sha256": "a32d560959eef3b0f73eb1cecd80d125eb903c7b708486dc4aad25404dc94ecd"
+    },
+    {
+      "path": "assets/roles/closeups/1021.webp",
+      "sha256": "f2be4e4bb36d2585f947513cd0653846d678287f0968b55161cac408936e41e1"
+    },
+    {
+      "path": "assets/roles/closeups/1025.webp",
+      "sha256": "767ae1d680cfdfd290c2aa19305f5e427deb31b734f3c87e4ca0592e3e9b3066"
+    },
+    {
+      "path": "assets/roles/closeups/1027.webp",
+      "sha256": "5838966f189efb07e22de75ce4e2977dc0e0b117125f75795f7001f5db9028f4"
+    },
+    {
+      "path": "assets/roles/closeups/1029.webp",
+      "sha256": "7236d2a2224b895a3fc77af824ef305cb343b6d6e6102a602ea42434d36e89df"
+    },
+    {
+      "path": "assets/roles/closeups/1022.webp",
+      "sha256": "5f7633b1ab64988312eb9a109fab5233689edfde35c5a33deb54b7e414705d9d"
+    },
+    {
+      "path": "assets/roles/closeups/1026.webp",
+      "sha256": "15980ac39a027c064b5338daf28279b6d384fb9837abe717cd0f8564a47a6291"
+    },
+    {
+      "path": "assets/roles/closeups/1033.webp",
+      "sha256": "e51a32af66a29e1aca472bf8d32cfea608cd9a8bc996294b51c3e57eb49a0918"
+    },
+    {
+      "path": "assets/roles/closeups/1038.webp",
+      "sha256": "4cd54d6ccb580e5b4590e878bbf65eed5a9df8bee9a969a38b8a98a8f3c6be63"
+    },
+    {
+      "path": "assets/roles/closeups/1052.webp",
+      "sha256": "4deb118ee84d3f2301e4c5d89a517df778a662f7e3841d20e9092718638f781e"
+    },
+    {
+      "path": "assets/roles/closeups/1051.webp",
+      "sha256": "93bcefbcf7a4f8cbbdc247b9d76c472c3ffafce5cb23738169f6391d46877f28"
+    },
+    {
+      "path": "assets/roles/closeups/1068.webp",
+      "sha256": "31f14f243eb68eca8d08fb224a6cc3885b2740c615042dadec4171b3273f4093"
+    },
+    {
+      "path": "assets/roles/closeups/1082.webp",
+      "sha256": "8b5a321ac0b77fe8e52cfd26fa5c185f2eed8026c1bf7315b4778aa78f629867"
+    },
+    {
+      "path": "assets/roles/closeups/1083.webp",
+      "sha256": "b81f4bd2746b0c6f769ac2b8d5a997cec5a77585db450a6db5d46c18f830be8e"
+    },
+    {
+      "path": "assets/roles/closeups/1084.webp",
+      "sha256": "4ce6c801370d411f34d37d21d97a283b24a520df164b9e11057bb9cb8c7c85f0"
+    },
+    {
+      "path": "assets/roles/closeups/1085.webp",
+      "sha256": "acff438b931be742088f7e79c270a74e5270afd291f45baebf11da71acac75cb"
+    },
+    {
+      "path": "assets/roles/closeups/1088.webp",
+      "sha256": "0beb8f2da77730219bc9b3dccc43007497b1dd916c000e4751568e31043ddd0e"
+    },
+    {
+      "path": "assets/roles/displays/cn-1090.webp",
+      "sha256": "f7cdf0f4e9a5d20de4f34c7fc31cc6d8d4c4a428e68522d06c01de1de1b7c7c7"
+    },
+    {
+      "path": "assets/roles/illustrations/cn-1090.webp",
+      "sha256": "13ed5fe4f0b28fcd223c0ec6f0cb43d7990d77e841504ee57ba5f1e2492aa654"
     }
   ],
   "calendar": {
     "path": "poolCatalog.json",
-    "sha256": "e463d74836c6cbed2fbc95c572b3b379427863b4db55f48f3f672aa635fd80a4"
+    "sha256": "a7752402780a3e68d59df6567a0a4059fbe6e48d367fd4bc410540603bd117fb"
   }
 }

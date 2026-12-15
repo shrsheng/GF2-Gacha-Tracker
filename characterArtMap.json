@@ -1,6 +1,6 @@
 {
   "source": "https://gf2.pde.tw/roleinfo/?role=55",
-  "generatedAt": "2026-11-18T07:55:00.000Z",
+  "generatedAt": "2026-12-15T10:55:33.895Z",
   "catalogPreviews": {
     "莉絲貝特": {
       "path": "../assets/catalog/previews/cn-lisbeth.webp",
@@ -16,13 +16,17 @@
       "illustration": "../assets/roles/illustrations/cn-1089.webp",
       "display": "../assets/roles/displays/cn-1089.webp",
       "officialId": 1089,
-      "head": "../assets/roles/heads/1089.png"
+      "head": "../assets/roles/heads/1089.png",
+      "closeup": "../assets/roles/closeups/1089.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Kuro.webp"
     },
     "伊格蕾塔": {
       "illustration": "../assets/roles/illustrations/cn-1081.webp",
       "display": "../assets/roles/displays/cn-1081.webp",
       "officialId": 1081,
-      "head": "../assets/roles/heads/1081.png"
+      "head": "../assets/roles/heads/1081.png",
+      "closeup": "../assets/roles/closeups/1081.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Eagletta.webp"
     },
     "阿斯緹亞": {
       "illustration": "../assets/roles/illustrations/cn-1080.webp",
@@ -52,19 +56,25 @@
       "illustration": "../assets/roles/illustrations/000.webp",
       "display": "../assets/roles/displays/000.webp",
       "head": "../assets/roles/heads/1039.png",
-      "officialId": 1039
+      "officialId": 1039,
+      "closeup": "../assets/roles/closeups/1039.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Suomi.webp"
     },
     "烏爾麗德": {
       "illustration": "../assets/roles/illustrations/001.webp",
       "display": "../assets/roles/displays/001.webp",
       "head": "../assets/roles/heads/1037.png",
-      "officialId": 1037
+      "officialId": 1037,
+      "closeup": "../assets/roles/closeups/1037.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Ullrid.webp"
     },
     "洛塔": {
       "illustration": "../assets/roles/illustrations/002.webp",
       "display": "../assets/roles/displays/002.webp",
       "head": "../assets/roles/heads/1041.png",
-      "officialId": 1041
+      "officialId": 1041,
+      "closeup": "../assets/roles/closeups/1041.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Lotta.webp"
     },
     "閃電": {
       "illustration": "../assets/roles/illustrations/003.webp",
@@ -94,7 +104,9 @@
       "illustration": "../assets/roles/illustrations/007.webp",
       "display": "../assets/roles/displays/007.webp",
       "head": "../assets/roles/heads/1021.png",
-      "officialId": 1021
+      "officialId": 1021,
+      "closeup": "../assets/roles/closeups/1021.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Peritya.webp"
     },
     "維普蕾": {
       "illustration": "../assets/roles/illustrations/008.webp",
@@ -106,25 +118,33 @@
       "illustration": "../assets/roles/illustrations/009.webp",
       "display": "../assets/roles/displays/009.webp",
       "head": "../assets/roles/heads/1025.png",
-      "officialId": 1025
+      "officialId": 1025,
+      "closeup": "../assets/roles/closeups/1025.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Tololo.webp"
     },
     "瓊玖": {
       "illustration": "../assets/roles/illustrations/010.webp",
       "display": "../assets/roles/displays/010.webp",
       "head": "../assets/roles/heads/1027.png",
-      "officialId": 1027
+      "officialId": 1027,
+      "closeup": "../assets/roles/closeups/1027.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Qiongjiu.webp"
     },
     "塞布麗娜": {
       "illustration": "../assets/roles/illustrations/011.webp",
       "display": "../assets/roles/displays/011.webp",
       "head": "../assets/roles/heads/1029.png",
-      "officialId": 1029
+      "officialId": 1029,
+      "closeup": "../assets/roles/closeups/1029.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Sabrina.webp"
     },
     "夏克里": {
       "illustration": "../assets/roles/illustrations/012.webp",
       "display": "../assets/roles/displays/012.webp",
       "head": "../assets/roles/heads/1022.png",
-      "officialId": 1022
+      "officialId": 1022,
+      "closeup": "../assets/roles/closeups/1022.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Sharkry.webp"
     },
     "奇塔": {
       "illustration": "../assets/roles/illustrations/013.webp",
@@ -136,19 +156,25 @@
       "illustration": "../assets/roles/illustrations/014.webp",
       "display": "../assets/roles/displays/014.webp",
       "head": "../assets/roles/heads/1026.png",
-      "officialId": 1026
+      "officialId": 1026,
+      "closeup": "../assets/roles/closeups/1026.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Nagant.webp"
     },
     "莫辛納甘": {
       "illustration": "../assets/roles/illustrations/015.webp",
       "display": "../assets/roles/displays/015.webp",
       "head": "../assets/roles/heads/1033.png",
-      "officialId": 1033
+      "officialId": 1033,
+      "closeup": "../assets/roles/closeups/1033.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Mosin_Nagant.webp"
     },
     "莉塔拉": {
       "illustration": "../assets/roles/illustrations/016.webp",
       "display": "../assets/roles/displays/016.webp",
       "head": "../assets/roles/heads/1038.png",
-      "officialId": 1038
+      "officialId": 1038,
+      "closeup": "../assets/roles/closeups/1038.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Littara.webp"
     },
     "瑪綺朵": {
       "illustration": "../assets/roles/illustrations/017.webp",
@@ -190,13 +216,17 @@
       "illustration": "../assets/roles/illustrations/023.webp",
       "display": "../assets/roles/displays/023.webp",
       "head": "../assets/roles/heads/1052.png",
-      "officialId": 1052
+      "officialId": 1052,
+      "closeup": "../assets/roles/closeups/1052.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Klukai.webp"
     },
     "米什緹": {
       "illustration": "../assets/roles/illustrations/024.webp",
       "display": "../assets/roles/displays/024.webp",
       "head": "../assets/roles/heads/1051.png",
-      "officialId": 1051
+      "officialId": 1051,
+      "closeup": "../assets/roles/closeups/1051.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Mechty.webp"
     },
     "維克托": {
       "illustration": "../assets/roles/illustrations/025.webp",
@@ -304,7 +334,9 @@
       "illustration": "../assets/roles/illustrations/042.webp",
       "display": "../assets/roles/displays/042.webp",
       "head": "../assets/roles/heads/1068.png",
-      "officialId": 1068
+      "officialId": 1068,
+      "closeup": "../assets/roles/closeups/1068.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Sakura.webp"
     },
     "埃芙": {
       "illustration": "../assets/roles/illustrations/043.webp",
@@ -406,31 +438,46 @@
       "head": "../assets/roles/heads/1082.png",
       "display": "../assets/roles/displays/official-1082.png",
       "illustration": "../assets/roles/illustrations/official-1082.png",
-      "officialId": 1082
+      "officialId": 1082,
+      "closeup": "../assets/roles/closeups/1082.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Cecilia.webp"
     },
     "代理人": {
       "head": "../assets/roles/heads/1083.png",
       "display": "../assets/roles/displays/official-1083.png",
       "illustration": "../assets/roles/illustrations/official-1083.png",
-      "officialId": 1083
+      "officialId": 1083,
+      "closeup": "../assets/roles/closeups/1083.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Agent.webp"
     },
     "寇爾芙·鏡刻": {
       "head": "../assets/roles/heads/1084.png",
       "display": "../assets/roles/displays/official-1084.png",
       "illustration": "../assets/roles/illustrations/official-1084.png",
-      "officialId": 1084
+      "officialId": 1084,
+      "closeup": "../assets/roles/closeups/1084.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/ColphneDoppelgaenger.webp"
     },
     "針": {
       "head": "../assets/roles/heads/1085.png",
       "display": "../assets/roles/displays/official-1085.png",
       "illustration": "../assets/roles/illustrations/official-1085.png",
-      "officialId": 1085
+      "officialId": 1085,
+      "closeup": "../assets/roles/closeups/1085.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Igla.webp"
     },
     "破壞者": {
       "head": "../assets/roles/heads/1088.png",
       "display": "../assets/roles/displays/official-1088.png",
       "illustration": "../assets/roles/illustrations/official-1088.png",
-      "officialId": 1088
+      "officialId": 1088,
+      "closeup": "../assets/roles/closeups/1088.webp",
+      "closeupSource": "https://elmolibrary.com/img/art/Destroyer.webp"
+    },
+    "莉絲貝特": {
+      "officialId": 1090,
+      "display": "../assets/roles/displays/cn-1090.webp",
+      "illustration": "../assets/roles/illustrations/cn-1090.webp"
     }
   },
   "wallpapers": {
@@ -442,7 +489,8 @@
   },
   "sources": [
     "https://gf2.pde.tw/roleinfo/",
-    "https://gf2.sunborngame.com/main/roleInfo"
+    "https://gf2.sunborngame.com/main/roleInfo",
+    "https://elmolibrary.com/p/"
   ],
   "profiles": {
     "checkedOn": "2026-11-29",
@@ -1124,972 +1172,1640 @@
   },
   "presentation": {
     "../assets/roles/displays/000.webp": {
-      "inset": "inset(16.00% 15.45% 13.89% 0.63%)",
+      "inset": "inset(15.98% 15.43% 13.82% 0.59%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 162,
+        "height": 486
+      }
     },
     "../assets/roles/displays/001.webp": {
-      "inset": "inset(15.78% 19.35% 13.89% 19.47%)",
+      "inset": "inset(15.72% 19.34% 13.82% 19.43%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 169,
+        "height": 463
+      }
     },
     "../assets/roles/displays/002.webp": {
-      "inset": "inset(17.56% 18.72% 13.56% 17.71%)",
+      "inset": "inset(17.53% 18.75% 13.47% 17.68%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 185,
+        "height": 475
+      }
     },
     "../assets/roles/displays/003.webp": {
-      "inset": "inset(19.89% 21.36% 13.11% 16.08%)",
+      "inset": "inset(19.86% 21.39% 13.04% 16.02%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 547,
+        "top": 220,
+        "height": 428
+      }
     },
     "../assets/roles/displays/004.webp": {
-      "inset": "inset(16.22% 8.04% 13.78% 8.79%)",
+      "inset": "inset(16.15% 8.01% 13.73% 8.69%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 547,
+        "top": 185,
+        "height": 435
+      }
     },
     "../assets/roles/displays/005.webp": {
-      "inset": "inset(15.78% 14.82% 13.89% 18.97%)",
+      "inset": "inset(14.94% 14.84% 13.99% 18.55%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 500,
+        "top": 162,
+        "height": 510
+      }
     },
     "../assets/roles/displays/006.webp": {
-      "inset": "inset(22.89% 14.07% 12.44% 9.92%)",
+      "inset": "inset(22.80% 14.06% 12.44% 9.86%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 570,
+        "top": 261,
+        "height": 481
+      }
     },
     "../assets/roles/displays/007.webp": {
-      "inset": "inset(17.22% 20.85% 13.67% 0.00%)",
+      "inset": "inset(16.49% 20.80% 13.73% 0.00%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 599,
+        "top": 185,
+        "height": 481
+      }
     },
     "../assets/roles/displays/008.webp": {
-      "inset": "inset(17.00% 4.40% 13.67% 10.43%)",
+      "inset": "inset(16.84% 0.00% 13.64% 6.25%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 215,
+        "height": 493
+      }
     },
     "../assets/roles/displays/009.webp": {
-      "inset": "inset(18.78% 18.97% 13.33% 20.85%)",
+      "inset": "inset(18.74% 18.95% 13.21% 20.80%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 530,
+        "top": 208,
+        "height": 428
+      }
     },
     "../assets/roles/displays/010.webp": {
-      "inset": "inset(15.89% 11.31% 13.89% 18.47%)",
+      "inset": "inset(15.20% 11.33% 13.99% 18.46%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 495,
+        "top": 232,
+        "height": 458
+      }
     },
     "../assets/roles/displays/011.webp": {
-      "inset": "inset(18.11% 20.23% 13.44% 18.59%)",
+      "inset": "inset(18.05% 20.21% 13.39% 18.55%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 530,
+        "top": 192,
+        "height": 428
+      }
     },
     "../assets/roles/displays/012.webp": {
-      "inset": "inset(10.89% 14.70% 14.89% 18.84%)",
+      "inset": "inset(10.79% 14.65% 14.85% 18.85%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 518,
+        "top": 134,
+        "height": 574
+      }
     },
     "../assets/roles/displays/013.webp": {
-      "inset": "inset(15.44% 16.33% 14.00% 20.60%)",
+      "inset": "inset(15.37% 16.31% 13.90% 20.61%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 547,
+        "top": 203,
+        "height": 470
+      }
     },
     "../assets/roles/displays/014.webp": {
-      "inset": "inset(17.67% 17.96% 13.56% 25.50%)",
+      "inset": "inset(17.53% 17.87% 13.47% 25.49%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 518,
+        "top": 208,
+        "height": 475
+      }
     },
     "../assets/roles/displays/015.webp": {
-      "inset": "inset(19.28% 1.56% 13.16% 12.11%)",
+      "inset": "inset(19.34% 1.44% 13.13% 12.06%)",
       "size": [
-        900,
-        752
-      ]
+        1385,
+        1158
+      ],
+      "portrait": {
+        "centerX": 548,
+        "top": 214,
+        "height": 451
+      }
     },
     "../assets/roles/displays/016.webp": {
-      "inset": "inset(17.67% 22.99% 17.56% 9.05%)",
+      "inset": "inset(17.53% 22.95% 17.44% 8.98%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 542,
+        "top": 162,
+        "height": 562
+      }
     },
     "../assets/roles/displays/017.webp": {
-      "inset": "inset(14.84% 25.67% 14.04% 12.89%)",
+      "inset": "inset(14.85% 25.58% 13.99% 12.75%)",
       "size": [
-        900,
-        869
-      ]
+        1200,
+        1158
+      ],
+      "portrait": {
+        "centerX": 595,
+        "top": 151,
+        "height": 481
+      }
     },
     "../assets/roles/displays/018.webp": {
-      "inset": "inset(16.22% 13.82% 13.78% 11.93%)",
+      "inset": "inset(16.15% 13.87% 13.73% 11.82%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 507,
+        "top": 174,
+        "height": 481
+      }
     },
     "../assets/roles/displays/019.webp": {
-      "inset": "inset(18.56% 19.60% 13.33% 21.23%)",
+      "inset": "inset(18.57% 19.53% 13.30% 21.09%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 542,
+        "top": 197,
+        "height": 440
+      }
     },
     "../assets/roles/displays/020.webp": {
-      "inset": "inset(13.56% 7.04% 14.33% 2.01%)",
+      "inset": "inset(13.56% 6.93% 14.25% 2.05%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 518,
+        "top": 145,
+        "height": 481
+      }
     },
     "../assets/roles/displays/021.webp": {
-      "inset": "inset(14.89% 14.32% 14.11% 10.43%)",
+      "inset": "inset(14.77% 14.36% 14.08% 10.35%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 215,
+        "height": 498
+      }
     },
     "../assets/roles/displays/022.webp": {
-      "inset": "inset(15.44% 16.04% 18.00% 19.68%)",
+      "inset": "inset(15.42% 16.09% 16.21% 19.67%)",
       "size": [
-        742,
-        900
-      ]
+        1032,
+        1252
+      ],
+      "portrait": {
+        "centerX": 541,
+        "top": 188,
+        "height": 476
+      }
     },
     "../assets/roles/displays/023.webp": {
-      "inset": "inset(20.11% 8.29% 13.00% 20.48%)",
+      "inset": "inset(20.03% 8.30% 12.95% 20.51%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 500,
+        "top": 215,
+        "height": 446
+      }
     },
     "../assets/roles/displays/024.webp": {
-      "inset": "inset(20.00% 17.46% 13.11% 19.22%)",
+      "inset": "inset(19.95% 17.48% 13.04% 19.24%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 530,
+        "top": 226,
+        "height": 481
+      }
     },
     "../assets/roles/displays/025.webp": {
-      "inset": "inset(15.67% 22.24% 16.22% 8.29%)",
+      "inset": "inset(15.54% 22.17% 16.15% 8.30%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 203,
+        "height": 440
+      }
     },
     "../assets/roles/displays/026.webp": {
-      "inset": "inset(19.33% 24.87% 13.22% 19.85%)",
+      "inset": "inset(19.34% 24.90% 13.13% 19.82%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 507,
+        "top": 208,
+        "height": 423
+      }
     },
     "../assets/roles/displays/027.webp": {
-      "inset": "inset(16.22% 22.86% 13.78% 17.84%)",
+      "inset": "inset(16.23% 22.85% 13.73% 17.87%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 169,
+        "height": 463
+      }
     },
     "../assets/roles/displays/028.webp": {
-      "inset": "inset(19.44% 17.09% 13.22% 9.42%)",
+      "inset": "inset(19.43% 16.99% 13.13% 9.38%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 500,
+        "top": 208,
+        "height": 423
+      }
     },
     "../assets/roles/displays/029.webp": {
-      "inset": "inset(18.11% 24.37% 13.44% 19.47%)",
+      "inset": "inset(18.13% 24.41% 13.39% 19.43%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 530,
+        "top": 208,
+        "height": 458
+      }
     },
     "../assets/roles/displays/030.webp": {
-      "inset": "inset(18.00% 24.12% 13.44% 27.01%)",
+      "inset": "inset(17.96% 24.12% 13.39% 26.95%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 197,
+        "height": 481
+      }
     },
     "../assets/roles/displays/031.webp": {
-      "inset": "inset(19.56% 12.44% 17.56% 10.43%)",
+      "inset": "inset(19.52% 12.50% 17.53% 10.55%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 518,
+        "top": 215,
+        "height": 405
+      }
     },
     "../assets/roles/displays/032.webp": {
-      "inset": "inset(17.00% 8.42% 13.67% 6.41%)",
+      "inset": "inset(16.93% 8.40% 13.64% 6.45%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 489,
+        "top": 192,
+        "height": 428
+      }
     },
     "../assets/roles/displays/033.webp": {
-      "inset": "inset(18.78% 21.11% 13.33% 23.37%)",
+      "inset": "inset(18.74% 21.09% 13.21% 23.44%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 208,
+        "height": 463
+      }
     },
     "../assets/roles/displays/034.webp": {
-      "inset": "inset(11.56% 6.53% 17.56% 6.16%)",
+      "inset": "inset(11.49% 6.54% 17.53% 6.15%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 208,
+        "height": 440
+      }
     },
     "../assets/roles/displays/035.webp": {
-      "inset": "inset(15.89% 0.00% 13.89% 0.00%)",
+      "inset": "inset(15.80% 0.00% 13.82% 0.00%)",
       "size": [
-        881,
-        900
-      ]
+        1134,
+        1158
+      ],
+      "portrait": {
+        "centerX": 781,
+        "top": 192,
+        "height": 498
+      }
     },
     "../assets/roles/displays/036.webp": {
-      "inset": "inset(27.22% 30.15% 11.67% 24.25%)",
+      "inset": "inset(27.20% 30.08% 11.57% 24.22%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 495,
+        "top": 296,
+        "height": 417
+      }
     },
     "../assets/roles/displays/037.webp": {
-      "inset": "inset(18.00% 17.09% 13.44% 17.21%)",
+      "inset": "inset(18.05% 17.09% 13.39% 17.19%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 489,
+        "top": 215,
+        "height": 452
+      }
     },
     "../assets/roles/displays/038.webp": {
-      "inset": "inset(18.89% 11.43% 13.33% 23.62%)",
+      "inset": "inset(18.91% 11.52% 13.21% 23.54%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 500,
+        "top": 208,
+        "height": 400
+      }
     },
     "../assets/roles/displays/039.webp": {
-      "inset": "inset(18.44% 12.31% 13.33% 4.90%)",
+      "inset": "inset(18.39% 12.40% 13.30% 4.88%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 197,
+        "height": 463
+      }
     },
     "../assets/roles/displays/040.webp": {
-      "inset": "inset(18.11% 22.11% 13.44% 25.88%)",
+      "inset": "inset(18.05% 22.17% 13.39% 25.88%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 484,
+        "top": 197,
+        "height": 423
+      }
     },
     "../assets/roles/displays/041.webp": {
-      "inset": "inset(20.00% 13.07% 13.11% 14.57%)",
+      "inset": "inset(20.03% 12.89% 12.95% 14.65%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 500,
+        "top": 220,
+        "height": 412
+      }
     },
     "../assets/roles/displays/042.webp": {
-      "inset": "inset(17.11% 22.84% 13.67% 12.38%)",
+      "inset": "inset(17.10% 22.88% 13.56% 12.42%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 519,
+        "top": 185,
+        "height": 423
+      }
     },
     "../assets/roles/displays/043.webp": {
-      "inset": "inset(21.56% 26.51% 17.56% 0.00%)",
+      "inset": "inset(21.50% 26.46% 17.53% 0.00%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 535,
+        "top": 226,
+        "height": 400
+      }
     },
     "../assets/roles/displays/044.webp": {
-      "inset": "inset(24.67% 30.40% 12.11% 19.35%)",
+      "inset": "inset(24.61% 30.37% 12.09% 19.34%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 507,
+        "top": 261,
+        "height": 446
+      }
     },
     "../assets/roles/displays/045.webp": {
-      "inset": "inset(13.56% 15.72% 17.56% 4.67%)",
+      "inset": "inset(13.47% 15.84% 17.53% 4.78%)",
       "size": [
-        878,
-        900
-      ]
+        1130,
+        1158
+      ],
+      "portrait": {
+        "centerX": 623,
+        "top": 139,
+        "height": 405
+      }
     },
     "../assets/roles/displays/046.webp": {
-      "inset": "inset(21.56% 20.10% 12.78% 21.36%)",
+      "inset": "inset(21.59% 20.12% 12.69% 21.39%)",
       "size": [
-        796,
-        900
-      ]
+        1024,
+        1158
+      ],
+      "portrait": {
+        "centerX": 489,
+        "top": 238,
+        "height": 394
+      }
     },
     "../assets/roles/displays/047.webp": {
-      "inset": "inset(15.00% 0.00% 14.11% 12.38%)",
+      "inset": "inset(14.94% 0.00% 13.99% 12.42%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 507,
+        "top": 162,
+        "height": 400
+      }
     },
     "../assets/roles/displays/048.webp": {
-      "inset": "inset(13.67% 0.00% 14.33% 0.72%)",
+      "inset": "inset(13.64% 0.00% 14.25% 0.75%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 530,
+        "top": 180,
+        "height": 405
+      }
     },
     "../assets/roles/displays/049.webp": {
-      "inset": "inset(16.44% 13.58% 13.78% 24.16%)",
+      "inset": "inset(16.41% 13.63% 13.73% 24.18%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 174,
+        "height": 435
+      }
     },
     "../assets/roles/displays/050.webp": {
-      "inset": "inset(12.89% 29.57% 14.44% 8.89%)",
+      "inset": "inset(12.87% 29.60% 14.42% 8.96%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 145,
+        "height": 417
+      }
     },
     "../assets/roles/displays/051.webp": {
-      "inset": "inset(12.67% 25.84% 14.56% 22.60%)",
+      "inset": "inset(12.69% 25.86% 14.42% 22.69%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 536,
+        "top": 139,
+        "height": 463
+      }
     },
     "../assets/roles/displays/052.webp": {
-      "inset": "inset(9.11% 12.50% 15.22% 0.60%)",
+      "inset": "inset(9.15% 12.51% 15.20% 0.65%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 542,
+        "top": 87,
+        "height": 574
+      }
     },
     "../assets/roles/displays/053.webp": {
-      "inset": "inset(13.33% 1.68% 14.44% 2.52%)",
+      "inset": "inset(13.39% 1.68% 14.34% 2.61%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 139,
+        "height": 463
+      }
     },
     "../assets/roles/displays/054.webp": {
-      "inset": "inset(2.44% 6.25% 16.56% 23.08%)",
+      "inset": "inset(2.42% 6.26% 16.49% 23.06%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 23,
+        "height": 567
+      }
     },
     "../assets/roles/displays/055.webp": {
-      "inset": "inset(12.89% 10.10% 14.44% 19.35%)",
+      "inset": "inset(12.87% 10.08% 14.42% 19.42%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 519,
+        "top": 134,
+        "height": 435
+      }
     },
     "../assets/roles/displays/056.webp": {
-      "inset": "inset(10.00% 8.05% 15.11% 11.42%)",
+      "inset": "inset(10.02% 8.03% 15.03% 11.48%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 426,
+        "top": 104,
+        "height": 428
+      }
     },
     "../assets/roles/displays/cn-1063.webp": {
-      "inset": "inset(11.33% 10.58% 14.78% 17.79%)",
+      "inset": "inset(11.31% 10.55% 14.77% 17.74%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 519,
+        "top": 116,
+        "height": 417
+      }
     },
     "../assets/roles/displays/cn-1078.webp": {
-      "inset": "inset(11.11% 19.23% 14.89% 20.19%)",
+      "inset": "inset(11.14% 19.33% 14.77% 20.26%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 524,
+        "top": 116,
+        "height": 539
+      }
     },
     "../assets/roles/displays/cn-1079.webp": {
-      "inset": "inset(6.00% 11.06% 15.89% 17.31%)",
+      "inset": "inset(12.78% 11.02% 14.42% 17.37%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 512,
+        "top": 136,
+        "height": 417
+      }
     },
     "../assets/roles/displays/cn-1080.webp": {
-      "inset": "inset(6.00% 9.74% 15.89% 13.10%)",
+      "inset": "inset(5.87% 9.80% 15.80% 13.17%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 519,
+        "top": 76,
+        "height": 428
+      }
     },
     "../assets/roles/displays/cn-1081.webp": {
-      "inset": "inset(8.44% 16.83% 15.33% 19.71%)",
+      "inset": "inset(8.38% 16.90% 15.28% 19.79%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 519,
+        "top": 81,
+        "height": 440
+      }
     },
     "../assets/roles/displays/cn-1089.webp": {
-      "inset": "inset(11.62% 28.18% 14.58% 17.55%)",
+      "inset": "inset(11.74% 28.27% 14.68% 17.64%)",
       "size": [
-        1100,
-        981
+        1298,
+        1158
+      ],
+      "portrait": {
+        "centerX": 655,
+        "top": 122,
+        "height": 394
+      }
+    },
+    "../assets/roles/displays/cn-1090.webp": {
+      "inset": "inset(9.22% 19.78% 15.19% 8.44%)",
+      "size": [
+        900,
+        803
       ]
     },
     "../assets/roles/displays/manual-mityl.webp": {
-      "inset": "inset(12.56% 5.65% 14.56% 14.78%)",
+      "inset": "inset(12.52% 5.70% 14.51% 14.85%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 536,
+        "top": 127,
+        "height": 475
+      }
     },
     "../assets/roles/displays/manual-soppo.webp": {
-      "inset": "inset(12.56% 13.10% 17.56% 0.00%)",
+      "inset": "inset(12.52% 13.17% 17.53% 0.00%)",
       "size": [
-        832,
-        900
-      ]
+        1071,
+        1158
+      ],
+      "portrait": {
+        "centerX": 536,
+        "top": 127,
+        "height": 458
+      }
     },
     "../assets/roles/displays/official-1082.png": {
       "inset": "inset(10.19% 14.29% 14.94% 15.78%)",
       "size": [
         1071,
         1158
-      ]
+      ],
+      "portrait": {
+        "centerX": 518,
+        "top": 104,
+        "height": 440
+      }
     },
     "../assets/roles/displays/official-1083.png": {
       "inset": "inset(2.68% 23.34% 16.49% 19.14%)",
       "size": [
         1071,
         1158
-      ]
+      ],
+      "portrait": {
+        "centerX": 536,
+        "top": 29,
+        "height": 504
+      }
     },
     "../assets/roles/displays/official-1084.png": {
       "inset": "inset(9.59% 17.65% 15.11% 11.11%)",
       "size": [
         1071,
         1158
-      ]
+      ],
+      "portrait": {
+        "centerX": 553,
+        "top": 104,
+        "height": 510
+      }
     },
     "../assets/roles/displays/official-1085.png": {
       "inset": "inset(5.09% 7.00% 15.98% 16.99%)",
       "size": [
         1071,
         1158
-      ]
+      ],
+      "portrait": {
+        "centerX": 530,
+        "top": 46,
+        "height": 463
+      }
     },
     "../assets/roles/displays/official-1088.png": {
       "inset": "inset(12.52% 0.00% 14.51% 0.00%)",
       "size": [
         1298,
         1158
-      ]
+      ],
+      "portrait": {
+        "centerX": 603,
+        "top": 127,
+        "height": 434
+      }
     },
     "../assets/roles/illustrations/000.webp": {
-      "inset": "inset(0.00% 21.46% 0.00% 23.29%)",
+      "inset": "inset(0.00% 21.36% 0.00% 20.21%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 478,
+        "top": 62,
+        "height": 353
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/001.webp": {
-      "inset": "inset(0.00% 0.00% 2.80% 0.00%)",
+      "inset": "inset(0.00% 0.00% 2.72% 0.00%)",
       "size": [
-        820,
-        820
-      ]
+        955,
+        955
+      ],
+      "portrait": {
+        "centerX": 487,
+        "top": 91,
+        "height": 373
+      }
     },
     "../assets/roles/illustrations/002.webp": {
-      "inset": "inset(0.73% 13.90% 1.10% 23.66%)",
+      "inset": "inset(0.63% 13.82% 1.05% 23.56%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 434,
+        "top": 66,
+        "height": 373
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/003.webp": {
       "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
       "size": [
-        628,
-        820
-      ]
+        1955,
+        2552
+      ],
+      "portrait": {
+        "centerX": 1027,
+        "top": -62,
+        "height": 931
+      }
     },
     "../assets/roles/illustrations/004.webp": {
       "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
       "size": [
-        801,
-        820
+        1955,
+        2001
       ],
+      "portrait": {
+        "centerX": 1057,
+        "top": -39,
+        "height": 730
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/005.webp": {
-      "inset": "inset(0.00% 0.35% 0.00% 0.00%)",
+      "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
       "size": [
-        577,
-        820
-      ]
+        1955,
+        2779
+      ],
+      "portrait": {
+        "centerX": 894,
+        "top": 112,
+        "height": 1000
+      }
     },
     "../assets/roles/illustrations/006.webp": {
-      "inset": "inset(0.00% 25.98% 0.00% 32.80%)",
+      "inset": "inset(0.00% 25.98% 0.00% 32.79%)",
       "size": [
-        820,
-        820
+        1955,
+        1955
       ],
+      "portrait": {
+        "centerX": 968,
+        "top": -29,
+        "height": 734
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/007.webp": {
-      "inset": "inset(0.00% 17.68% 0.00% 7.07%)",
+      "inset": "inset(0.00% 17.70% 0.00% 7.02%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 448,
+        "top": -14,
+        "height": 359
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/008.webp": {
-      "inset": "inset(0.00% 17.07% 0.00% 23.54%)",
+      "inset": "inset(0.00% 17.04% 0.00% 23.54%)",
       "size": [
-        820,
-        820
+        2048,
+        2048
       ],
+      "portrait": {
+        "centerX": 962,
+        "top": 10,
+        "height": 859
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/009.webp": {
-      "inset": "inset(0.00% 7.44% 0.00% 14.63%)",
+      "inset": "inset(0.00% 7.43% 0.00% 14.55%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 459,
+        "top": -9,
+        "height": 325
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/010.webp": {
-      "inset": "inset(0.00% 30.24% 0.00% 21.95%)",
+      "inset": "inset(0.00% 30.16% 0.00% 21.88%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 473,
+        "top": 0,
+        "height": 339
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/011.webp": {
-      "inset": "inset(0.00% 8.17% 0.00% 17.56%)",
+      "inset": "inset(0.00% 8.17% 0.00% 17.49%)",
       "size": [
-        820,
-        820
-      ]
+        955,
+        955
+      ],
+      "portrait": {
+        "centerX": 448,
+        "top": -9,
+        "height": 344
+      }
     },
     "../assets/roles/illustrations/012.webp": {
-      "inset": "inset(0.00% 23.17% 0.00% 23.90%)",
+      "inset": "inset(0.00% 23.14% 0.00% 23.87%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 496,
+        "top": 9,
+        "height": 430
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/013.webp": {
-      "inset": "inset(0.00% 27.93% 0.00% 30.00%)",
+      "inset": "inset(0.00% 27.72% 0.00% 30.03%)",
       "size": [
-        820,
-        820
+        1955,
+        1955
       ],
+      "portrait": {
+        "centerX": 958,
+        "top": 60,
+        "height": 801
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/014.webp": {
-      "inset": "inset(2.44% 23.90% 2.44% 16.22%)",
+      "inset": "inset(2.41% 23.87% 2.30% 16.23%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 454,
+        "top": 34,
+        "height": 363
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/015.webp": {
-      "inset": "inset(0.85% 2.44% 0.00% 1.10%)",
+      "inset": "inset(0.31% 2.41% 0.00% 0.00%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 530,
+        "top": 43,
+        "height": 344
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/016.webp": {
-      "inset": "inset(9.02% 7.68% 0.00% 1.22%)",
+      "inset": "inset(9.01% 7.64% 0.00% 1.15%)",
       "size": [
-        820,
-        820
+        955,
+        955
       ],
+      "portrait": {
+        "centerX": 434,
+        "top": 114,
+        "height": 401
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/017.webp": {
-      "inset": "inset(1.71% 27.07% 0.00% 25.85%)",
+      "inset": "inset(1.64% 26.96% 0.00% 25.83%)",
       "size": [
-        820,
-        820
+        1955,
+        1955
       ],
+      "portrait": {
+        "centerX": 987,
+        "top": 29,
+        "height": 703
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/018.webp": {
-      "inset": "inset(4.63% 28.29% 5.12% 25.49%)",
+      "inset": "inset(4.50% 27.77% 5.06% 25.47%)",
       "size": [
-        820,
-        820
+        1955,
+        1955
       ],
+      "portrait": {
+        "centerX": 978,
+        "top": 88,
+        "height": 694
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/019.webp": {
-      "inset": "inset(0.98% 17.20% 0.00% 11.83%)",
+      "inset": "inset(0.95% 17.08% 0.00% 11.85%)",
       "size": [
-        820,
-        820
+        4092,
+        4092
       ],
+      "portrait": {
+        "centerX": 2151,
+        "top": 284,
+        "height": 1472
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/020.webp": {
       "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
       "size": [
-        665,
-        820
-      ]
+        2255,
+        2779
+      ],
+      "portrait": {
+        "centerX": 1099,
+        "top": 1044,
+        "height": 695
+      }
     },
     "../assets/roles/illustrations/021.webp": {
-      "inset": "inset(0.00% 22.44% 0.00% 22.44%)",
+      "inset": "inset(0.00% 22.35% 0.00% 22.35%)",
       "size": [
-        820,
-        820
+        1955,
+        1955
       ],
+      "portrait": {
+        "centerX": 1006,
+        "top": 38,
+        "height": 772
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/022.webp": {
-      "inset": "inset(0.00% 18.54% 0.12% 2.07%)",
+      "inset": "inset(0.00% 18.31% 0.00% 1.94%)",
       "size": [
-        820,
-        820
-      ]
+        1955,
+        1955
+      ],
+      "portrait": {
+        "centerX": 1192,
+        "top": 224,
+        "height": 722
+      }
     },
     "../assets/roles/illustrations/023.webp": {
-      "inset": "inset(2.07% 0.00% 3.11% 0.00%)",
+      "inset": "inset(0.00% 0.00% 3.07% 0.00%)",
       "size": [
-        820,
-        676
-      ]
+        2373,
+        1955
+      ],
+      "portrait": {
+        "centerX": 1010,
+        "top": 214,
+        "height": 489
+      }
     },
     "../assets/roles/illustrations/024.webp": {
-      "inset": "inset(0.00% 2.20% 0.00% 8.17%)",
+      "inset": "inset(0.00% 1.57% 0.00% 7.11%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 742,
+        "top": 281,
+        "height": 622
+      }
     },
     "../assets/roles/illustrations/025.webp": {
-      "inset": "inset(0.00% 21.95% 0.25% 19.76%)",
+      "inset": "inset(0.00% 21.68% 0.31% 19.70%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 995,
+        "top": -29,
+        "height": 718
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/026.webp": {
-      "inset": "inset(0.00% 14.63% 0.00% 17.68%)",
+      "inset": "inset(0.00% 14.57% 0.00% 17.72%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 1062,
+        "top": 48,
+        "height": 737
+      }
     },
     "../assets/roles/illustrations/027.webp": {
-      "inset": "inset(0.00% 3.90% 0.24% 9.15%)",
+      "inset": "inset(0.00% 3.63% 0.20% 1.59%)",
       "size": [
-        820,
-        820
-      ]
+        1955,
+        1955
+      ],
+      "portrait": {
+        "centerX": 968,
+        "top": 107,
+        "height": 665
+      },
+      "drawerClearCorners": true
     },
     "../assets/roles/illustrations/028.webp": {
-      "inset": "inset(2.48% 27.56% 0.00% 5.37%)",
+      "inset": "inset(1.08% 27.46% 0.00% 5.33%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 1023,
+        "top": 106,
+        "height": 670
+      }
     },
     "../assets/roles/illustrations/029.webp": {
-      "inset": "inset(5.69% 17.93% 3.34% 23.29%)",
+      "inset": "inset(5.77% 17.87% 3.40% 23.25%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 966,
+        "top": 96,
+        "height": 708
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/030.webp": {
-      "inset": "inset(0.00% 20.12% 0.00% 26.71%)",
+      "inset": "inset(0.00% 18.12% 0.00% 21.62%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 995,
+        "top": 67,
+        "height": 833
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/031.webp": {
-      "inset": "inset(1.98% 11.46% 0.12% 6.22%)",
+      "inset": "inset(1.39% 11.37% 0.21% 6.14%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 1004,
+        "top": 38,
+        "height": 670
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/032.webp": {
-      "inset": "inset(0.00% 21.10% 0.00% 12.80%)",
+      "inset": "inset(0.00% 20.51% 0.00% 3.91%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 918,
+        "top": 281,
+        "height": 689
+      }
     },
     "../assets/roles/illustrations/033.webp": {
-      "inset": "inset(1.61% 26.59% 0.00% 13.29%)",
+      "inset": "inset(1.65% 26.50% 0.00% 13.30%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 985,
+        "top": 38,
+        "height": 708
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/034.webp": {
-      "inset": "inset(1.61% 1.34% 0.00% 9.27%)",
+      "inset": "inset(0.46% 0.96% 0.00% 1.98%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 1033,
+        "top": 86,
+        "height": 756
+      }
     },
     "../assets/roles/illustrations/035.webp": {
-      "inset": "inset(2.20% 6.83% 3.66% 1.10%)",
+      "inset": "inset(2.10% 6.80% 3.58% 0.97%)",
       "size": [
-        820,
-        820
+        1955,
+        1955
       ],
+      "portrait": {
+        "centerX": 1016,
+        "top": 29,
+        "height": 734
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/036.webp": {
-      "inset": "inset(0.74% 5.61% 0.37% 10.85%)",
+      "inset": "inset(0.72% 5.53% 0.36% 10.76%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 995,
+        "top": 0,
+        "height": 833
+      }
     },
     "../assets/roles/illustrations/037.webp": {
-      "inset": "inset(0.00% 20.67% 0.00% 17.05%)",
+      "inset": "inset(0.00% 20.78% 0.00% 17.08%)",
       "size": [
-        745,
-        820
+        1891,
+        2080
       ],
+      "portrait": {
+        "centerX": 934,
+        "top": 10,
+        "height": 852
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/038.webp": {
-      "inset": "inset(0.00% 28.90% 0.00% 21.46%)",
+      "inset": "inset(0.00% 28.83% 0.00% 21.47%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 975,
+        "top": -10,
+        "height": 718
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/039.webp": {
-      "inset": "inset(4.39% 17.56% 2.07% 21.22%)",
+      "inset": "inset(4.35% 17.54% 2.05% 21.07%)",
       "size": [
-        820,
-        820
+        1955,
+        1955
       ],
+      "portrait": {
+        "centerX": 958,
+        "top": 50,
+        "height": 772
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/040.webp": {
-      "inset": "inset(0.00% 23.41% 0.00% 15.98%)",
+      "inset": "inset(0.00% 23.35% 0.00% 15.94%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 995,
+        "top": -29,
+        "height": 737
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/041.webp": {
-      "inset": "inset(0.00% 22.32% 0.00% 25.12%)",
+      "inset": "inset(0.00% 22.34% 0.00% 25.03%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 947,
+        "top": -10,
+        "height": 718
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/042.webp": {
-      "inset": "inset(0.12% 0.00% 0.00% 4.51%)",
+      "inset": "inset(0.00% 0.00% 0.00% 4.12%)",
       "size": [
-        820,
-        807
-      ]
+        970,
+        955
+      ],
+      "portrait": {
+        "centerX": 428,
+        "top": 5,
+        "height": 359
+      }
     },
     "../assets/roles/illustrations/043.webp": {
-      "inset": "inset(0.00% 22.80% 0.00% 31.83%)",
+      "inset": "inset(0.00% 22.74% 0.00% 31.78%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 966,
+        "top": -10,
+        "height": 689
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/044.webp": {
-      "inset": "inset(0.00% 28.54% 0.00% 23.78%)",
+      "inset": "inset(0.00% 28.53% 0.00% 23.81%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 966,
+        "top": -10,
+        "height": 776
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/045.webp": {
-      "inset": "inset(0.00% 23.78% 0.37% 26.22%)",
+      "inset": "inset(0.00% 23.71% 0.41% 26.19%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 975,
+        "top": -29,
+        "height": 651
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/046.webp": {
-      "inset": "inset(0.00% 23.78% 0.00% 25.24%)",
+      "inset": "inset(0.00% 23.65% 0.05% 25.23%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 1004,
+        "top": -19,
+        "height": 728
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/047.webp": {
-      "inset": "inset(6.44% 5.49% 0.50% 3.66%)",
+      "inset": "inset(6.49% 1.93% 0.52% 1.93%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 966,
+        "top": 115,
+        "height": 679
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/048.webp": {
-      "inset": "inset(0.00% 23.41% 0.00% 6.95%)",
+      "inset": "inset(0.00% 23.35% 0.00% 6.90%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 1023,
+        "top": 194,
+        "height": 689
+      }
     },
     "../assets/roles/illustrations/049.webp": {
-      "inset": "inset(0.24% 24.30% 0.00% 16.51%)",
+      "inset": "inset(0.14% 23.59% 0.00% 16.02%)",
       "size": [
-        745,
-        820
+        1891,
+        2080
       ],
+      "portrait": {
+        "centerX": 1008,
+        "top": 10,
+        "height": 916
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/050.webp": {
-      "inset": "inset(0.00% 26.71% 0.00% 12.07%)",
+      "inset": "inset(0.00% 25.89% 0.00% 11.73%)",
       "size": [
-        820,
-        808
-      ]
+        1970,
+        1940
+      ],
+      "portrait": {
+        "centerX": 1043,
+        "top": 0,
+        "height": 728
+      }
     },
     "../assets/roles/illustrations/051.webp": {
-      "inset": "inset(0.00% 25.73% 0.00% 23.17%)",
+      "inset": "inset(0.00% 25.23% 0.00% 22.59%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 995,
+        "top": -10,
+        "height": 874
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/052.webp": {
-      "inset": "inset(0.00% 9.63% 0.00% 1.95%)",
+      "inset": "inset(0.00% 8.88% 0.00% 1.83%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 966,
+        "top": 166,
+        "height": 785
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/053.webp": {
-      "inset": "inset(0.00% 30.61% 0.00% 16.83%)",
+      "inset": "inset(0.00% 29.90% 0.00% 16.29%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 975,
+        "top": 10,
+        "height": 884
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/054.webp": {
-      "inset": "inset(0.00% 9.63% 0.12% 12.80%)",
+      "inset": "inset(0.00% 9.49% 0.00% 12.79%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 781,
+        "top": 10,
+        "height": 756
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/055.webp": {
-      "inset": "inset(0.00% 28.17% 0.37% 29.27%)",
+      "inset": "inset(0.00% 27.82% 0.00% 28.12%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 985,
+        "top": -19,
+        "height": 737
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/056.webp": {
-      "inset": "inset(1.61% 24.39% 0.50% 12.93%)",
+      "inset": "inset(0.31% 22.89% 0.00% 11.93%)",
       "size": [
-        820,
-        808
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 995,
+        "top": 19,
+        "height": 689
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/cn-1063.webp": {
-      "inset": "inset(0.25% 22.20% 0.25% 14.15%)",
+      "inset": "inset(0.00% 14.87% 0.46% 14.06%)",
       "size": [
-        820,
-        807
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 985,
+        "top": 0,
+        "height": 748
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/cn-1078.webp": {
-      "inset": "inset(0.00% 12.44% 0.00% 5.37%)",
+      "inset": "inset(0.00% 5.43% 0.00% 5.33%)",
       "size": [
-        820,
-        807
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 1023,
+        "top": 115,
+        "height": 911
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/cn-1079.webp": {
-      "inset": "inset(0.00% 26.83% 0.00% 26.95%)",
+      "inset": "inset(0.00% 21.42% 0.00% 25.79%)",
       "size": [
-        820,
-        807
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 937,
+        "top": -19,
+        "height": 678
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/cn-1080.webp": {
-      "inset": "inset(0.00% 28.66% 0.00% 25.00%)",
+      "inset": "inset(0.00% 25.89% 0.00% 25.43%)",
       "size": [
-        820,
-        807
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 927,
+        "top": -10,
+        "height": 757
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/cn-1081.webp": {
-      "inset": "inset(0.00% 22.56% 0.00% 21.95%)",
+      "inset": "inset(0.00% 22.47% 0.00% 21.55%)",
       "size": [
-        820,
-        807
+        970,
+        955
       ],
+      "portrait": {
+        "centerX": 457,
+        "top": 72,
+        "height": 378
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/cn-1089.webp": {
@@ -2098,22 +2814,45 @@
         970,
         955
       ],
+      "portrait": {
+        "centerX": 456,
+        "top": 19,
+        "height": 344
+      },
+      "drawerClearCorners": true
+    },
+    "../assets/roles/illustrations/cn-1090.webp": {
+      "inset": "inset(0.00% 2.80% 0.00% 2.93%)",
+      "size": [
+        820,
+        807
+      ],
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/manual-mityl.webp": {
-      "inset": "inset(0.00% 20.37% 0.00% 27.44%)",
+      "inset": "inset(0.19% 17.50% 0.00% 24.85%)",
       "size": [
-        820,
-        807
+        1891,
+        2080
       ],
+      "portrait": {
+        "centerX": 950,
+        "top": -10,
+        "height": 798
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/manual-soppo.webp": {
-      "inset": "inset(0.00% 22.44% 0.00% 16.59%)",
+      "inset": "inset(0.00% 22.28% 0.00% 17.21%)",
       "size": [
-        820,
-        807
+        1970,
+        1940
       ],
+      "portrait": {
+        "centerX": 995,
+        "top": 135,
+        "height": 748
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/official-1082.png": {
@@ -2121,7 +2860,12 @@
       "size": [
         970,
         955
-      ]
+      ],
+      "portrait": {
+        "centerX": 475,
+        "top": -14,
+        "height": 372
+      }
     },
     "../assets/roles/illustrations/official-1083.png": {
       "inset": "inset(0.00% 11.34% 0.00% 1.44%)",
@@ -2129,6 +2873,11 @@
         970,
         955
       ],
+      "portrait": {
+        "centerX": 523,
+        "top": -24,
+        "height": 358
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/official-1084.png": {
@@ -2137,6 +2886,11 @@
         970,
         955
       ],
+      "portrait": {
+        "centerX": 452,
+        "top": -19,
+        "height": 415
+      },
       "drawerClearCorners": true
     },
     "../assets/roles/illustrations/official-1085.png": {
@@ -2144,14 +2898,24 @@
       "size": [
         970,
         955
-      ]
+      ],
+      "portrait": {
+        "centerX": 514,
+        "top": 19,
+        "height": 353
+      }
     },
     "../assets/roles/illustrations/official-1088.png": {
       "inset": "inset(0.00% 0.00% 0.00% 0.00%)",
       "size": [
         970,
         955
-      ]
+      ],
+      "portrait": {
+        "centerX": 480,
+        "top": 196,
+        "height": 334
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 const fs = require("node:fs");
-const {periodId, mergePools} = require("../src/pool-resolver");
+const {periodId, mergePools, serverKey} = require("../src/pool-resolver");
 
 const expectedCounts = {S:76, D:22, M:8, T:2, I:2};
 const trackerSource = {
@@ -36,6 +36,9 @@ function parseReport(text) {
 }
 
 function compareRows(rows, baseline) {
+  // The historical comparison concerns the overseas service. Mainland
+  // entries can reuse its identifiers and are not evidence for this study.
+  const overseasPools = baseline.pools.filter(pool => serverKey(pool.server) !== "dw-cn");
   const counts = {S:0,D:0,M:0,T:0,I:0};
   const dates = {start:0,end:0};
   const seen = new Set();
@@ -43,7 +46,7 @@ function compareRows(rows, baseline) {
     const identity = [row.poolType,row.poolId,row.featuredItemId,row.source_start].join("|");
     if (seen.has(identity)) throw new Error("重複研究資料：" + identity);
     seen.add(identity);
-    const byId = baseline.pools.filter(pool => String(pool.poolId) === row.poolId);
+    const byId = overseasPools.filter(pool => String(pool.poolId) === row.poolId);
     const byType = byId.filter(pool => Number(pool.poolType) === row.poolType);
     const byFeatured = byType.filter(pool => (pool.featuredFiveStar || []).some(item => String(item.id) === row.featuredItemId));
     const sameDates = byFeatured.filter(pool => pool.startDate === row.source_start.slice(0,10) && pool.endDate === row.source_end.slice(0,10));

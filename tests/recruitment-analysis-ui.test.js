@@ -9,7 +9,9 @@ const outfitPoolMap = JSON.parse(fs.readFileSync("outfitPoolMap.json", "utf8"));
 
 assert.equal((html.match(/data-analysis-category=/g) || []).length, 4,
   "招募分析必須提供四種第一層分類");
-assert.match(html, /id="analysisPoolFilter"/);
+assert.match(html, /id="analysisPoolTabs"[^>]*role="tablist"[^>]*aria-labelledby="analysisPoolLabel"/);
+assert.doesNotMatch(html, /id="analysisPoolFilter"/);
+assert.doesNotMatch(html + renderer, /早期墊抽紀錄可能不完整|兩種視圖共用排序|出貨/);
 assert.equal((html.match(/data-elite-view=/g) || []).length, 2,
   "菁英歷史必須提供頭像與詳細時間軸兩種視圖");
 assert.match(html, /id="eliteTimelineList" class="elite-timeline-list elite-bar-list hidden"/,
@@ -88,8 +90,8 @@ assert.match(renderer, /const isolateByPool = poolName\.startsWith\("自選"\)/,
 assert.match(renderer, /countByPool\.set\(poolKey, 0\)/,
   "自選池出橙後只重設該 pool_id 的間隔");
 assert.doesNotMatch(renderer, /recentLimit/);
-assert.doesNotMatch(renderer, /eliteEventDetail"\)\?\.scrollIntoView/,
-  "事件詳情不得強制改變頁面捲動位置");
+assert.match(renderer, /selectEliteEvent\(selected\);[\s\S]+?revealRecruitmentElement\(detail\);/,
+  "點選菁英事件後必須將詳情帶入可視範圍");
 assert.match(renderer, /data-close-event-detail/);
 assert.match(renderer, /outfitPoolMap\.itemMatchers\?\.\[String\(record\.itemId\)\]/,
   "濯浪焦點正式 pool_id 未知時，必須能以限定衣裝 ID 安全辨識卡池");
@@ -153,7 +155,7 @@ assert.match(renderer, /\$\{poolStats\.elite\} 位菁英/,
 assert.match(renderer, /class="cost-kpi-values"/,
   "菁英平均與 UP 平均必須合併在相同 KPI");
 assert.match(css, /@media \(max-width: 900px\)/);
-assert.doesNotMatch(html + renderer + fs.readFileSync("src/progress-v12.js", "utf8"), /完成區間|UP 區間|取得區間|區間抽數/,
+assert.doesNotMatch(html + renderer + fs.readFileSync("src/progress-v12.js", "utf8"), /完成區間|UP 區間|獲取區間|區間抽數/,
   "使用者介面不應再以區間描述 UP 取得成本");
 
 assert.match(html, /id="eliteTimelineScale"/, "時間軸應提供共同抽數刻度");

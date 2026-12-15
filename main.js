@@ -147,6 +147,13 @@ function loadAccountStore() {
   store.accounts.forEach(account => {
     if (!Array.isArray(account.externalAcquisitions)) account.externalAcquisitions = [];
     if (!Number.isInteger(account.revision)) account.revision=0;
+    if (!Number.isFinite(Date.parse(account.lastSync?.at))) {
+      const latest = Object.values(account.syncState?.pools || {}).reduce((last, pool) => {
+        const timestamp = Date.parse(pool?.lastSuccess);
+        return Number.isFinite(timestamp) ? Math.max(last, timestamp) : last;
+      }, -Infinity);
+      if (Number.isFinite(latest)) account.lastSync = {at:new Date(latest).toISOString()};
+    }
   });
   return store;
 }
@@ -557,6 +564,12 @@ ipcMain.handle("save-config", (event, config, expected) => {
   return true;
 });
 
+ipcMain.handle("open-data-folder", async () => {
+  fs.mkdirSync(dataDir, {recursive: true});
+  const error = await shell.openPath(dataDir);
+  if (error) throw new Error(error);
+});
+
 ipcMain.handle("update-item-map", async () => {
   assertNoSync();
   ensureDataFile();
@@ -594,16 +607,25 @@ ipcMain.handle("update-item-map", async () => {
       }
       const fileUrl=new URL(file.url||relativePath,baseUrl);
       if(fileUrl.protocol!=="https:") throw new Error("資料更新網址必須使用 HTTPS");
-      const response=await fetch(fileUrl.href,{cache:"no-store",signal:AbortSignal.timeout(30000)});
-      if(!response.ok) throw new Error(`下載 ${relativePath} 失敗（HTTP ${response.status}）`);
-      const buffer=Buffer.from(await response.arrayBuffer());
+      const bundledPath = path.join(__dirname, relativePath);
+      let buffer;
+      if (relativePath.startsWith("assets/") && local === destination && fs.existsSync(bundledPath)) {
+        const bundled = fs.readFileSync(bundledPath);
+        if (crypto.createHash("sha256").update(bundled).digest("hex") === sourceHash) buffer = bundled;
+      }
+      const restored = Boolean(buffer);
+      if (!buffer) {
+        const response=await fetch(fileUrl.href,{cache:"no-store",signal:AbortSignal.timeout(30000)});
+        if(!response.ok) throw new Error(`下載 ${relativePath} 失敗（HTTP ${response.status}）`);
+        buffer = Buffer.from(await response.arrayBuffer());
+      }
       totalBytes+=buffer.length;
       if(buffer.length>50*1024*1024||totalBytes>200*1024*1024) throw new Error("資料更新檔案超過大小限制");
       if(crypto.createHash("sha256").update(buffer).digest("hex")!==sourceHash) throw new Error(`${relativePath} 校驗失敗`);
       if(relativePath.endsWith(".json")) {
         validateCatalogData(relativePath, JSON.parse(buffer.toString("utf8")));
       }
-      pendingFiles.push({relativePath,buffer,sourceHash});
+      pendingFiles.push({relativePath,buffer,sourceHash,restored,added: !localHash});
     }
 
     // Validate every download before touching the active catalog. Periods
@@ -620,9 +642,18 @@ ipcMain.handle("update-item-map", async () => {
       };
     }
     const calendarVersion = paths.has(calendarFile) ? manifest.version : installed?.calendarVersion;
-    commitCatalogUpdate(pendingFiles,{version:manifest.version||"unknown",updatedAt:new Date().toISOString(),files:[...paths],calendarVersion,archiveDigests});
-    return {version:manifest.version||"unknown",count:Object.keys(loadItemMap()).length,
-      fileCount:pendingFiles.length,unchangedCount,imageCount:pendingFiles.filter(file=>/\.(png|webp|jpe?g)$/i.test(file.relativePath)).length};
+    const changes = pendingFiles.map(({relativePath, restored, added}) => ({
+      path: relativePath, action: restored ? "restored" : added ? "added" : "replaced"
+    }));
+    const images = changes.filter(file => file.path.startsWith("assets/"));
+    commitCatalogUpdate(pendingFiles, {version: manifest.version, updatedAt: new Date().toISOString(),
+      files: [...paths], calendarVersion, archiveDigests, changes});
+    return {version: manifest.version, count: Object.keys(loadItemMap()).length,
+      fileCount: changes.length, unchangedCount, imageCount: images.length,
+      added: images.filter(file => file.action === "added").length,
+      replaced: images.filter(file => file.action === "replaced").length,
+      restored: images.filter(file => file.action === "restored").length,
+      tables: changes.filter(file => file.path.endsWith(".json")).map(file => file.path)};
   } finally {
     activeCatalogUpdate=false;
   }
@@ -679,6 +710,7 @@ ipcMain.handle("update-active-account", (event, input) => {
   if (store.accounts.some(item => item !== account && item.id === nextId)) throw new Error("此伺服器與 UID 已存在");
   if(account.id!==nextId) {
     markAccountChanged(account);
+    delete account.lastSync;
     account.syncVerificationRequired=account.records.length>0;
   }
   account.id = nextId;
@@ -706,6 +738,7 @@ ipcMain.handle("update-account", (event, accountId, input) => {
   const wasActive = store.activeAccountId === account.id;
   if(account.id!==nextId) {
     markAccountChanged(account);
+    delete account.lastSync;
     account.syncVerificationRequired=account.records.length>0;
   }
   account.id = nextId;
@@ -761,6 +794,57 @@ ipcMain.handle("load-weapon-art-map", () => {
   ));
 });
 
+function reportArtData(assetPath, preferUser = preferManagedUserCatalog()) {
+  if (typeof assetPath !== "string" || !assetPath.startsWith("../assets/")) return null;
+  const relative = assetPath.slice("../assets/".length);
+  if (!/^(?:[\w-]+\/)*[\w.-]+\.(?:png|webp|jpe?g)$/i.test(relative)) return null;
+  const resolved = resolveDownloadedAsset(assetPath, preferUser);
+  const root = resolved === assetPath ? path.join(__dirname, "assets") : path.join(dataDir, "assets");
+  const file = path.join(root, relative);
+  try {
+    const stat = fs.statSync(file);
+    if (!stat.isFile() || stat.size > 12 * 1024 * 1024) return null;
+    // Unpacked images can resolve via the app.asar path, which Electron
+    // already confines to the packaged data. Guard downloaded links too.
+    if (resolved !== assetPath) {
+      const local = path.relative(fs.realpathSync(root), fs.realpathSync(file));
+      if (!local || local.startsWith(".." + path.sep) || path.isAbsolute(local)) return null;
+    }
+    const ext = path.extname(file).slice(1).toLowerCase();
+    const format = ext === "jpg" ? "jpeg" : ext;
+    return `data:image/${format};base64,${fs.readFileSync(file).toString("base64")}`;
+  } catch (_) {return null;}
+}
+
+ipcMain.handle("load-recruitment-report-art", (_event, name) => {
+  const characters = mergeDataMap(bundledCharacterArtMapFile, userCharacterArtMapFile, ["roles", "wallpapers"]);
+  const role = Object.hasOwn(characters.roles || {}, name) ? characters.roles[name] : null;
+  const profiles = characters.profiles?.roles || {};
+  const profile = profiles[role?.officialId] || Object.values(profiles).find(entry => entry.name === name);
+  const teams = characters.profiles?.teams || {};
+  const team = Object.hasOwn(teams, profile?.team) ? teams[profile.team] : null;
+  const preferUser = preferManagedUserCatalog();
+  const illustration = reportArtData(role?.illustration,preferUser);
+  const layout = illustration ? characters.presentation?.[role.illustration] : null;
+  const doll = illustration || reportArtData(role?.display,preferUser) ||
+    reportArtData(role?.head,preferUser);
+  return {doll, layout, closeup:reportArtData(role?.closeup,preferUser),
+    emblem:reportArtData(team?.logo, preferUser), team:team?.name, inset:team?.inset};
+});
+
+ipcMain.handle("save-recruitment-report", async (_event, name, bytes) => {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > 10 * 1024 * 1024) throw new Error("戰報圖片格式無效");
+  const png = Buffer.from(bytes);
+  if (png.length < 33 || !png.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) ||
+    png.readUInt32BE(8) !== 13 || png.toString("ascii", 12, 16) !== "IHDR") throw new Error("戰報圖片格式無效");
+  const safeName = String(name || "").replace(/[<>:"/\\|?*\u0000-\u001f]/g,"").trim().slice(0,40) || "招募";
+  const result = await dialog.showSaveDialog({title:"匯出抽卡戰報",
+    defaultPath:`GF2GT-${safeName}-戰報.png`, filters:[{name:"PNG 圖片",extensions:["png"]}]});
+  if (result.canceled) return false;
+  writeFileAtomic(result.filePath,png);
+  return true;
+});
+
 ipcMain.handle("load-outfit-pool-map", () => {
   return resolveMapAssetPaths(mergeDataMap(
     bundledOutfitPoolMapFile,
@@ -784,7 +868,7 @@ ipcMain.handle("load-account-snapshot",()=>{
   const account=getActiveAccount();
   return {accountId:account.id,revision:account.revision,records:account.records,
     externalAcquisitions:account.externalAcquisitions,poolMap:loadPoolMapForAccount(account),
-    account:{server:account.server,uid:account.uid,name:account.name}};
+    account:{server:account.server,uid:account.uid,name:account.name,lastSync:account.lastSync || null}};
 });
 
 ipcMain.handle("save-records", (event, records, expected, entries) => {
@@ -792,7 +876,7 @@ ipcMain.handle("save-records", (event, records, expected, entries) => {
   const store = loadAccountStore();
   const account = requireExpectedAccount(store,expected);
   validateRecordArray(records);
-  if(entries!==undefined && !Array.isArray(entries)) throw new Error("額外取得格式錯誤");
+  if(entries!==undefined && !Array.isArray(entries)) throw new Error("額外獲取格式錯誤");
   account.records = records;
   if(entries!==undefined) account.externalAcquisitions=entries;
   markAccountChanged(account);
@@ -809,7 +893,7 @@ ipcMain.handle("save-external-acquisitions", (event, entries, expected) => {
   assertNoSync();
   const store = loadAccountStore();
   const account = requireExpectedAccount(store,expected);
-  if(!Array.isArray(entries)) throw new Error("額外取得格式錯誤");
+  if(!Array.isArray(entries)) throw new Error("額外獲取格式錯誤");
   account.externalAcquisitions = entries;
   account.revision++;
   saveAccountStoreAndMirror(store);
@@ -872,7 +956,8 @@ ipcMain.handle("sync-account", async (event, {mode="quick",expected,confirmedIde
     result.failed.sort((a,b)=>a.poolType-b.poolType);
     result.cancelled=activeSync.userCancelled;
     result.elapsedMs=Date.now()-started;
-    return {...result,revision:account.revision,recordsChanged:!!(result.addedCount||result.updatedCount)};
+    return {...result,revision:account.revision,lastSync:account.lastSync || null,
+      recordsChanged:!!(result.addedCount||result.updatedCount)};
   };
   try {
     const catalogStart=Date.now();
@@ -1022,8 +1107,8 @@ ipcMain.handle("sync-account", async (event, {mode="quick",expected,confirmedIde
       if(verificationChanged) account.syncVerificationRequired=false;
       if(changed) account.revision++;
       // Keep each completed pool durable, so a later failure or cancellation
-      // cannot discard successful pools. No unchanged record list is rewritten
-      // merely to update the displayed time.
+      // cannot discard successful pools. The account timestamp is saved once
+      // after the run, including when the pull records stay the same.
       if(changed || verificationChanged || JSON.stringify(oldAnchor)!==JSON.stringify(fetched.anchor)) saveAccountStoreAndMirror(store);
       result.saveMs+=Date.now()-saveStart;
       result.addedCount+=merged.addedCount;
@@ -1057,6 +1142,13 @@ ipcMain.handle("sync-account", async (event, {mode="quick",expected,confirmedIde
         (fetched.ordered?"未找到相符的歷史紀錄":"服務回傳順序異常");
       commitPool(poolType,fetched,reason);
     });
+    if (result.completed.length) {
+      const savedAt = Date.now();
+      account.lastSync = {at:new Date(savedAt).toISOString(),
+        partial:activeSync.userCancelled || result.completed.length < syncService.POOL_TYPES.length};
+      saveAccountStore(store);
+      result.saveMs += Date.now() - savedAt;
+    }
     return finish();
   } finally {
     activeSync=null;
@@ -1129,11 +1221,13 @@ ipcMain.handle("open-external-url", async (event, url) => {
 });
 
 function isNewerVersion(latest, current) {
-  const parse=value=>String(value).match(/^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/);
+  const parse = value => String(value).trim().match(/^v?(\d+)\.(\d+)(?:\.(\d+))?(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/i);
   const a=parse(latest),b=parse(current);
   if(!a||!b) return false;
   for(let i=1;i<=3;i++){
-    if(Number(a[i])!==Number(b[i])) return Number(a[i])>Number(b[i]);
+    const leftPart = Number(a[i] ?? 0);
+    const rightPart = Number(b[i] ?? 0);
+    if (leftPart !== rightPart) return leftPart > rightPart;
   }
   if(!a[4]||!b[4]) return !a[4]&&!!b[4];
   const left=a[4].split("."),right=b[4].split(".");

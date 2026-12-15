@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const {saveRoleArtwork, maxBytes} = require("./role-artwork");
 
 const projectRoot = path.resolve(__dirname, "..");
 const officialPage = "https://gf2.sunborngame.com/main/roleInfo?id=1089";
@@ -89,12 +89,11 @@ function officialArtworkUrl(value) {
     && /^https:\/\/gf2-cn\.cdn\.sunborngame\.com\/website\/official_zf\/pc\/image2\/[\w-]+\.png$/.test(value);
 }
 
-async function downloadAndOptimize(url, destination, maxSize) {
+async function downloadAndOptimize(url, destination) {
   if (!officialArtworkUrl(url)) throw new Error("無法驗證官網圖片來源");
   const response = await fetch(url, {redirect: "error", signal: AbortSignal.timeout(30_000)});
   if (!response.ok || !response.body) throw new Error(`${response.status} ${url}`);
 
-  const maxBytes = 20 * 1024 * 1024;
   const chunks = [];
   let length = 0;
   for await (const chunk of response.body) {
@@ -107,14 +106,7 @@ async function downloadAndOptimize(url, destination, maxSize) {
     throw new Error(`官網素材格式無法辨識 ${url}`);
   }
 
-  const result = spawnSync("convert", [
-    "-limit", "memory", "256MiB", "-limit", "map", "256MiB", "-limit", "disk", "0",
-    "png:-", "-resize", `${maxSize}x${maxSize}>`,
-    "-channel", "A", "-level", "12%,100%", "+channel", "-quality", "82", "webp:-"
-  ], {input, maxBuffer: maxBytes, timeout: 30_000});
-  if (result.error) throw result.error;
-  if (result.status !== 0 || !result.stdout.length) throw new Error(`圖片轉換失敗 ${url}: ${result.stderr}`);
-  fs.writeFileSync(destination, result.stdout);
+  saveRoleArtwork(input, destination);
 }
 
 async function main() {
@@ -132,19 +124,18 @@ async function main() {
   fs.mkdirSync(path.join(roleRoot, "displays"), { recursive: true });
 
   for (const role of roles) {
-    const illustrationName = `cn-${role.id}.webp`;
-    const displayName = `cn-${role.id}.webp`;
-    console.log(`[${role.id}] ${role.name}`);
-    await Promise.all([
-      downloadAndOptimize(role.illustrationUrl, path.join(roleRoot, "illustrations", illustrationName), 820),
-      downloadAndOptimize(role.displayUrl, path.join(roleRoot, "displays", displayName), 900)
-    ]);
-    manifest.roles[role.name] = {
-      ...manifest.roles[role.name],
-      illustration: `../assets/roles/illustrations/${illustrationName}`,
-      display: `../assets/roles/displays/${displayName}`,
-      officialId: Number(role.id)
-    };
+    const known = Object.entries(manifest.roles).find(([, entry]) => String(entry.officialId) === role.id);
+    const name = known?.[0] || role.name;
+    const entry = {...manifest.roles[name], officialId: Number(role.id)};
+    for (const field of ["illustration", "display"]) {
+      // Localized releases may already have a larger source for this doll.
+      const current = entry[field];
+      if (current && fs.existsSync(path.join(projectRoot, "src", current))) continue;
+      const relative = `../assets/roles/${field}s/cn-${role.id}.webp`;
+      await downloadAndOptimize(role[field + "Url"], path.join(projectRoot, "src", relative));
+      entry[field] = relative;
+    }
+    manifest.roles[name] = entry;
   }
 
   manifest.sources = [...new Set([...(manifest.sources || [manifest.source].filter(Boolean)), officialPage])];

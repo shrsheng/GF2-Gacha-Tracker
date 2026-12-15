@@ -5,6 +5,7 @@ let accountInfo = null;
 let accountOperationBusy = false;
 let statsCache = null;
 let poolCatalogController = null;
+let recruitmentPlanUI = null;
 let poolCatalogData = null;
 const overlayStack = [];
 
@@ -43,6 +44,8 @@ function closeAppOverlay(id) {
 
 function initOverlayControls() {
   document.addEventListener("keydown", event => {
+    // Disabling the export button can temporarily move focus to the body.
+    if (document.querySelector("dialog:modal")) return;
     const top = overlayStack.at(-1)?.shell;
     if (!top) return;
     if (event.key === "Escape") {
@@ -63,6 +66,7 @@ function initOverlayControls() {
     }
   }, true);
   document.addEventListener("focusin", event => {
+    if (event.target.closest?.("dialog[open]")) return;
     const top = overlayStack.at(-1)?.shell;
     if (top && !top.contains(event.target)) focusableControls(top)[0]?.focus({preventScroll:true});
   });
@@ -104,7 +108,7 @@ function initTabKeyboardNavigation() {
 function getStatsCache() {
   if (!statsCache || statsCache.records!==records || statsCache.poolMap!==poolMap) {
     statsCache={records,poolMap,lists:new Map(),periods:new WeakMap(),classifications:new WeakMap(),
-      journeys:new Map(),history:new Map(),acquisitions:new Map(),periodRecords:new Map(),catalogPeriods:new Map()};
+      journeys:new Map(),history:new Map(),acquisitions:new Map(),periodRecords:new Map(),periodEvents:new Map(),catalogPeriods:new Map()};
   }
   return statsCache;
 }
@@ -119,6 +123,7 @@ async function runAccountOperation(action) {
   accountOperationBusy=true;
   const buttons=["realSyncBtn","fullSyncBtn","continueSyncVerificationBtn","confirmSyncIdentityBtn","accountSwitcherBtn","createAccountBtn","saveAccountEditBtn","saveSyncConfigBtn",
     "importBtn","importManualBtn","clearBtn","updateItemMapBtn","exportBtn"].map(id=>document.getElementById(id)).filter(Boolean);
+  buttons.push(...document.querySelectorAll("[data-data-action]"));
   buttons.forEach(button=>button.disabled=true);
   try {await action();}
   catch(error){console.error(error);alert(error.message||"操作失敗，請稍後再試");}
@@ -151,6 +156,7 @@ const recruitmentAnalysisState = {
   poolName: "定向採購",
   historyView: "portrait",
   eliteFilter: "all",
+  elitePeriodKey: null,
   distributionView: "elite",
   advancedExpanded: false,
   selectedEventId: null,
@@ -308,6 +314,11 @@ function upStatusLabel(event) {
   if (status === "unknown") return "未判定";
   if (status === "not-applicable") return "菁英";
   return status === "off" ? "歪" : "UP";
+}
+
+function upStatusTitle(event) {
+  const label = upStatusLabel(event);
+  return event.upConfidence === "mainland-id" ? label + "（陸服 ID 參照）" : label;
 }
 
 function upStatusClass(event) {
@@ -721,12 +732,14 @@ function validateImportedRecords(values) {
 }
 
 function refreshRecordPages() {
+  renderLastSyncStatus();
   renderRecords();
   renderStats();
   renderSpecialRecords();
   renderTargetCharacterStats();
   renderAppearanceAnalysis();
   updateStatsDate();
+  recruitmentPlanUI?.refresh();
   poolCatalogController?.refresh();
 }
 
@@ -745,9 +758,15 @@ async function addRecords(newRecords, entries = externalAcquisitions) {
   return result;
 }
 
-function setSyncStatus(message) {
+function renderLastSyncStatus() {
   const status = document.getElementById("syncStatus");
-  status.textContent = message;
+  const sync = accountInfo?.lastSync;
+  const timestamp = Date.parse(sync?.at);
+  if (Number.isFinite(timestamp)) {
+    status.textContent = `上次同步 ${formatImportedTimestamp(timestamp / 1000)}${sync.partial ? "（部分卡池）" : ""}`;
+  } else {
+    status.textContent = rawRecords.length ? "已有招募紀錄｜無同步時間" : "尚未同步此帳號";
+  }
   status.title = "";
 }
 
@@ -806,7 +825,6 @@ async function syncAllPoolsReal(mode,confirmedIdentity=false) {
     const active=progress.activePools;
     const verifying=progress.verification?.status==="probing";
     const details=active.map(pool=>`${syncPoolNames[pool.poolType]||"招募"} ${pool.pages} 頁／${pool.count.toLocaleString()} 筆`);
-    setSyncStatus(verifying?"正在確認帳號":`同步中｜已完成 ${progress.completed}/${progress.total} 池`);
     setSyncProgress(progress.completed+progress.failed,progress.total+1,
       verifying?"核對授權與歷史紀錄":active.length?`正在同步 ${active.length} 個卡池`:"整理同步結果",
       details.join("｜")||(verifying?"正在驗證帳號…":"正在保存資料…"));
@@ -889,7 +907,7 @@ function renderAppearanceAnalysis() {
       const category = featuredName && record.name === featuredName ? "限定衣裝" : "稀有衣裝";
       const categoryClass = category === "限定衣裝" ? "featured" : "outfit";
       return `<li><span class="reward-badge ${categoryClass}">${category}</span><span>${escapeHtml(record.name)}</span><strong>第 ${drawNumber} 抽</strong></li>`;
-    }).join("") || `<li class="empty-result">尚未取得限定衣裝或稀有衣裝</li>`;
+    }).join("") || `<li class="empty-result">尚未獲取限定衣裝或稀有衣裝</li>`;
 
     const categorizedRare = poolRare.filter(record => !String(record.name).startsWith("衣裝·"));
     const categories = [
@@ -904,7 +922,7 @@ function renderAppearanceAnalysis() {
       const nameCounts = new Map();
       categoryRecords.forEach(record => nameCounts.set(record.name, (nameCounts.get(record.name) || 0) + 1));
       const detail = [...nameCounts.entries()].map(([name, count]) => `${escapeHtml(name)}${count > 1 ? ` ×${count}` : ""}`).join("、");
-      return `<div class="reward-category"><div><span>${label}</span><small>${detail || "尚未取得"}</small></div><strong>${categoryRecords.length}</strong></div>`;
+      return `<div class="reward-category"><div><span>${label}</span><small>${detail || "尚未獲取"}</small></div><strong>${categoryRecords.length}</strong></div>`;
     }).join("");
     const poolArt = definition.image
       ? `<img class="outfit-hero-art" src="${escapeHtml(definition.image)}" alt="${escapeHtml(definition.name || "新裝採購")}" loading="lazy">`
@@ -913,13 +931,13 @@ function renderAppearanceAnalysis() {
     return `<article class="outfit-pool-card">
       <header class="outfit-hero"><div class="outfit-hero-copy"><span class="outfit-code">新裝採購${definition.provisional ? " · 卡池期別待確認" : ""}</span><h3>${escapeHtml(definition.name || "未識別的新裝採購")}</h3><small>${escapeHtml(dateStart)} ～ ${escapeHtml(dateEnd)}</small><div class="outfit-total"><strong>${poolRecords.length}</strong><span>總抽數</span></div><div class="outfit-core-stats"><div><span>限定</span><strong>${poolLimited.length}</strong><small>${formatRate(poolLimited.length, poolRecords.length)}／官方 1.18%</small></div><div><span>稀有</span><strong>${poolRare.length}</strong><small>${formatRate(poolRare.length, poolRecords.length)}／官方 16.02%</small></div></div></div>${poolArt}</header>
       <div class="outfit-result-grid">
-        <section class="visual-reward-list"><div><span>衣裝出貨</span>${featuredName ? `<small>本期：${escapeHtml(featuredName.replace(/^衣裝·/, ""))}</small>` : ""}</div><ul>${outfitDrawList}</ul></section>
+        <section class="visual-reward-list"><div><span>衣裝獲取</span>${featuredName ? `<small>本期：${escapeHtml(featuredName.replace(/^衣裝·/, ""))}</small>` : ""}</div><ul>${outfitDrawList}</ul></section>
         <section class="rare-reward-summary"><h4>稀有獎品分類</h4><div class="reward-category-grid">${categoryHtml}</div></section>
       </div>
     </article>`;
   }).reverse().join("");
 
-  document.getElementById("outfitPoolStats").innerHTML = poolCards || `<div class="appearance-empty"><strong>尚無新裝採購紀錄</strong><p>更新資料或匯入備份後，即可查看衣裝取得情況。</p><div class="empty-state-actions"><button class="primary-btn" data-empty-action="sync">更新資料</button><button class="secondary-btn" data-empty-action="import">匯入備份</button></div></div>`;
+  document.getElementById("outfitPoolStats").innerHTML = poolCards || `<div class="appearance-empty"><strong>尚無新裝採購紀錄</strong><p>更新資料或匯入備份後，即可查看衣裝獲取情況。</p><div class="empty-state-actions"><button class="primary-btn" data-empty-action="sync">更新資料</button><button class="secondary-btn" data-empty-action="import">匯入備份</button></div></div>`;
 
   const isCatalogCharacterOrWeapon = record => {
     const catalogType = itemMap[String(record.itemId)]?.type || record.originalType || record.type || "";
@@ -932,22 +950,26 @@ function renderAppearanceAnalysis() {
   const totalFragments = limitedFragments + rareFragments;
   const convertedPulls = Math.floor(totalFragments / 30);
   const remainingFragments = totalFragments % 30;
+  const mysteryRateDetail = (count, officialRate) => `<span>實際機率 ${formatRate(count, mysteryRecords.length)}</span><span>官方 ${officialRate}</span>`;
   document.getElementById("mysterySummary").innerHTML = !mysteryRecords.length ? `<div class="appearance-empty mystery-empty"><strong>尚無神秘箱紀錄</strong><p>更新資料或匯入備份後，即可查看獎品與碎片換算。</p><div class="empty-state-actions"><button class="primary-btn" data-empty-action="sync">更新資料</button><button class="secondary-btn" data-empty-action="import">匯入備份</button></div></div>` : [
     makeAppearanceKpi("神秘箱總抽數", `${mysteryRecords.length} 抽`, "每筆紀錄視為一次收取"),
-    makeAppearanceKpi("限定獎品", `${mysteryLimited.length} 次`, `實際機率 ${formatRate(mysteryLimited.length, mysteryRecords.length)}／官方 0.28%`),
-    makeAppearanceKpi("稀有獎品", `${mysteryRare.length} 次`, `實際機率 ${formatRate(mysteryRare.length, mysteryRecords.length)}／官方 3.92%`),
-    `<article class="mystery-pull-hero"><span>碎片可換算</span><strong>${convertedPulls}<small>抽</small></strong><p>${totalFragments} 碎片｜兌換後剩餘 ${remainingFragments} 碎片</p></article>`
+    makeAppearanceKpi("限定獎品", `${mysteryLimited.length} 次`, mysteryRateDetail(mysteryLimited.length, "0.28%")),
+    makeAppearanceKpi("稀有獎品", `${mysteryRare.length} 次`, mysteryRateDetail(mysteryRare.length, "3.92%")),
+    `<article class="mystery-pull-hero"><span>碎片可換算</span><strong>${convertedPulls}<small>抽</small></strong><p><span>${totalFragments} 碎片</span><span>兌換後剩餘 ${remainingFragments} 碎片</span></p></article>`
   ].join("");
-  const renderMysteryGroup = (title, groupRecords, officialRate) => {
+  const renderMysteryGroup = (kind, title, groupRecords, officialRate) => {
     const counts = new Map();
     groupRecords.forEach(record => counts.set(record.name, (counts.get(record.name) || 0) + 1));
     const rows = [...counts.entries()].sort((a, b) => b[1] - a[1])
       .map(([name, count]) => `<li><span>${escapeHtml(name)}</span><strong>×${count}</strong></li>`).join("");
-    return `<section><header><div><span>${title}</span><small>官方機率 ${officialRate}</small></div><strong>${groupRecords.length} 次</strong></header><ul>${rows || `<li class="empty-result">尚無紀錄</li>`}</ul></section>`;
+    const sticker = kind === "limited" && (!counts.size || (counts.size === 1 && counts.has("佩里緹亞")))
+      ? '<div class="mystery-featured-art"><img src="../assets/special-recruit/peritya-official-sticker.png" alt="佩里緹亞官方 Q 版貼圖" width="340" height="320" loading="lazy"></div>'
+      : "";
+    return `<section class="mystery-rewards is-${kind}"><header><div><span>${title}</span><small>官方機率 <b>${officialRate}</b></small></div><strong>${groupRecords.length} 次</strong></header><ul>${rows || '<li class="empty-result">尚無紀錄</li>'}</ul>${sticker}</section>`;
   };
   document.getElementById("mysteryBreakdown").innerHTML = [
-    renderMysteryGroup("限定獎品", mysteryLimited, "0.28%"),
-    renderMysteryGroup("稀有獎品", mysteryRare, "3.92%"),
+    renderMysteryGroup("limited", "限定獎品", mysteryLimited, "0.28%"),
+    renderMysteryGroup("rare", "稀有獎品", mysteryRare, "3.92%"),
     `<section class="fragment-conversion"><header><div><span>換算明細</span><small>每 30 碎片折算 1 抽</small></div><strong>${totalFragments} 碎片</strong></header><div class="fragment-equation"><div><span>限定人形</span><strong>${mysteryLimited.length} × 90</strong><small>${limitedFragments} 碎片</small></div><div><span>稀有武器</span><strong>${mysteryRare.length} × 18</strong><small>${rareFragments} 碎片</small></div></div></section>`
   ].join("");
   renderRecruitmentAnalysis();
@@ -1253,6 +1275,8 @@ function getUpJourneys(source) {
 
 function computeUpJourneys(source) {
   const journeys = [];
+  const probabilityCap = source === "定向採購" ? 80 : source === "軍備提升" ? 70 : 0;
+  const permanent = source === "定向採購" ? permanentTargetCharacters : permanentWeaponNames;
   for (const group of getPityGroups(source)) {
     let pulls = 0;
     let sinceElite = 0;
@@ -1260,9 +1284,12 @@ function computeUpJourneys(source) {
     let uncertain = false;
     let provisional = false;
     let hasVerifiedStart=false;
+    let probabilityStart = false;
     const periodKeys = new Set();
 
     for (const record of group) {
+      const detailedRecord = !record.manual && !record.summaryOnly;
+      if (!detailedRecord) probabilityStart = false;
       const weight = getRecordPullCount(record);
       pulls += weight;
       sinceElite += weight;
@@ -1277,17 +1304,23 @@ function computeUpJourneys(source) {
         // This elite may have reset UP pity. The next confirmed UP restores a
         // known starting point, but its preceding cost cannot be determined.
         uncertain = true;
+        probabilityStart = false;
         continue;
       }
       if (classification.status === "not-applicable") continue;
-      provisional ||= ["candidate", "inferred", "external-schedule"].includes(classification.confidence);
+      const knownLimitedElite = probabilityCap > 0 && detailedRecord &&
+        ["table", "regional-table"].includes(classification.confidence);
+      provisional ||= ["candidate", "inferred", "external-schedule", "mainland-id"].includes(classification.confidence);
       if (classification.status === "off") {
+        probabilityStart &&= knownLimitedElite && interval <= probabilityCap;
         offRates.push({name: record.name, count: interval, time: record.time, eventId: createRecordId(record)});
         continue;
       }
 
       journeys.push({
         initialCostUnverified:!hasVerifiedStart && !(record.summaryOnly && pulls===weight),
+        probabilityEligible: probabilityStart && knownLimitedElite && !provisional && !uncertain &&
+          offRates.length <= 1 && interval <= probabilityCap && !permanent.includes(record.name),
         name: record.name,
         count: uncertain ? null : pulls,
         offRates: uncertain ? [] : offRates,
@@ -1304,6 +1337,7 @@ function computeUpJourneys(source) {
         upConfidence: classification.confidence
       });
       hasVerifiedStart=true;
+      probabilityStart = knownLimitedElite;
       pulls = 0;
       offRates = [];
       uncertain = false;
@@ -1355,13 +1389,13 @@ function escapeHtml(value) {
 }
 
 function formatCharacterCopies(upCount) {
-  if (upCount === 0) return "未取得";
+  if (upCount === 0) return "未獲取";
   if (upCount === 1) return "本體（0 椎）";
   return `本體 + ${upCount - 1} 椎`;
 }
 
 function formatWeaponTuning(upCount) {
-  if (upCount === 0) return "未取得";
+  if (upCount === 0) return "未獲取";
 
   const level = Math.min(upCount, 6);
   const overflow = Math.max(upCount - 6, 0);
@@ -1448,23 +1482,23 @@ function renderTargetCharacterStats() {
   renderCharacterStatCards(
     "targetCharacterStats",
     getLimitedPoolStats("定向採購"),
-    "尚無已完成的定向採購 UP 紀錄；目前墊抽會等下一位 UP 出貨後再歸入。"
+    "尚無已完成的定向採購 UP 紀錄；目前墊抽會在獲取下一位 UP 後計入。"
   );
   renderCharacterStatCards(
     "weaponTargetStats",
     getLimitedPoolStats("軍備提升"),
-    "尚無已完成的軍備提升 UP 紀錄；目前墊抽會等下一把 UP 武器出貨後再歸入。",
+    "尚無已完成的軍備提升 UP 紀錄；目前墊抽會在獲取下一把 UP 武器後計入。",
     "weapon"
   );
   renderCharacterStatCards(
     "selectCharacterStats",
     getSelectedPoolStats("自選人形"),
-    "尚未取得自選人形橙色；目前抽數會先保留為墊抽。"
+    "尚未獲取自選人形橙色；目前抽數會先保留為墊抽。"
   );
   renderCharacterStatCards(
     "selectWeaponCharacterStats",
     getSelectedPoolStats("自選武器"),
-    "尚未取得自選武器橙色；目前抽數會先保留為墊抽。",
+    "尚未獲取自選武器橙色；目前抽數會先保留為墊抽。",
     "weapon"
   );
 
@@ -1603,7 +1637,7 @@ function getStatEfficiency(stat) {
     rate: pulls > 0 && orange > 0 ? `${((orange / pulls) * 100).toFixed(1)}%` : "-",
     average: up > 0 ? `${(pulls / up).toFixed(1)} 抽` : "-",
     upRate: orange > 0 ? `${((up / orange) * 100).toFixed(1)}%` : "-",
-    detail: orange > 0 ? `${orange} 橙｜${up} UP／${off} 歪` : "尚無完整出貨紀錄"
+    detail: orange > 0 ? `${orange} 橙｜${up} UP／${off} 歪` : "尚無完整獲取紀錄"
   };
 }
 
@@ -1612,8 +1646,8 @@ function renderCardEfficiency(stat, title) {
     <div class="card-efficiency">
       <div class="card-efficiency-heading"><span>${title}</span><small>${stat.detail}</small></div>
       <div class="card-efficiency-metrics">
-        <div><span>出橙機率</span><strong>${stat.rate}</strong></div>
-        <div><span>UP 平均成本</span><strong>${stat.average}</strong></div>
+        <div><span>菁英機率</span><strong>${stat.rate}</strong></div>
+        <div><span>平均 UP 抽數</span><strong>${stat.average}</strong></div>
         <div><span>UP 率</span><strong>${stat.upRate}</strong></div>
       </div>
     </div>
@@ -1806,11 +1840,30 @@ function renderVisualArt(path, className, name, alt = "", lazy = false) {
 }
 
 function initVisualArtFallback() {
+  function resetPortrait(image, frame) {
+    if (image.classList.contains("drawer-closeup")) {
+      const name = image.dataset.doll;
+      frame.outerHTML = drawerPortraitV12(characterArtMap.roles?.[name]?.illustration, name, false, false);
+      return;
+    }
+    const header = frame.closest("#drawerHeadshot");
+    if (header) {
+      header.replaceChildren();
+      return;
+    }
+    const hero = frame.closest(".character-drawer-hero");
+    hero.classList.remove("has-portrait");
+    hero.classList.add("has-art-footer");
+    image.className = "drawer-character-art";
+    frame.replaceWith(image);
+  }
+
   document.addEventListener("load", event => {
     const image = event.target;
     if (!(image instanceof HTMLImageElement)) return;
-    const frame = image.closest(".visual-art-frame");
+    const frame = image.closest(".visual-art-frame, .portrait-frame");
     if (!frame || frame.dataset.artSize === `${image.naturalWidth}x${image.naturalHeight}`) return;
+    if (frame.classList.contains("portrait-frame")) return resetPortrait(image, frame);
     // A catalog update may replace the image with different dimensions.
     frame.closest(".character-drawer-hero")?.classList.add("has-art-footer");
     image.className = frame.className.replace(" visual-art-frame", "");
@@ -1818,7 +1871,18 @@ function initVisualArtFallback() {
   }, true);
   document.addEventListener("error", event => {
     const image = event.target;
-    if (!(image instanceof HTMLImageElement) || !image.hasAttribute("data-art-name")) return;
+    if (!(image instanceof HTMLImageElement)) return;
+    if (image.closest("#drawerHeadshot")) {
+      image.closest("#drawerHeadshot").replaceChildren();
+      return;
+    }
+    const portrait = image.closest(".portrait-frame");
+    if (portrait) {
+      resetPortrait(image, portrait);
+      image.remove();
+      return;
+    }
+    if (!image.hasAttribute("data-art-name")) return;
     const frame = image.closest(".visual-art-frame") || image;
     const placeholder = document.createElement("span");
     placeholder.className = `${frame.className.replace(" visual-art-frame", "")} visual-art-placeholder`;
@@ -1837,10 +1901,17 @@ function syncRecruitmentSelectors() {
   document.querySelectorAll("[data-analysis-category]").forEach(button => {
     button.classList.toggle("active", button.dataset.analysisCategory === recruitmentAnalysisState.category);
   });
-  const select = document.getElementById("analysisPoolFilter");
-  const poolOptions = recruitmentPoolGroups[recruitmentAnalysisState.category] || recruitmentPoolGroups.limited;
+  const tabs = document.getElementById("analysisPoolTabs");
+  const category = recruitmentAnalysisState.category;
+  const poolOptions = recruitmentPoolGroups[category] || recruitmentPoolGroups.limited;
   if (!poolOptions.includes(recruitmentAnalysisState.poolName)) recruitmentAnalysisState.poolName = poolOptions[0];
-  select.innerHTML = poolOptions.map(pool => `<option${pool === recruitmentAnalysisState.poolName ? " selected" : ""}>${pool}</option>`).join("");
+  if (tabs.dataset.category !== category) {
+    tabs.dataset.category = category;
+    tabs.innerHTML = poolOptions.map(pool => `<button type="button" data-analysis-pool="${escapeHtml(pool)}">${escapeHtml(pool)}</button>`).join("");
+  }
+  tabs.querySelectorAll("[data-analysis-pool]").forEach(button => {
+    button.classList.toggle("active", button.dataset.analysisPool === recruitmentAnalysisState.poolName);
+  });
   refreshTabGroups();
 }
 
@@ -1860,8 +1931,61 @@ function renderEliteEventDetail(event) {
   const visual = getRecruitmentEventVisual(event);
   const artPath = visual.path;
   const hasUnitDetail = Boolean(getDetailStatByName(event.name));
-  detail.innerHTML = `<button class="elite-detail-close" data-close-event-detail aria-label="關閉事件詳情">×</button><div class="elite-detail-art ${visual.kind === "weapon" ? "is-weapon" : "is-character"} asset-${visual.assetKind}">${renderVisualArt(artPath, "event-art", event.name)}</div><div class="elite-detail-copy"><span>SELECTED ELITE</span><h4>${escapeHtml(event.name)}</h4><p>${escapeHtml(event.time || "日期未知")}｜${escapeHtml(event.poolName || event.source || recruitmentAnalysisState.poolName)}</p><div><b>${event.count} 抽</b><em>${upStatusLabel(event)}</em>${event.summaryOnly ? `<small>摘要紀錄</small>` : event.manual ? `<small>手動紀錄</small>` : ""}</div></div><div class="elite-detail-actions"><button data-open-record="${escapeHtml(event.eventId)}">定位原始紀錄</button>${hasUnitDetail ? `<button data-open-unit="${escapeHtml(event.name)}">查看人形／軍備詳情</button>` : ""}</div>`;
+  detail.innerHTML = `<button class="elite-detail-close" data-close-event-detail aria-label="關閉事件詳情">×</button><div class="elite-detail-art ${visual.kind === "weapon" ? "is-weapon" : "is-character"} asset-${visual.assetKind}">${renderVisualArt(artPath, "event-art", event.name)}</div><div class="elite-detail-copy"><span>SELECTED ELITE</span><h4>${escapeHtml(event.name)}</h4><p>${escapeHtml(event.time || "日期未知")}｜${escapeHtml(event.poolName || event.source || recruitmentAnalysisState.poolName)}</p><div><b>${event.count} 抽</b><em>${upStatusLabel(event)}</em>${event.summaryOnly ? `<small>摘要紀錄</small>` : event.manual ? `<small>手動紀錄</small>` : ""}</div></div><div class="elite-detail-actions"><button data-open-record="${escapeHtml(event.eventId)}">定位原始紀錄</button><button type="button" data-open-elite-period="${escapeHtml(event.eventId)}">查看該期履歷</button>${hasUnitDetail ? `<button data-open-unit="${escapeHtml(event.name)}">查看人形／軍備詳情</button>` : ""}</div>`;
   detail.classList.remove("hidden");
+}
+
+function selectEliteEvent(event) {
+  recruitmentAnalysisState.selectedEventId = event?.eventId ?? null;
+  document.querySelectorAll(".elite-history-shell [data-analysis-event]").forEach(button => {
+    const selected = button.dataset.analysisEvent === recruitmentAnalysisState.selectedEventId;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-expanded", String(selected));
+  });
+  renderEliteEventDetail(event);
+}
+
+function revealRecruitmentElement(element) {
+  const header = document.querySelector(".app-header");
+  const topLimit = (getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + 12;
+  const bottomLimit = window.innerHeight - 12;
+  const {top, bottom, height} = element.getBoundingClientRect();
+  const distance = top < topLimit || height > bottomLimit - topLimit
+    ? top - topLimit
+    : Math.max(0, bottom - bottomLimit);
+  if (distance) {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    window.scrollBy({top: distance, behavior});
+  }
+}
+
+function revealPeriodEvent(eventId) {
+  const list = document.getElementById("periodHistoryList");
+  const row = list.querySelector(`[data-period-event="${CSS.escape(eventId)}"]`);
+  if (!row) return;
+  const card = row.closest("[data-period-key]");
+  list.querySelector(".is-linked")?.classList.remove("is-linked");
+  row.classList.add("is-linked");
+  card.open = true;
+  recruitmentAnalysisState.selectedPeriodKey = card.dataset.periodKey;
+  row.tabIndex = -1;
+  row.focus({preventScroll:true});
+  const viewport = list.getBoundingClientRect();
+  const bounds = row.getBoundingClientRect();
+  const top = viewport.top + card.querySelector(".period-event-heading").offsetHeight + 4;
+  if (bounds.top < top) list.scrollTop += bounds.top - top;
+  if (bounds.bottom > viewport.bottom - 4) list.scrollTop += bounds.bottom - viewport.bottom + 4;
+  revealRecruitmentElement(list.closest(".period-history-section"));
+}
+
+function showPeriodInEliteHistory(periodKey) {
+  recruitmentAnalysisState.elitePeriodKey = periodKey;
+  recruitmentAnalysisState.selectedPeriodKey = periodKey;
+  renderRecruitmentAnalysis();
+  const listId = recruitmentAnalysisState.historyView === "timeline" ? "eliteTimelineList" : "recentEliteList";
+  document.getElementById(listId).scrollTop = 0;
+  document.getElementById("elitePeriodScope").focus({preventScroll:true});
+  revealRecruitmentElement(document.querySelector(".elite-history-shell"));
 }
 
 function renderPeriodCost(count, crossPeriod, tooltip) {
@@ -1870,13 +1994,13 @@ function renderPeriodCost(count, crossPeriod, tooltip) {
   return `<span class="period-cost-value" title="${escapeHtml(description)}">${count} 抽${crossPeriod ? "＊" : ""}</span>`;
 }
 
-function renderPeriodEventTable(events, upByEvent, eliteByEvent, hasUp) {
-  if (!events.length) return '<div class="period-event-empty">本期尚無菁英出貨</div>';
+function renderPeriodEventTable(events, upByEvent, eliteByEvent, hasUp, {compact = false} = {}) {
+  if (!events.length) return '<div class="period-event-empty">本期尚無菁英獲取</div>';
   let hasCrossPeriod = false;
   const rows = events.map(event => {
     const journey = hasUp ? upByEvent.get(event.eventId) : null;
     const eliteCost = renderPeriodCost(event.count,event.crossPeriod,
-      event.summaryOnly ? `摘要紀錄：${event.count} 抽` : `菁英出貨：${event.count} 抽${event.initialCostUnverified?"（早期墊抽可能不完整）":""}`);
+      event.summaryOnly ? `摘要紀錄：${event.count} 抽` : `菁英獲取間隔：${event.count} 抽${event.initialCostUnverified?"（依現有紀錄）":""}`);
     let upCost = "—";
     if (hasUp && event.upStatus === "unknown") {
       upCost = renderPeriodCost(null, false, "");
@@ -1891,17 +2015,41 @@ function renderPeriodEventTable(events, upByEvent, eliteByEvent, hasUp) {
         description = completeBreakdown
           ? [...offEvents.map(item => `${item.name}（歪）：${item.count} 抽`),
               `${event.name}（UP）：${event.count} 抽`, `合計：${journey.count} 抽`].join("\n")
-          : `已記錄 UP 取得成本：${journey.count} 抽`;
+          : `已記錄 UP 獲取成本：${journey.count} 抽`;
       }
-      if(journey?.initialCostUnverified && description) description+="\n早期 UP 墊抽紀錄可能不完整；依現有紀錄計算";
+      if(journey?.initialCostUnverified && description) description+="\n首次獲取 UP 前的抽數依現有紀錄計算";
       upCost = renderPeriodCost(journey?.count ?? null, journey?.crossPeriod, description);
     }
     hasCrossPeriod ||= Boolean(event.crossPeriod && event.count != null ||
       event.upStatus === "up" && journey?.crossPeriod && journey.count != null);
     const status = event.upStatus === "up" ? "UP" : event.upStatus === "off" ? "歪" : "未知";
-    return `<tr data-period-event="${escapeHtml(event.eventId)}"><td class="period-event-name" title="${escapeHtml(event.name)}">${escapeHtml(event.name)}</td>${hasUp ? `<td class="period-event-result ${upStatusClass(event)}" title="${escapeHtml(upStatusLabel(event))}">${status}</td>` : ""}<td>${eliteCost}</td>${hasUp ? `<td>${upCost}</td>` : ""}<td class="period-event-time">${escapeHtml(event.time || "日期未知")}</td></tr>`;
+    const name = escapeHtml(event.name);
+    const time = escapeHtml(event.time || "日期未知");
+    const nameCell = compact ? `${name}<small class="period-event-time">${time}</small>` : name;
+    return `<tr data-period-event="${escapeHtml(event.eventId)}"><td class="period-event-name" title="${name}">${nameCell}</td>${hasUp ? `<td class="period-event-result ${upStatusClass(event)}" title="${escapeHtml(upStatusTitle(event))}">${status}</td>` : ""}<td>${eliteCost}</td>${hasUp ? `<td>${upCost}</td>` : ""}${compact ? "" : `<td class="period-event-time">${time}</td>`}</tr>`;
   }).join("");
-  return `<div class="period-event-scroll"><table class="period-event-table${hasUp ? "" : " no-up"}"><thead><tr><th scope="col">出貨物件</th>${hasUp ? '<th scope="col">結果</th>' : ""}<th scope="col">菁英出貨</th>${hasUp ? '<th scope="col">UP 取得成本</th>' : ""}<th scope="col">出貨時間</th></tr></thead><tbody>${rows}</tbody></table></div>${hasCrossPeriod ? '<p class="period-cost-note">＊ 含前期累積抽數</p>' : ""}`;
+  const resultHeader = hasUp ? '<th scope="col">結果</th>' : "";
+  const eliteHeader = compact ? '<th scope="col" title="菁英獲取間隔">菁英間隔</th>' : '<th scope="col">菁英獲取間隔</th>';
+  const upHeader = !hasUp ? "" : compact ? '<th scope="col" title="UP 獲取成本">UP 成本</th>' : '<th scope="col">UP 獲取成本</th>';
+  const timeHeader = compact ? "" : '<th scope="col">獲取時間</th>';
+  return `<div class="period-event-scroll"><table class="period-event-table${hasUp ? "" : " no-up"}${compact ? " is-compact" : ""}"><thead><tr><th scope="col">${compact ? "獲取紀錄" : "獲取物件"}</th>${resultHeader}${eliteHeader}${upHeader}${timeHeader}</tr></thead><tbody>${rows}</tbody></table></div>${hasCrossPeriod ? '<p class="period-cost-note">＊ 含前期累積抽數</p>' : ""}`;
+}
+
+function renderRecordedPeriodEvents(source, periodId, options) {
+  if (!source) return renderPeriodEventTable([], null, null, true, options);
+  const index = cachedValue(getStatsCache().periodEvents, source, () => {
+    const byPeriod = new Map();
+    const eliteByEvent = new Map();
+    for (const event of getOrangeHistory(source).history) {
+      if (!byPeriod.has(event.periodId)) byPeriod.set(event.periodId, []);
+      byPeriod.get(event.periodId).push(event);
+      eliteByEvent.set(event.eventId, event);
+    }
+    const upByEvent = new Map(getUpJourneys(source).map(event => [event.eventId, event]));
+    return {byPeriod, eliteByEvent, upByEvent};
+  });
+  const hasUp = !["常規採購", "新手採購"].includes(source);
+  return renderPeriodEventTable(index.byPeriod.get(periodId) ?? [], index.upByEvent, index.eliteByEvent, hasUp, options);
 }
 
 function getCatalogRecordPeriod(entry) {
@@ -1935,10 +2083,6 @@ function getCatalogPeriodDetails(entry) {
   const periodRecords = getRecordsByPeriod(source, periodKey);
   const eliteRecords = periodRecords.filter(record => record.rarity === "橙色");
   const outcomes = window.gf2OverviewStats.summarizeUpOutcomes(eliteRecords, getUpClassification);
-  const allEvents = getOrangeHistory(source).history;
-  const events = allEvents.filter(event => event.periodId === periodKey);
-  const upByEvent = new Map(getUpJourneys(source).map(event => [event.eventId, event]));
-  const eliteByEvent = new Map(allEvents.map(event => [event.eventId, event]));
   return {
     pulls: periodRecords.reduce((sum, record) => sum + getRecordPullCount(record), 0),
     elites: eliteRecords.length,
@@ -1947,7 +2091,7 @@ function getCatalogPeriodDetails(entry) {
     unknown: outcomes.unknownCount,
     firstPull: getDateOnly(periodRecords[0]?.time),
     lastPull: getDateOnly(periodRecords.at(-1)?.time),
-    eventsHtml: renderPeriodEventTable(events, upByEvent, eliteByEvent, true)
+    eventsHtml: renderRecordedPeriodEvents(source, periodKey)
   };
 }
 
@@ -1972,7 +2116,9 @@ function initPoolCatalog() {
     },
     hasRecords: entry => Boolean(getCatalogRecordPeriod(entry)),
     periodDetails: getCatalogPeriodDetails,
-    signatureFor: name => signatureMap[name]
+    signatureFor: name => signatureMap[name],
+    openPlan: entry => recruitmentPlanUI.open(entry),
+    isPlanned: entry => recruitmentPlanUI.isPlanned(entry)
   });
 }
 
@@ -2003,14 +2149,14 @@ function renderRecruitmentPeriods(poolName, events) {
     const opening = formatPoolOpening(definition);
     const candidateWindow = formatCandidateWindow(definition);
     const selected = recruitmentAnalysisState.selectedPeriodKey === group.key;
-    return `<details class="period-card" data-period-key="${escapeHtml(group.key)}"${selected ? " open" : ""}><summary><div><span>卡池開放期間</span><strong>${escapeHtml(periodName)}</strong><small>${escapeHtml(opening)}</small>${candidateWindow ? `<small>${escapeHtml(candidateWindow)}</small>` : ""}<small>實際抽卡 ${escapeHtml(getDateOnly(start))} ～ ${escapeHtml(getDateOnly(end))}</small></div><div class="period-summary-metrics"><span><b>${totalPulls}</b> 抽</span><span><b>${elites.length}</b> 菁英</span><span><b>${hasUp ? `${outcomes.upCount}／${outcomes.offRateCount}` : "—"}</b> UP／歪${escapeHtml(upOutcomeNote(outcomes))}</span></div></summary><div class="period-card-body"><div class="period-event-heading"><h4>本期出貨明細</h4><button type="button" class="period-cost-help" popovertarget="periodCostHelp">抽數說明 ⓘ</button></div>${renderPeriodEventTable(group.events, upByEvent, eliteByEvent, hasUp)}</div></details>`;
+    return `<details class="period-card" data-period-key="${escapeHtml(group.key)}"${selected ? " open" : ""}><summary><div><span>卡池開放期間</span><strong>${escapeHtml(periodName)}</strong><small>${escapeHtml(opening)}</small>${candidateWindow ? `<small>${escapeHtml(candidateWindow)}</small>` : ""}<small>實際抽卡 ${escapeHtml(getDateOnly(start))} ～ ${escapeHtml(getDateOnly(end))}</small></div><div class="period-summary-metrics"><span><b>${totalPulls}</b> 抽</span><span><b>${elites.length}</b> 菁英</span><span><b>${hasUp ? `${outcomes.upCount}／${outcomes.offRateCount}` : "—"}</b> UP／歪${escapeHtml(upOutcomeNote(outcomes))}</span></div></summary><div class="period-card-body"><div class="period-event-heading"><h4>本期獲取明細</h4><div class="period-event-actions"><button type="button" class="period-cost-help" data-show-elite-period>查看本期菁英</button><button type="button" class="period-cost-help" popovertarget="periodCostHelp">抽數說明 ⓘ</button></div></div>${renderPeriodEventTable(group.events, upByEvent, eliteByEvent, hasUp)}</div></details>`;
   }).join("");
   list.innerHTML = cards || '<div class="analysis-empty-state">此卡池尚無可分組紀錄</div>';
 }
 
 function renderRecruitmentAnalysis() {
-  const poolName = recruitmentAnalysisState.poolName;
   syncRecruitmentSelectors();
+  const poolName = recruitmentAnalysisState.poolName;
   const isSpecial = recruitmentAnalysisState.category === "special";
   document.getElementById("recruitmentGeneralAnalysis").classList.toggle("hidden", isSpecial);
   document.getElementById("recruitmentSpecialAnalysis").classList.toggle("hidden", !isSpecial);
@@ -2032,24 +2178,32 @@ function renderRecruitmentAnalysis() {
   const upCost = getPoolUpCost(poolName);
   const rate = poolStats.total ? poolStats.elite / poolStats.total * 100 : null;
   const upRate = upStats.upRate;
-  document.getElementById("analysisKpis").innerHTML = `<article class="pity-kpi"><span>目前墊抽</span><strong>${result.currentPity}<small> 抽</small></strong></article><article><span>總抽數</span><strong>${poolStats.total.toLocaleString()}</strong><small>${poolName}</small></article><article><span>菁英機率</span><strong>${rate === null ? "—" : `${rate.toFixed(1)}%`}</strong><small>${poolStats.elite} 位菁英</small></article><article class="cost-kpi"><span>平均出貨成本</span><div class="cost-kpi-values"><b>${eliteAverage === null ? "—" : `${eliteAverage.toFixed(1)} 抽`}<small>菁英出貨間隔</small></b><b>${noUpMechanic ? "不適用" : upCost.average === "-" ? "—" : `${upCost.average} 抽`}<small>UP 平均成本</small></b></div><small>${noUpMechanic ? "此卡池沒有 UP 機制" : `已計入 ${upCost.upCount} 次 UP 成本${upCost.knownUpCount > upCost.upCount ? `｜${upCost.knownUpCount - upCost.upCount} 成本未知` : ""}`}</small></article><article><span>UP 命中率</span><strong>${noUpMechanic ? "不適用" : upRate}</strong><small>${noUpMechanic ? "此卡池沒有 UP 機制" : `${upStats.upCount} UP / ${upStats.offRateCount} 歪${upOutcomeNote(upStats)}`}</small></article>`;
+  document.getElementById("analysisKpis").innerHTML = `<article class="pity-kpi"><span>目前墊抽</span><strong>${result.currentPity}<small> 抽</small></strong></article><article><span>總抽數</span><strong>${poolStats.total.toLocaleString()}</strong><small>${poolName}</small></article><article><span>菁英機率</span><strong>${rate === null ? "—" : `${rate.toFixed(1)}%`}</strong><small>${poolStats.elite} 位菁英</small></article><article class="cost-kpi"><span>平均獲取抽數</span><div class="cost-kpi-values"><b>${eliteAverage === null ? "—" : `${eliteAverage.toFixed(1)} 抽`}<small>平均菁英抽數</small></b><b>${noUpMechanic ? "不適用" : upCost.average === "-" ? "—" : `${upCost.average} 抽`}<small>平均 UP 抽數</small></b></div><small>${noUpMechanic ? "此卡池沒有 UP 機制" : `已計入 ${upCost.upCount} 次 UP ${["軍備提升","自選武器"].includes(poolName) ? "武器" : "人形"}${upCost.knownUpCount > upCost.upCount ? `｜${upCost.knownUpCount - upCost.upCount} 次抽數未知` : ""}`}</small></article><article><span>UP 命中率</span><strong>${noUpMechanic ? "不適用" : upRate}</strong><small>${noUpMechanic ? "此卡池沒有 UP 機制" : `${upStats.upCount} UP / ${upStats.offRateCount} 歪${upOutcomeNote(upStats)}`}</small></article>`;
   const supplemental = document.getElementById("analysisSupplemental");
-  supplemental.innerHTML = [
-    poolName.startsWith("自選") ? '<span class="mechanic-note" title="自選紀錄可能未記載實際選擇目標。">首橙保底 UP｜實際結果保留</span>' : "",
-    history.some(event=>event.initialCostUnverified) ? '<span class="mechanic-note" title="早期抽卡紀錄可能缺漏，首次出貨前的墊抽無法確認，成本依現有紀錄計算。">早期墊抽紀錄可能不完整</span>' : ""
-  ].join("");
+  supplemental.innerHTML = poolName.startsWith("自選")
+    ? '<span class="mechanic-note">首次菁英保底也會計入 UP 命中率</span>' : "";
   supplemental.classList.toggle("hidden", !supplemental.innerHTML);
 
-  if (recruitmentAnalysisState.selectedEventId && !history.some(event => event.eventId === recruitmentAnalysisState.selectedEventId)) recruitmentAnalysisState.selectedEventId = null;
-  const filteredHistory = history.filter(event => recruitmentAnalysisState.eliteFilter === "all" ||
-    event.upStatus === recruitmentAnalysisState.eliteFilter);
+  const scope = document.getElementById("elitePeriodScope");
+  const requestedPeriod = recruitmentAnalysisState.elitePeriodKey;
+  const scopeRecord = requestedPeriod && getRecordsByPeriod(poolName, requestedPeriod)[0];
+  if (!scopeRecord) recruitmentAnalysisState.elitePeriodKey = null;
+  scope.classList.toggle("hidden", !scopeRecord);
+  document.getElementById("elitePeriodScopeLabel").textContent = scopeRecord
+    ? `期別篩選｜${getRecordPoolName(scopeRecord)}・${formatPoolOpening(resolvePoolPeriod(scopeRecord))}`
+    : "";
+  const filteredHistory = history.filter(event =>
+    (!scopeRecord || event.periodId === requestedPeriod) &&
+    (recruitmentAnalysisState.eliteFilter === "all" || event.upStatus === recruitmentAnalysisState.eliteFilter));
+  const selectedEvent = filteredHistory.find(event => event.eventId === recruitmentAnalysisState.selectedEventId);
+  if (!selectedEvent) recruitmentAnalysisState.selectedEventId = null;
   const displayEvents = filteredHistory.slice().reverse();
   const portraitButton = event => {
     const visual = getRecruitmentEventVisual(event);
     const artPath = visual.path;
     const selected = event.eventId === recruitmentAnalysisState.selectedEventId;
     const status = upStatusLabel(event);
-    return `<button class="elite-portrait-item ${visual.kind === "weapon" ? "is-weapon" : "is-character"} asset-${visual.assetKind}${selected ? " selected" : ""}" data-up-status="${event.upStatus}" data-analysis-event="${escapeHtml(event.eventId)}" title="${escapeHtml(event.name)}｜${escapeHtml(event.time || "日期未知")}｜${event.count} 抽｜${status}"><span class="elite-avatar">${renderVisualArt(artPath, "event-art", event.name)}</span><b class="elite-pull-badge">${event.count}</b><em class="elite-state-mark ${upStatusClass(event)}" title="${status}">${status}</em><span class="elite-portrait-name">${escapeHtml(event.name)}</span></button>`;
+    return `<button class="elite-portrait-item ${visual.kind === "weapon" ? "is-weapon" : "is-character"} asset-${visual.assetKind}${selected ? " selected" : ""}" aria-controls="eliteEventDetail" aria-expanded="${selected}" data-up-status="${event.upStatus}" data-analysis-event="${escapeHtml(event.eventId)}" title="${escapeHtml(event.name)}｜${escapeHtml(event.time || "日期未知")}｜${event.count} 抽｜${status}"><span class="elite-avatar">${renderVisualArt(artPath, "event-art", event.name)}</span><b class="elite-pull-badge">${event.count}</b><em class="elite-state-mark ${upStatusClass(event)}" title="${escapeHtml(upStatusTitle(event))}">${status}</em><span class="elite-portrait-name">${escapeHtml(event.name)}</span></button>`;
   };
   // Keep the same scale when the user changes the UP/歪 filter.
   const largestInterval = history.reduce((max, event) => Math.max(max, event.count), 0);
@@ -2061,12 +2215,12 @@ function renderRecruitmentAnalysis() {
     const stateClass = upStatusClass(event);
     const status = upStatusLabel(event);
     const width = Math.max(0, Math.min(100, event.count / barScaleMax * 100));
-    return `<button class="elite-bar-event ${visual.kind === "weapon" ? "is-weapon" : "is-character"} ${stateClass}${selected ? " selected" : ""}" data-up-status="${event.upStatus}" data-analysis-event="${escapeHtml(event.eventId)}" title="${escapeHtml(event.name)}｜${escapeHtml(event.time || "日期未知")}｜${event.count} 抽｜${status}" aria-label="${escapeHtml(event.name)}，${event.count} 抽，${status}"><span class="elite-bar-avatar">${renderVisualArt(artPath, "event-art", event.name)}</span><span class="elite-bar-copy"><strong>${escapeHtml(event.name)}</strong><small>${escapeHtml(event.time || "日期未知")}</small></span><span class="elite-bar-track" aria-hidden="true"><span class="elite-bar-rail"><i style="width:${width.toFixed(3)}%"></i></span><b>${event.count}<small>抽</small></b></span><em>${status}</em></button>`;
+    return `<button class="elite-bar-event ${visual.kind === "weapon" ? "is-weapon" : "is-character"} ${stateClass}${selected ? " selected" : ""}" aria-controls="eliteEventDetail" aria-expanded="${selected}" data-up-status="${event.upStatus}" data-analysis-event="${escapeHtml(event.eventId)}" title="${escapeHtml(event.name)}｜${escapeHtml(event.time || "日期未知")}｜${event.count} 抽｜${status}" aria-label="${escapeHtml(event.name)}，${event.count} 抽，${status}"><span class="elite-bar-avatar">${renderVisualArt(artPath, "event-art", event.name)}</span><span class="elite-bar-copy"><strong>${escapeHtml(event.name)}</strong><small>${escapeHtml(event.time || "日期未知")}</small></span><span class="elite-bar-track" aria-hidden="true"><span class="elite-bar-rail"><i style="width:${width.toFixed(3)}%"></i></span><b>${event.count}<small>抽</small></b></span><em>${status}</em></button>`;
   };
   const timelineScale = document.getElementById("eliteTimelineScale");
   timelineScale.innerHTML = `<span class="elite-scale-name">抽數刻度</span><span class="elite-scale-ticks">${[0, 1, 2, 3, 4].map(index => `<span>${index * barScaleMax / 4}</span>`).join("")}</span><span class="elite-scale-unit">抽</span>`;
   timelineScale.classList.toggle("hidden", recruitmentAnalysisState.historyView !== "timeline" || !displayEvents.length);
-  const emptyText = !poolStats.total ? "此卡池尚無抽卡紀錄" : recruitmentAnalysisState.eliteFilter === "all" ? "尚無菁英出貨紀錄" : `目前篩選沒有${recruitmentAnalysisState.eliteFilter === "up" ? " UP" : "抽歪"}紀錄，可切換為全部。`;
+  const emptyText = !poolStats.total ? "此卡池尚無抽卡紀錄" : recruitmentAnalysisState.eliteFilter === "all" ? (scopeRecord ? "本期尚無菁英獲取紀錄" : "尚無菁英獲取紀錄") : `目前篩選沒有${recruitmentAnalysisState.eliteFilter === "up" ? " UP" : "抽歪"}紀錄，可切換為全部。`;
   const emptyMarkup = `<div class="analysis-empty-state"><span>${emptyText}</span>${!poolStats.total ? '<button class="primary-btn" data-empty-action="sync">更新資料</button>' : ""}</div>`;
   document.getElementById("recentEliteList").innerHTML = displayEvents.map(portraitButton).join("") || emptyMarkup;
   document.getElementById("eliteTimelineList").innerHTML = displayEvents.map(timelineButton).join("") || emptyMarkup;
@@ -2078,7 +2232,7 @@ function renderRecruitmentAnalysis() {
     button.disabled = noUpMechanic && button.dataset.eliteFilter !== "all";
   });
   refreshTabGroups();
-  renderEliteEventDetail(history.find(event => event.eventId === recruitmentAnalysisState.selectedEventId));
+  renderEliteEventDetail(selectedEvent);
 
   const poolRecords = getGameRecords(poolName, "oldToNew");
   const compositionDefinitions = [
@@ -2123,11 +2277,11 @@ function renderRecruitmentAnalysis() {
     return `<button class="distribution-column${maxBucket && item.count === maxBucket ? " is-peak" : ""}" type="button" data-range="${item.label}" data-count="${item.count}" data-percent="${percent}" aria-label="${item.label} 抽，${item.count} 次，占 ${percent}%"><span class="distribution-track"><i style="height:${height.toFixed(3)}%"></i>${item.count ? `<b class="distribution-count" style="bottom:calc(${height.toFixed(3)}% + 4px)">${item.count}</b>` : ""}</span><small><span>${item.min}–</span><span>${item.max}</span></small></button>`;
   }).join("");
   const ticks = [4, 3, 2, 1, 0].map(index => `<span>${(index * step).toLocaleString()}</span>`).join("");
-  const distributionSummary = `<div class="distribution-summary"><div${isUpDistribution ? ' title="已知成本的 UP 出貨次數"' : ""}><span>${isUpDistribution ? "UP 取得次數" : "菁英出貨"}</span><b>${distributionValues.length.toLocaleString()} <small>次</small></b></div><div><span>${isUpDistribution ? "平均 UP 抽數" : "平均出貨間隔"}</span><b>${average === null ? "—" : `${average.toFixed(1)} <small>抽</small>`}</b></div><div title="${escapeHtml(peakNames)}"><span>最常出貨範圍</span><b>${peakLabel}${peakRanges.length === 1 ? " <small>抽</small>" : ""}</b></div></div>`;
-  const insight = peakRanges.length ? `<p class="distribution-insight">${peakRanges.length === 1 ? `<strong>${(maxBucket / distributionValues.length * 100).toFixed(1)}%</strong> 的${isUpDistribution ? "UP 取得" : "菁英出貨"}集中在 <strong>${peakLabel} 抽</strong>，共 ${maxBucket} 次。` : `<strong>${escapeHtml(peakNames)} 抽</strong> 並列最多，各 ${maxBucket} 次。`}</p>` : "";
+  const distributionSummary = `<div class="distribution-summary"><div${isUpDistribution ? ' title="已知成本的 UP 獲取次數"' : ""}><span>${isUpDistribution ? "UP 獲取次數" : "菁英獲取次數"}</span><b>${distributionValues.length.toLocaleString()} <small>次</small></b></div><div><span>${isUpDistribution ? "平均 UP 抽數" : "平均菁英抽數"}</span><b>${average === null ? "—" : `${average.toFixed(1)} <small>抽</small>`}</b></div><div title="${escapeHtml(peakNames)}"><span>最常見抽數</span><b>${peakLabel}${peakRanges.length === 1 ? " <small>抽</small>" : ""}</b></div></div>`;
+  const insight = peakRanges.length ? `<p class="distribution-insight">${peakRanges.length === 1 ? `<strong>${(maxBucket / distributionValues.length * 100).toFixed(1)}%</strong> 的${isUpDistribution ? "UP" : "菁英"}獲取紀錄集中在 <strong>${peakLabel} 抽</strong>，共 ${maxBucket} 次。` : `<strong>${escapeHtml(peakNames)} 抽</strong> 並列最多，各 ${maxBucket} 次。`}</p>` : "";
   distributionChart.innerHTML = distributionValues.length
     ? `${distributionSummary}<div class="distribution-plot"><span class="distribution-axis-unit">次</span><div class="distribution-y-axis" aria-hidden="true">${ticks}</div><div class="distribution-columns">${columns}</div><span class="distribution-x-unit">抽數</span></div><div class="distribution-tooltip chart-tooltip" role="tooltip" hidden></div>${insight}${overflowCount ? `<p class="distribution-data-warning">有 ${overflowCount} 筆超出${isUpDistribution ? " 160 抽" : "菁英 80 抽保底"}，請檢查資料完整性或跨期歸屬。</p>` : ""}`
-    : `<div class="analysis-empty-state">${isUpDistribution ? (noUpMechanic ? "此卡池沒有 UP 機制" : "尚未取得 UP") : "尚無菁英出貨紀錄"}</div>`;
+    : `<div class="analysis-empty-state">${isUpDistribution ? (noUpMechanic ? "此卡池沒有 UP 機制" : "尚未獲取 UP") : "尚無菁英獲取紀錄"}</div>`;
   document.getElementById("distributionChartDescription").textContent = isUpDistribution ? "每 20 抽一組，至 160 抽（已知 UP 成本，含歪）" : "每 10 抽一組，菁英保底上限 80 抽";
   document.querySelectorAll("[data-distribution-view]").forEach(button => button.classList.toggle("active", button.dataset.distributionView === recruitmentAnalysisState.distributionView));
   const details = document.getElementById("advancedAnalysisDetails");
@@ -2176,22 +2330,7 @@ function formatAverageValue(value) {
   return value === "-" || value === null || value === undefined ? "—" : `${Number(value).toFixed(1)} 抽`;
 }
 
-function applyOverviewSemanticColors() {
-  const overviewStats = window.gf2OverviewStats;
-  const metricIds = {
-    targetBest: "best", weaponBest: "best", standardBest: "best", selectCharBest: "best", selectWeaponBest: "best",
-    targetWorst: "worst", weaponWorst: "worst", standardWorst: "worst", selectCharWorst: "worst", selectWeaponWorst: "worst",
-    targetWorstWithOffRate: "worstWithOffRate", weaponWorstWithOffRate: "worstWithOffRate",
-    selectCharWorstWithOffRate: "worstWithOffRate", selectWeaponWorstWithOffRate: "worstWithOffRate"
-  };
-  Object.entries(metricIds).forEach(([id, metricType]) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-    element.classList.remove("luck-positive", "luck-negative", "luck-warning", "luck-neutral");
-    const tone = overviewStats.getLuckTone(metricType);
-    element.classList.add(tone.className);
-    element.title = tone.label;
-  });
+function applyOverviewMetricColors() {
   [
     "overallAverage", "overallUpAverage", "overallUpRate", "targetAverage", "targetUpAverage",
     "weaponAverage", "weaponUpAverage", "standardAverage", "selectCharAverage", "selectCharUpAverage",
@@ -2228,40 +2367,73 @@ function getStandardEliteTypeStats() {
 }
 
 let overviewActivityMetric = "pulls";
+let overviewActivityMonth = null;
 
 function renderOverviewMonthlyActivity() {
   const container = document.getElementById("overviewMonthlyActivity");
-  if (!container) return;
-  const activity = window.gf2OverviewStats.computeMonthlyActivity(records, getRecordPullCount);
-  const months = activity.months;
-  const unit = overviewActivityMetric === "pulls" ? "抽" : "次";
+  const breakdown = document.getElementById("overviewActivityBreakdown");
+  if (!container || !breakdown) return;
+  const stats = window.gf2OverviewStats;
+  const metric = overviewActivityMetric;
+  const {months,excludedPulls} = stats.computeMonthlyActivity(records, getRecordPullCount);
+  const unit = metric === "pulls" ? "抽" : "次";
+  const formatValue = value => `${value.toLocaleString()} ${unit}`;
   document.querySelectorAll("[data-activity-metric]").forEach(button => {
-    const active = button.dataset.activityMetric === overviewActivityMetric;
+    const active = button.dataset.activityMetric === metric;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
   document.getElementById("overviewActivityRange").textContent = months.length
-    ? `${months[0].month} ～ ${months.at(-1).month}｜一般招募（含新手）` : "依逐筆招募紀錄整理";
-  document.getElementById("overviewActivityNote").textContent = activity.excludedPulls
-    ? `另有 ${activity.excludedPulls.toLocaleString()} 抽摘要或無日期紀錄，仍計入帳號總覽。`
-    : "依現有逐筆紀錄統計，空白月份代表未保存招募紀錄。";
+    ? `${months[0].month} ～ ${months.at(-1).month}｜一般招募` : "依逐筆招募紀錄整理";
+  document.getElementById("overviewActivityNote").textContent = excludedPulls
+    ? `另有 ${excludedPulls.toLocaleString()} 抽摘要或無日期紀錄，仍計入帳號總覽。`
+    : "";
+  breakdown.hidden = !months.length;
   if (!months.length) {
     container.innerHTML = '<div class="activity-empty">尚無含日期的逐筆招募紀錄</div>';
     return;
   }
-  const max = Math.max(1, ...months.map(month => month[overviewActivityMetric]));
+  const max = Math.max(1, ...months.map(month => month[metric]));
   const minimumStep = Math.max(1, Math.ceil(max / 4));
   const magnitude = 10 ** Math.floor(Math.log10(minimumStep));
   const step = Math.ceil([1,2,2.5,4,5,10].find(factor => factor * magnitude >= minimumStep) * magnitude);
   const axisMax = step * 4;
   const ticks = [4,3,2,1,0].map(index => `<span>${(index * step).toLocaleString()}</span>`).join("");
+  const coloredMonths = months.map(month => ({
+    ...month,
+    groups:stats.MONTHLY_ACTIVITY_GROUPS.map(group => {
+      const values = group.sources.map(source => month.pools[source]?.[metric] || 0);
+      return {...group, values, total:values.reduce((sum,value)=>sum+value,0)};
+    })
+  }));
   container.innerHTML = `<div class="activity-axis-unit">${unit}</div><div class="activity-plot"><div class="activity-y-axis" aria-hidden="true">${ticks}</div>
-    <div class="activity-bars" style="--month-count:${months.length}">${months.map(month => {
-      const value = month[overviewActivityMetric];
-      const height = value / axisMax * 100;
-      const label = `${month.month}｜${month.pulls.toLocaleString()} 抽，${month.elites} 位菁英`;
-      return `<div class="activity-month" tabindex="0" title="${label}" aria-label="${label}"><div class="activity-track"><i class="${overviewActivityMetric === "elites" ? "activity-elite-bar" : ""}" style="height:${height.toFixed(3)}%"></i>${value ? `<b style="bottom:calc(${height.toFixed(3)}% + 4px)">${value.toLocaleString()}</b>` : ""}</div><small>${month.month.slice(2).replace("-","/")}</small></div>`;
+    <div class="activity-bars" style="--month-count:${months.length}">${coloredMonths.map(month => {
+      const total = month[metric];
+      const height = (total / axisMax * 100).toFixed(3);
+      const segments = month.groups.filter(group => group.total > 0).map(group =>
+        `<i class="activity-pool-${group.key}" style="height:${group.total / total * 100}%" data-pool-count="${group.total}"></i>`).join("");
+      const label = [month.month, `合計 ${formatValue(total)}`,
+        ...month.groups.map(group=>`${group.label} ${formatValue(group.total)}`)].join("｜");
+      return `<button type="button" class="activity-month" aria-label="${label}" title="${label}" aria-pressed="false"><span class="activity-track" aria-hidden="true"><span class="activity-stack" style="height:${height}%">${segments}</span>${total ? `<b style="bottom:calc(${height}% + 4px)">${total.toLocaleString()}</b>` : ""}</span><small>${month.month.slice(2).replace("-","/")}</small></button>`;
     }).join("")}</div></div>`;
+  const buttons = [...container.querySelectorAll(".activity-month")];
+  function showMonth(index) {
+    const month = coloredMonths[index];
+    overviewActivityMonth = month.month;
+    buttons.forEach((button,i)=>button.setAttribute("aria-pressed", String(index === i)));
+    breakdown.innerHTML = `<strong>${month.month}｜合計 ${formatValue(month[metric])}</strong>
+      <div class="activity-pool-legend">${month.groups.map(group => {
+        const detail = group.sources.map((source,i)=>`${source} ${formatValue(group.values[i])}`).join("、");
+        return `<div title="${detail}"><i class="activity-pool-${group.key}" aria-hidden="true"></i><span>${group.label}</span><b>${formatValue(group.total)}</b></div>`;
+      }).join("")}</div>`;
+  }
+  buttons.forEach((button,index)=>{
+    button.addEventListener("click",()=>showMonth(index));
+    button.addEventListener("focus",()=>showMonth(index));
+    button.addEventListener("pointerenter",()=>showMonth(index));
+  });
+  const selected = coloredMonths.findIndex(month => month.month === overviewActivityMonth);
+  showMonth(selected < 0 ? coloredMonths.length - 1 : selected);
 }
 
 function renderOverviewRecentElites() {
@@ -2271,7 +2443,7 @@ function renderOverviewRecentElites() {
   const latest = getGameRecords(null, "newToOld").filter(record => !record.summaryOnly && record.rarity === "橙色" &&
     stats.GENERAL_RECRUITMENT_POOLS.has(record.source) && stats.recruitmentMonth(record.time) !== null).slice(0,6);
   if (!latest.length) {
-    container.innerHTML = '<div class="activity-empty">尚無含日期的菁英出貨紀錄</div>';
+    container.innerHTML = '<div class="activity-empty">尚無含日期的菁英獲取紀錄</div>';
     return;
   }
   const events = new Map([...new Set(latest.map(record => record.source))].flatMap(source =>
@@ -2282,10 +2454,10 @@ function renderOverviewRecentElites() {
     const visual = getRecruitmentEventVisual(event);
     const status = upStatusLabel(event);
     const statusClass = upStatusClass(event);
-    return `<button type="button" class="overview-recent-event" data-overview-pool="${escapeHtml(record.source)}" data-overview-event="${escapeHtml(event.eventId)}" aria-label="查看 ${escapeHtml(event.name)} ${escapeHtml(event.time)} 出貨詳情">
+    return `<button type="button" class="overview-recent-event" data-overview-pool="${escapeHtml(record.source)}" data-overview-event="${escapeHtml(event.eventId)}" aria-label="查看 ${escapeHtml(event.name)} ${escapeHtml(event.time)} 獲取詳情">
       <span class="overview-recent-art ${visual.kind === "weapon" ? "is-weapon" : "is-character"}">${renderVisualArt(visual.path, "event-art", event.name)}</span>
       <span class="overview-recent-copy"><strong>${escapeHtml(event.name)}</strong><small>${escapeHtml(record.source)} · ${escapeHtml(event.time)}</small></span>
-      <span class="overview-recent-cost"><b title="菁英出貨間隔${event.initialCostUnverified ? "，早期墊抽可能不完整" : ""}">${event.count} 抽</b><small class="${statusClass}" title="${escapeHtml(status)}">${escapeHtml(status)}</small></span>
+      <span class="overview-recent-cost"><b title="菁英獲取間隔${event.initialCostUnverified ? "（依現有紀錄）" : ""}">${event.count} 抽</b><small class="${statusClass}" title="${escapeHtml(status)}">${escapeHtml(status)}</small></span>
     </button>`;
   }).join("");
 }
@@ -2331,8 +2503,8 @@ function renderStats() {
   document.getElementById("overallUpAverage").textContent = overallUpCost.average === null
     ? "—" : `${overallUpCost.average.toFixed(1)} 抽`;
   document.getElementById("overallAverageDetail").textContent = overallUpCost.knownUpCount
-    ? `已計入 ${overallUpCost.upCount} 次 UP 成本${overallUpCost.knownUpCount > overallUpCost.upCount ? `｜${overallUpCost.knownUpCount - overallUpCost.upCount} 成本未知` : ""}`
-    : "尚無可計算的 UP 成本";
+    ? `已計入 ${overallUpCost.upCount} 次 UP 人形及武器${overallUpCost.knownUpCount > overallUpCost.upCount ? `｜${overallUpCost.knownUpCount - overallUpCost.upCount} 次抽數未知` : ""}`
+    : "尚無可計算的 UP 抽數";
   document.getElementById("overallUpRate").textContent = summary.upRate === null
     ? "—" : `${(summary.upRate * 100).toFixed(1)}%`;
   document.getElementById("overallUpDetail").textContent = summary.upRate === null && !summary.unknownCount
@@ -2414,7 +2586,7 @@ function renderStats() {
       selectWeaponWorstWithOffRate.count,
       selectWeaponWorstWithOffRate.name
     );
-  applyOverviewSemanticColors();
+  applyOverviewMetricColors();
   renderOverviewMonthlyActivity();
   renderOverviewRecentElites();
 }
@@ -2440,7 +2612,7 @@ function renderOrangeHistoryBlock(elementId, poolName) {
     <div class="history-summary-metrics">
       <div><span>總抽數</span><strong>${poolStats.total.toLocaleString()}</strong></div>
       <div><span>菁英機率</span><strong>${poolStats.total ? ((poolStats.elite / poolStats.total) * 100).toFixed(1) + "%" : "-"}</strong><small>${poolStats.elite} 位菁英</small></div>
-      <div><span>平均出橙</span><strong>${advancedStats.average === "-" ? "-" : advancedStats.average + " 抽"}</strong><small>不含目前墊抽</small></div>
+      <div><span>平均菁英抽數</span><strong>${advancedStats.average === "-" ? "-" : advancedStats.average + " 抽"}</strong><small>不含目前墊抽</small></div>
       <div><span>UP 率</span><strong>${isStandardPool ? "不適用" : upStats.upRate}</strong><small>${isStandardPool ? "常駐池無 UP" : `${upStats.upCount} UP／${upStats.offRateCount} 歪${upOutcomeNote(upStats)}`}</small></div>
     </div>
   `;
@@ -2557,26 +2729,24 @@ function getEggText(count) {
   }
 }
 
+function confirmedTenPulls(source) {
+  const groups = new Map();
+  for (const row of getGameRecords(source)) {
+    const time = window.gf2PoolResolver.timestamp(row);
+    if (row.summaryOnly || row.manual || time == null) continue;
+    const key = JSON.stringify([getPeriodKey(row), row.poolId, time]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  return [...groups.values()].filter(group => group.length === 10);
+}
+
 function getMaxEliteInBatch(poolName) {
-  const poolRecords = getGameRecords(poolName, "oldToNew")
-    .filter(record => !record.summaryOnly);
-
-  const groupMap = new Map();
-
-  poolRecords.forEach(record => {
-    const key = JSON.stringify([getPeriodKey(record), window.gf2PoolResolver.timestamp(record) ?? record.time]);
-
-    if (!groupMap.has(key)) {
-      groupMap.set(key, []);
-    }
-
-    groupMap.get(key).push(record);
-  });
-
+  const batches = confirmedTenPulls(poolName);
   let maxElite = 0;
   let maxNames = [];
 
-  for (const group of groupMap.values()) {
+  for (const group of batches) {
     const eliteRecords = group.filter(record => {
       return record.rarity === "橙色";
     });
@@ -2663,6 +2833,7 @@ function renderSpecialRecords() {
   renderSpecialHighlights();
   renderMilestoneRecords();
   renderSpecialRankings();
+  window.specialRecords?.render();
 }
 
 function renderSpecialHighlights() {
@@ -2725,20 +2896,6 @@ function renderSpecialRankings() {
   const container = document.getElementById("specialRankings");
   if (!container) return;
 
-  const poolNames = ["定向採購", "軍備提升", "常規採購", "自選人形", "自選武器"];
-  const eliteResults = poolNames.flatMap(poolName => {
-    return getOrangeHistory(poolName).history.map(item => ({
-      ...item,
-      detail: `${poolName}｜${String(item.time || "").split(" ")[0] || "-"}`
-    }));
-  });
-  const fastest = [...eliteResults].sort((a, b) => a.count - b.count || new Date(b.time) - new Date(a.time)).slice(0, 5);
-  const upJourneys = ["定向採購", "軍備提升", "自選人形", "自選武器"]
-    .flatMap(getUpJourneyHistory);
-  const slowest = [...upJourneys]
-    .sort((a, b) => b.count - a.count || b.offRateCount - a.offRateCount || new Date(b.time) - new Date(a.time))
-    .slice(0, 5);
-
   const offRateCounts = new Map();
   ["定向採購", "軍備提升", "自選人形", "自選武器"].forEach(poolName => {
     getGameRecords(poolName, "oldToNew")
@@ -2769,10 +2926,8 @@ function renderSpecialRankings() {
     .slice(0, 5);
 
   container.innerHTML = [
-    renderRankingCard("閃電出貨", "依現有紀錄的最短等待", fastest, row => `${row.count} 抽`, "luck"),
-    renderRankingCard("壓線登場", "含抽歪在內，等到 UP 的最長旅程", slowest, row => `${row.count} 抽`, "pity"),
     renderRankingCard("常駐之緣", "含定向、軍備與自選池的常駐來訪", offRateRanking, row => `${row.count} 次`, "off"),
-    renderRankingCard("真愛投入榜", "人形與專武已取得 UP 的已知成本", investmentRanking, row => `${row.count} 抽`, "visitor")
+    renderRankingCard("真愛投入榜", "人形與專武已獲取 UP 的已知成本", investmentRanking, row => `${row.count} 抽`, "visitor")
   ].join("");
 }
 
@@ -2857,9 +3012,10 @@ async function loadRecords() {
     if(accountContext?.accountId!==snapshot.accountId || accountContext?.revision!==snapshot.revision) hideSyncIdentityActions();
     if(accountContext?.accountId!==snapshot.accountId){
       pendingRecordFocusId=null;
+      overviewActivityMonth=null;
       recruitmentAnalysisState.selectedEventId=null;
       recruitmentAnalysisState.selectedPeriodKey=null;
-      setSyncStatus("尚未同步此帳號");
+      recruitmentAnalysisState.elitePeriodKey=null;
       clearSyncProgressHideTimer();
       document.getElementById("syncProgress").classList.add("hidden");
     }
@@ -2869,6 +3025,7 @@ async function loadRecords() {
   }
   if (!Array.isArray(externalAcquisitions)) externalAcquisitions = [];
   if (!Array.isArray(rawRecords)) rawRecords = [];
+  poolMap = window.gf2PoolResolver.withMainlandFallback(poolMap, poolCatalogData, itemMap);
   rebuildRecordViews();
 
   refreshCatalogModel();
@@ -2903,6 +3060,27 @@ async function loadConfigToUI() {
     configStatus.textContent = "已儲存 gachaUrl，尚未儲存 Authorization。";
   } else {
     configStatus.textContent = "尚未設定同步資訊。";
+  }
+}
+
+const accountPreferenceKeys = {
+  plan: id => "gf2.recruitment-plan.v1." + id,
+  special: id => "gf2.special.v1." + id
+};
+
+function updateAccountPreferences(oldId, nextId) {
+  if (oldId === nextId) return;
+  try {
+    for (const key of Object.values(accountPreferenceKeys)) {
+      const value = localStorage.getItem(key(oldId));
+      if (nextId) {
+        if (value === null) localStorage.removeItem(key(nextId));
+        else localStorage.setItem(key(nextId), value);
+      }
+      localStorage.removeItem(key(oldId));
+    }
+  } catch {
+    showToast("帳號已更新，請確認抽卡計畫並檢查本機儲存空間。", "error", 5000);
   }
 }
 
@@ -2941,10 +3119,15 @@ async function refreshAccountSwitcher() {
       openAccountEditModal(account);
     });
     item.querySelector(".account-delete-btn").addEventListener("click", () => runAccountOperation(async () => {
+      if (state.accounts.length <= 1) {
+        alert("至少需要保留一個帳號。");
+        return;
+      }
       const confirmed = confirm(`確定要移除帳號「${account.name || account.uid}」嗎？\n\n將刪除該帳號的 ${account.recordCount.toLocaleString()} 筆紀錄與同步設定。\n\n若要保留資料，請先取消、切換至此帳號，再使用「匯出 JSON」。`);
-      if (!confirmed) return;
+      if (!confirmed || !await confirmAccountRemoval(account)) return;
       try {
         const result = await window.gf2API.deleteAccount(account.id);
+        updateAccountPreferences(account.id);
         if (result.activeChanged) {
           currentRecordPage = 1;
           currentPoolFilter = "全部";
@@ -2960,6 +3143,18 @@ async function refreshAccountSwitcher() {
       }
     }));
     list.appendChild(item);
+  });
+}
+
+function confirmAccountRemoval(account) {
+  const dialog = document.getElementById("accountRemovalDialog");
+  document.getElementById("accountRemovalName").textContent =
+    `${account.name || account.uid}｜${account.server} · UID ${account.uid}`;
+  dialog.returnValue = "cancel";
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "remove"), {once:true});
+    dialog.showModal();
+    document.getElementById("cancelAccountRemovalBtn").focus();
   });
 }
 
@@ -3148,7 +3343,7 @@ function renderExternalAcquisitions() {
   const list = document.getElementById("externalAcquisitionList");
   document.getElementById("externalAcquisitionCount").textContent = `${externalAcquisitions.length} 筆`;
   if (!externalAcquisitions.length) {
-    list.innerHTML = `<div class="external-acquisition-empty">尚未登記禮包、自選或活動取得項目</div>`;
+    list.innerHTML = `<div class="external-acquisition-empty">尚未登記禮包、自選或活動獲取項目</div>`;
     return;
   }
   const sorted = [...externalAcquisitions].sort((a, b) => String(b.acquiredAt || b.createdAt || "").localeCompare(String(a.acquiredAt || a.createdAt || "")));
@@ -3172,6 +3367,9 @@ async function saveExternalAcquisitionEntries(entries) {
   externalAcquisitions=entries;
   renderExternalAcquisitions();
   renderTargetCharacterStats();
+  window.specialRecords?.render();
+  recruitmentPlanUI?.refresh();
+  poolCatalogController?.refresh();
 }
 
 function initExternalAcquisitionUI() {
@@ -3202,14 +3400,14 @@ function initExternalAcquisitionUI() {
     document.getElementById("externalAcquisitionForm").reset();
     document.getElementById("externalQuantity").value = "1";
     refreshExternalItemOptions();
-    showToast("已新增額外取得；抽卡統計不受影響", "success", 2600);
+    showToast("已新增額外獲取；抽卡統計不受影響", "success", 2600);
     });
   });
   document.getElementById("externalAcquisitionList").addEventListener("click", event => runAccountOperation(async()=>{
     const button = event.target.closest("[data-delete-external]");
     if (!button) return;
     const entry = externalAcquisitions.find(item => item.id === button.dataset.deleteExternal);
-    if (!entry || !confirm(`確定移除「${entry.itemName}」的額外取得紀錄嗎？\n抽卡紀錄不會受到影響。`)) return;
+    if (!entry || !confirm(`確定移除「${entry.itemName}」的額外獲取紀錄嗎？\n抽卡紀錄不會受到影響。`)) return;
     await saveExternalAcquisitionEntries(externalAcquisitions.filter(item=>item.id!==entry.id));
   }));
 }
@@ -3264,7 +3462,9 @@ bindAccountAction("saveAccountEditBtn", async () => {
   }
   if (!confirm("確定要儲存這個帳號的伺服器、UID 與名稱嗎？\n抽卡紀錄與同步設定會完整保留。")) return;
   try {
-    await window.gf2API.updateAccount(editingAccountId, { server, uid, name });
+    const previousId = editingAccountId;
+    const nextId = await window.gf2API.updateAccount(previousId, { server, uid, name });
+    updateAccountPreferences(previousId, nextId);
     await loadRecords();
     closeAccountEditModal();
     await refreshAccountSwitcher();
@@ -3305,12 +3505,11 @@ bindAccountAction("saveSyncConfigBtn", async () => {
   hideSyncIdentityActions();
   clearSyncProgressHideTimer();
   document.getElementById("syncProgress").classList.add("hidden");
-  setSyncStatus("同步設定已儲存");
 
   alert("同步設定已儲存 / 更新");
 
   await loadConfigToUI();
-  document.getElementById("syncSettingPanel").classList.add("hidden");
+  setSyncSettingsOpen(false);
 });
 
 bindAccountAction("importBtn", async () => {
@@ -3398,8 +3597,7 @@ bindAccountAction("importBtn", async () => {
     if (looksLikeManualImport) {
       alert(
         "偵測到這可能是手動紀錄模板。\n\n" +
-        "請使用「匯入/匯出」→「匯入手動紀錄」匯入，" +
-        "不要使用一般「匯入 JSON」。"
+        "請至「匯入與備份」選擇「匯入手動紀錄」。"
       );
       return;
     }
@@ -3413,7 +3611,7 @@ bindAccountAction("importBtn", async () => {
     }
     const result=await addRecords(importedRecords,nextExternal);
     alert(
-      `匯入完成（${importDescription}）\n新增 ${result.addedCount} 筆，跳過重複 ${result.skippedCount} 筆${importedExternalCount ? `\n額外取得 ${importedExternalCount} 筆` : ""}`
+      `匯入完成（${importDescription}）\n新增 ${result.addedCount} 筆，跳過重複 ${result.skippedCount} 筆${importedExternalCount ? `\n額外獲取 ${importedExternalCount} 筆` : ""}`
     );
   } catch (error) {
     console.error(error);
@@ -3513,13 +3711,24 @@ bindAccountAction("updateItemMapBtn", async () => {
     const result = await window.gf2API.updateItemMap();
     await loadRecords();
     document.getElementById("catalogUpdateNotice").classList.add("hidden");
+    refreshUtilityUpdateBadge();
 
-    alert(
-      `資料內容更新完成\n` +
-      `版本：${result.version}\n` +
-      `資料表：${result.count} 筆\n` +
-      `更新檔案：${result.fileCount} 個（圖片 ${result.imageCount} 張）`
-    );
+    const tableNames = {
+      "itemMap.json": "道具", "signatureMap.json": "專武配對", "characterArtMap.json": "角色美術",
+      "weaponArtMap.json": "武器美術", "outfitPoolMap.json": "特殊招募", "poolCatalog.json": "卡池時程",
+      "poolMap.generated.json": "卡池對照", "poolHistory.json": "卡池歷史"
+    };
+    const lines = [
+      '資料版本 ' + result.version,
+      '道具表總計 ' + result.count + ' 筆',
+      result.fileCount ? '更新 ' + result.fileCount + ' 個檔案' : '所有檔案皆為最新版'
+    ];
+    if (result.tables.length) lines.push('更新資料表　' + result.tables.map(file => tableNames[file] || file).join('、'));
+    if (result.imageCount) {
+      lines.push('圖片新增 ' + result.added + ' 張、替換 ' + result.replaced + ' 張、從內建還原 ' + result.restored + ' 張');
+      lines.push('查看圖片　程式與資料更新 → 開啟資料夾 → assets');
+    }
+    alert(lines.join("\n"));
   } catch (error) {
     console.error(error);
     alert(`資料內容更新失敗：${error.message || "請確認網路連線或稍後再試"}`);
@@ -3529,15 +3738,25 @@ bindAccountAction("updateItemMapBtn", async () => {
   }
 });
 
+document.getElementById("openDataFolderBtn").addEventListener("click", async () => {
+  try {
+    await window.gf2API.openDataFolder();
+  } catch (error) {
+    alert("無法開啟資料夾　" + error.message);
+  }
+});
+
 document.getElementById("checkUpdateBtn").addEventListener("click", async () => {
   try {
     const result = await window.gf2API.checkAppUpdate();
 
     if (!result.latestVersion) {
-      alert("無法取得最新版本資訊。");
+      alert("無法獲取最新版本資訊。");
       return;
     }
 
+    document.getElementById("appUpdateNotice").classList.toggle("hidden", !result.hasUpdate);
+    refreshUtilityUpdateBadge();
     if (result.hasUpdate) {
       const goDownload = confirm(
         `發現新版本 v${result.latestVersion}\n` +
@@ -3557,12 +3776,26 @@ document.getElementById("checkUpdateBtn").addEventListener("click", async () => 
   }
 });
 
+function refreshUtilityUpdateBadge() {
+  const available = ["catalogUpdateNotice","appUpdateNotice"].some(id =>
+    !document.getElementById(id).classList.contains("hidden"));
+  for (const id of ["menuUpdateNotice", "centerUpdateNotice"]) {
+    document.getElementById(id).classList.toggle("hidden", !available);
+  }
+}
+
+function dismissUpdateNotice() {
+  document.getElementById("updateNoticeBadge").classList.add("hidden");
+  document.getElementById("moreFunctionsBtn").setAttribute("aria-label", "更多功能");
+}
+
 async function showLaunchUpdateNotice() {
   try {
     const updates = await window.gf2API.checkLaunchUpdates?.();
     if (!updates) return;
     document.getElementById("catalogUpdateNotice").classList.toggle("hidden", !updates.hasDataUpdate);
     document.getElementById("appUpdateNotice").classList.toggle("hidden", !updates.hasAppUpdate);
+    refreshUtilityUpdateBadge();
     if (updates.hasDataUpdate || updates.hasAppUpdate) {
       document.getElementById("updateNoticeBadge").classList.remove("hidden");
       document.getElementById("moreFunctionsBtn").setAttribute("aria-label", "更多功能，有可用更新");
@@ -3572,9 +3805,23 @@ async function showLaunchUpdateNotice() {
   }
 }
 
-document.getElementById("syncSettingBtn").addEventListener("click", () => {
+const syncSettingButtons = document.querySelectorAll('[aria-controls="syncSettingPanel"]');
+
+function setSyncSettingsOpen(open, focusField = false) {
   const panel = document.getElementById("syncSettingPanel");
-  panel.classList.toggle("hidden");
+  panel.classList.toggle("hidden", !open);
+  syncSettingButtons.forEach(button => button.setAttribute("aria-expanded", String(open)));
+  if (open && focusField) {
+    window.scrollTo({top: 0, behavior: "instant"});
+    document.getElementById("gachaUrlInput").focus({preventScroll: true});
+  }
+}
+
+syncSettingButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const open = document.getElementById("syncSettingPanel").classList.contains("hidden");
+    setSyncSettingsOpen(open, true);
+  });
 });
 
 document.getElementById("recordPrevBtn").addEventListener("click", () => {
@@ -3658,19 +3905,22 @@ async function startAccountSync(mode,confirmedIdentity=false) {
   const config=await window.gf2API.loadConfig();
   if(!config.gachaUrl||!config.hasAccessToken){
     alert("請先完成同步設定。");
-    document.getElementById("syncSettingPanel").classList.remove("hidden");
+    setSyncSettingsOpen(true, true);
     return;
   }
   if(mode==="full" && !confirmedIdentity && !confirm("完整同步會讀取官方目前提供的全部紀錄，並與本機歷史比對。是否繼續？")) return;
   hideSyncIdentityActions();
-  setSyncStatus("同步準備中...");
   setSyncProgress(0,10,"準備同步",config.verificationRequired&&!confirmedIdentity?"先核對帳號與歷史紀錄":
     mode==="full"?"完整同步／校驗":"快速同步（首次自動完整同步）");
   try {
     const result=await syncAllPoolsReal(mode,confirmedIdentity);
     const renderStart=Date.now();
     if(result.recordsChanged) await loadRecords();
-    else if(accountContext) accountContext={accountId:result.accountId,revision:result.revision};
+    else if(accountContext) {
+      accountContext={accountId:result.accountId,revision:result.revision};
+      if(accountInfo) accountInfo.lastSync = result.lastSync;
+      renderLastSyncStatus();
+    }
     const completed=result.completed.length;
     const partial=result.cancelled||result.failed.length>0||completed<9;
     const authorizationFailed=result.stopReason?.kind==="authorization";
@@ -3681,7 +3931,6 @@ async function startAccountSync(mode,confirmedIdentity=false) {
     const failures=result.failed.map(f=>`${syncPoolNames[f.poolType]}：${f.message}`).join("；");
     const detail=`新增 ${result.addedCount} 筆｜已完成 ${completed}/9 池｜${result.pages} 頁｜${(result.elapsedMs/1000).toFixed(1)} 秒`+
       (result.suspectedExtraCount?`｜${result.suspectedExtraCount} 筆待核對`:"");
-    setSyncStatus(title);
     const reason=result.stopReason?.message||failures;
     setSyncProgress(partial?completed:10,10,title,reason?`${reason}｜${detail}`:detail);
     document.getElementById("syncProgress").classList.add(identityPending?"sync-progress-pending":partial?"sync-progress-error":"sync-progress-complete");
@@ -3689,7 +3938,7 @@ async function startAccountSync(mode,confirmedIdentity=false) {
       document.getElementById(result.verification.canExtend?"continueSyncVerificationBtn":"confirmSyncIdentityBtn").classList.remove("hidden");
     }
     if(authorizationFailed) {
-      document.getElementById("syncSettingPanel").classList.remove("hidden");
+      setSyncSettingsOpen(true, true);
     }
     showToast(reason||detail,authorizationFailed?"error":partial?"info":"success",authorizationFailed?6500:4200);
     if(completed && ["verified-history","confirmed-user"].includes(result.verification?.status)) {
@@ -3704,15 +3953,11 @@ async function startAccountSync(mode,confirmedIdentity=false) {
       `${syncPoolNames[pool.poolType]}：${pool.mode==="quick"?"快速":"完整"}，${pool.pages} 頁，${(pool.elapsedMs/1000).toFixed(2)} 秒${pool.reason?`（${pool.reason}）`:""}`).join("\n");
     const timingDetail = [timing,verificationTiming,probeTiming,poolTiming,failures].filter(Boolean).join("\n");
     document.getElementById("syncProgressDetail").title = timingDetail;
-    if (!partial) {
-      setSyncStatus(`同步完成｜新增 ${result.addedCount} 筆｜耗時 ${(result.elapsedMs / 1000).toFixed(1)} 秒`);
-      document.getElementById("syncStatus").title = `${detail}\n${timingDetail}`;
-      scheduleSyncProgressHide();
-    }
+    document.getElementById("syncStatus").title = `${title}｜${detail}\n${timingDetail}`;
+    if (!partial) scheduleSyncProgressHide();
   } catch(error) {
     // A previous pool may have committed before an I/O error.
     try {await loadRecords();} catch (_) {}
-    setSyncStatus("同步失敗");
     setSyncProgress(0,10,"同步失敗",error.message||"請稍後重試");
     document.getElementById("syncProgress").classList.add("sync-progress-error");
     showToast("同步失敗，已保存的紀錄仍可使用。","error",5000);
@@ -3803,7 +4048,7 @@ const pageMeta = {
     catalogPage: ["卡池圖鑑", "查詢歷次 UP、瀏覽開放時程與雙服比較"],
     progressPage: ["人形與軍備", "人形、武器與專武組合的完整統計"],
     appearancePage: ["特殊招募", "新裝採購與神秘箱的限定、稀有獎品分析"],
-    recordsPage: ["資料中心", "同步、帳號、匯入匯出與原始紀錄"]
+    recordsPage: ["資料中心", "管理帳號、同步與備份紀錄、更新程式與資料"]
 };
 
 function getDetailStatByName(name) {
@@ -3827,16 +4072,16 @@ function openDetailDrawer(name) {
   document.getElementById("detailDrawerTitle").textContent = name;
   document.getElementById("detailDrawerSubtitle").textContent = `${stat.poolIds.size || 1} 期卡池｜${stat.upCount} 次 UP｜${stat.offRateCount} 次歪`;
   document.getElementById("drawerOverview").innerHTML = `
-    <div class="drawer-hero">${artPath ? `<img src="${escapeHtml(artPath)}" alt="">` : ""}<div><span>平均 UP 取得成本</span><strong>${stat.upCount ? `${(stat.acquisitionPulls / stat.upCount).toFixed(1)} 抽` : "-"}</strong><small>只計已取得的 UP</small></div></div>
-    <div class="drawer-kpis"><div><span>已取得 UP 累計抽數</span><strong>${stat.acquisitionPulls}</strong></div><div><span>出橙機率</span><strong>${efficiency.rate}</strong></div><div><span>UP 命中率</span><strong>${efficiency.upRate}</strong></div><div><span>已取得 UP</span><strong>${stat.upCount}</strong></div></div>
-    <div class="drawer-mini-chart">${stat.upPullDetails.map((item, index) => `<div><i style="height:${Math.max(8, Math.min(item.count, 100))}%"></i><span>${item.count}</span><small>#${index + 1}</small></div>`).join("") || `<p>尚未取得 UP</p>`}</div>`;
+    <div class="drawer-hero">${artPath ? `<img src="${escapeHtml(artPath)}" alt="">` : ""}<div><span>平均 UP 抽數</span><strong>${stat.upCount ? `${(stat.acquisitionPulls / stat.upCount).toFixed(1)} 抽` : "-"}</strong><small>只計已獲取的 UP</small></div></div>
+    <div class="drawer-kpis"><div><span>已獲取 UP 累計抽數</span><strong>${stat.acquisitionPulls}</strong></div><div><span>菁英機率</span><strong>${efficiency.rate}</strong></div><div><span>UP 命中率</span><strong>${efficiency.upRate}</strong></div><div><span>已獲取 UP</span><strong>${stat.upCount}</strong></div></div>
+    <div class="drawer-mini-chart">${stat.upPullDetails.map((item, index) => `<div><i style="height:${Math.max(8, Math.min(item.count, 100))}%"></i><span>${item.count}</span><small>#${index + 1}</small></div>`).join("") || `<p>尚未獲取 UP</p>`}</div>`;
   const poolGroups = [...stat.poolIds].map(periodId => {
     const details = stat.upPullDetails.filter(item => item.periodId === periodId);
     const definition = window.gf2PoolResolver.definitionForKey(poolMap, periodId);
-    return `<article><span>${escapeHtml(definition?.displayName || "未識別期別")}</span><strong>${details.length} 次 UP</strong><small>${details.map(item => item.count ?? "成本未知").join("、") || "無出貨"}</small></article>`;
+    return `<article><span>${escapeHtml(definition?.displayName || "未識別期別")}</span><strong>${details.length} 次 UP</strong><small>${details.map(item => item.count ?? "成本未知").join("、") || "無獲取"}</small></article>`;
   });
   document.getElementById("drawerPools").innerHTML = `<div class="drawer-pool-list">${poolGroups.join("") || "尚無卡池履歷"}</div>`;
-  document.getElementById("drawerRecords").innerHTML = `<div class="drawer-record-list">${itemRecords.slice(0, 50).map(record => `<button data-record-name="${escapeHtml(name)}"><span>${escapeHtml(record.time)}</span><strong>${escapeHtml(record.source)}</strong><small>POOL ${escapeHtml(record.poolId || "-")}</small></button>`).join("") || "尚無原始出貨紀錄"}</div>`;
+  document.getElementById("drawerRecords").innerHTML = `<div class="drawer-record-list">${itemRecords.slice(0, 50).map(record => `<button data-record-name="${escapeHtml(name)}"><span>${escapeHtml(record.time)}</span><strong>${escapeHtml(record.source)}</strong><small>POOL ${escapeHtml(record.poolId || "-")}</small></button>`).join("") || "尚無原始獲取紀錄"}</div>`;
   document.querySelectorAll("[data-drawer-tab]").forEach((button, index) => button.classList.toggle("active", index === 0));
   document.querySelectorAll(".drawer-panel").forEach((panel, index) => panel.classList.toggle("active", index === 0));
   openAppOverlay("detailDrawerShell");
@@ -3853,12 +4098,10 @@ function initArchitecturePrototype() {
     const averageValue = document.getElementById(averageId);
     if (!averageValue) return;
     const row = averageValue.closest(".stat-row");
-    row.querySelector(".stat-label").textContent = "平均出貨間隔";
-    row.insertAdjacentHTML("afterend", `<div class="stat-row up-cost-row"><span class="stat-label">UP 平均成本</span><span class="stat-value" id="${upAverageId}">-</span></div>`);
+    row.insertAdjacentHTML("afterend", `<div class="stat-row up-cost-row"><span class="stat-label">平均 UP 抽數</span><span class="stat-value" id="${upAverageId}">-</span></div>`);
   });
   const standardAverageRow = document.getElementById("standardAverage")?.closest(".stat-row");
-  if (standardAverageRow) standardAverageRow.querySelector(".stat-label").textContent = "平均出貨間隔";
-  standardAverageRow?.insertAdjacentHTML("afterend", `<div id="standardUpAverageRow" class="stat-row neutral-mechanic-row"><span class="stat-label">UP 平均成本</span><span class="stat-value">不適用</span></div><div id="standardUpRateRow" class="stat-row neutral-mechanic-row"><span class="stat-label">UP 命中率</span><span class="stat-value">不適用</span></div><div id="standardUpSummaryRow" class="stat-row neutral-mechanic-row"><span class="stat-label">UP／歪</span><span class="stat-value">不適用</span></div>`);
+  standardAverageRow?.insertAdjacentHTML("afterend", `<div id="standardUpAverageRow" class="stat-row neutral-mechanic-row"><span class="stat-label">平均 UP 抽數</span><span class="stat-value">不適用</span></div><div id="standardUpRateRow" class="stat-row neutral-mechanic-row"><span class="stat-label">UP 命中率</span><span class="stat-value">不適用</span></div><div id="standardUpSummaryRow" class="stat-row neutral-mechanic-row"><span class="stat-label">UP／歪</span><span class="stat-value">不適用</span></div>`);
 
   ["target", "weapon", "selectChar", "selectWeapon"].forEach(prefix => {
     const upAverageRow = document.getElementById(`${prefix}UpAverage`)?.closest(".stat-row");
@@ -3874,7 +4117,7 @@ function initArchitecturePrototype() {
     const heading = card.querySelector("h3");
     heading.innerHTML = `<span class="pool-title"><span class="pool-icon" aria-hidden="true">${poolIcons[index]}</span><span>${poolName}</span></span>`;
     if (poolName.startsWith("自選")) {
-      heading.insertAdjacentHTML("beforeend", `<span class="pool-mechanic-tag" title="實際 UP 率包含首橙保底；現有紀錄不足時不推算排除保底後的勝率。">首橙保底 UP</span>`);
+      heading.insertAdjacentHTML("beforeend", `<span class="pool-mechanic-tag" title="實際 UP 率包含首次菁英保底；現有紀錄不足時不推算排除保底後的勝率。">首次菁英保底 UP</span>`);
     }
     card.insertAdjacentHTML("beforeend", `<div class="card-analysis-footer"><span>查看分析</span><b aria-hidden="true">→</b></div>`);
     const firstStatRow = card.querySelector(".stat-row");
@@ -3916,7 +4159,6 @@ function initArchitecturePrototype() {
   }));
   document.querySelector("[data-data-action='sync']")?.addEventListener("click", () => document.getElementById("realSyncBtn").click());
   document.querySelector("[data-data-action='account']")?.addEventListener("click", () => document.getElementById("accountSwitcherBtn").click());
-  document.querySelector("[data-data-action='import']")?.addEventListener("click", () => document.getElementById("importBtn").click());
   document.querySelector("[data-data-action='export']")?.addEventListener("click", () => document.getElementById("exportBtn").click());
   document.querySelector("[data-data-action='external']")?.addEventListener("click", openExternalAcquisitionModal);
 }
@@ -3945,8 +4187,8 @@ function initOverviewCardModesAndSlider() {
     ]
   };
   const modeFields = {
-    efficiency: [{ key: "total", label: "總抽數" }, { key: "elite", label: "菁英數／出橙資訊" }, { key: "eliteAverage", label: "平均菁英出貨間隔" }],
-    up: [{ key: "upAverage", label: "UP 平均成本" }, { key: "upRate", label: "UP 命中率" }, { key: "upSummary", label: "UP／歪" }],
+    efficiency: [{ key: "total", label: "總抽數" }, { key: "elite", label: "菁英數" }, { key: "eliteAverage", label: "平均菁英抽數" }],
+    up: [{ key: "upAverage", label: "平均 UP 抽數" }, { key: "upRate", label: "UP 命中率" }, { key: "upSummary", label: "UP／歪" }],
     luck: [{ key: "best", label: "最歐" }, { key: "worst", label: "最非" }, { key: "worstWithOff", label: "最非含歪" }]
   };
   const allFields = Object.entries(modeFields).flatMap(([group, fields]) => fields.map(field => ({ ...field, group })));
@@ -3988,7 +4230,7 @@ function initOverviewCardModesAndSlider() {
   const renderCustomOptions = () => {
     const selected = new Set(customFields);
     const focusedField = customOptions.contains(document.activeElement) ? document.activeElement.value : null;
-    const groupLabels = { efficiency: "出貨效率", up: "UP 表現", luck: "歐非紀錄" };
+    const groupLabels = { efficiency: "獲取效率", up: "UP 表現", luck: "歐非紀錄" };
     customOptions.innerHTML = allFields.map(field => {
       const order = customFields.indexOf(field.key);
       return `<label data-field-group="${field.group}"><input type="checkbox" value="${field.key}"${selected.has(field.key) ? " checked" : ""}><b>${order >= 0 ? order + 1 : ""}</b><span><small>${groupLabels[field.group]}</small>${field.label}</span></label>`;
@@ -4119,6 +4361,7 @@ function navigateToPage(targetId, options = {}) {
   document.getElementById("pageTitle").textContent = title;
   document.getElementById("pageSubtitle").textContent = subtitle;
 
+  if (targetId === "specialPage") window.specialRecords?.visit();
   if (targetId === "catalogPage") poolCatalogController?.refresh();
   if (targetId === "historyPage" && options.poolName) {
     recruitmentAnalysisState.category = getPoolCategory(options.poolName);
@@ -4126,6 +4369,7 @@ function navigateToPage(targetId, options = {}) {
     recruitmentAnalysisState.selectedEventId = options.eventId || null;
     if (options.eventId) recruitmentAnalysisState.eliteFilter = "all";
     recruitmentAnalysisState.selectedPeriodKey = null;
+    recruitmentAnalysisState.elitePeriodKey = null;
     syncRecruitmentSelectors();
     renderRecruitmentAnalysis();
     document.getElementById("historyPage").dataset.poolType = options.poolType || "";
@@ -4205,17 +4449,21 @@ function initRecruitmentAnalysisInteractions() {
 
   document.getElementById("analysisCategoryTabs")?.addEventListener("click", event => {
     const button = event.target.closest("[data-analysis-category]");
-    if (!button) return;
+    if (!button || button.dataset.analysisCategory === recruitmentAnalysisState.category) return;
     recruitmentAnalysisState.category = button.dataset.analysisCategory;
     recruitmentAnalysisState.poolName = recruitmentPoolGroups[recruitmentAnalysisState.category][0];
     recruitmentAnalysisState.selectedEventId = null;
     recruitmentAnalysisState.selectedPeriodKey = null;
+    recruitmentAnalysisState.elitePeriodKey = null;
     renderRecruitmentAnalysis();
   });
-  document.getElementById("analysisPoolFilter")?.addEventListener("change", event => {
-    recruitmentAnalysisState.poolName = event.target.value;
+  document.getElementById("analysisPoolTabs")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-analysis-pool]");
+    if (!button || button.dataset.analysisPool === recruitmentAnalysisState.poolName) return;
+    recruitmentAnalysisState.poolName = button.dataset.analysisPool;
     recruitmentAnalysisState.selectedEventId = null;
     recruitmentAnalysisState.selectedPeriodKey = null;
+    recruitmentAnalysisState.elitePeriodKey = null;
     renderRecruitmentAnalysis();
   });
   document.querySelector(".elite-history-actions")?.addEventListener("click", event => {
@@ -4227,15 +4475,31 @@ function initRecruitmentAnalysisInteractions() {
     renderRecruitmentAnalysis();
   });
   document.querySelector(".elite-history-shell")?.addEventListener("click", event => {
+    if (event.target.closest("[data-clear-elite-period]")) {
+      recruitmentAnalysisState.elitePeriodKey = null;
+      renderRecruitmentAnalysis();
+      document.querySelector(".elite-history-actions [data-elite-view].active")?.focus({preventScroll:true});
+      return;
+    }
     const eventButton = event.target.closest("[data-analysis-event]");
     if (eventButton) {
-      recruitmentAnalysisState.selectedEventId = eventButton.dataset.analysisEvent;
-      renderRecruitmentAnalysis();
+      const selected = getOrangeHistory(recruitmentAnalysisState.poolName).history.find(item => item.eventId === eventButton.dataset.analysisEvent);
+      if (!selected) return;
+      selectEliteEvent(selected);
+      const detail = document.getElementById("eliteEventDetail");
+      detail.focus({preventScroll:true});
+      revealRecruitmentElement(detail);
       return;
     }
     if (event.target.closest("[data-close-event-detail]")) {
-      recruitmentAnalysisState.selectedEventId = null;
-      renderEliteEventDetail(null);
+      const selectedButton = document.querySelector(".elite-history-shell :not(.hidden) > [data-analysis-event].selected");
+      selectEliteEvent(null);
+      selectedButton?.focus();
+      return;
+    }
+    const openPeriod = event.target.closest("[data-open-elite-period]");
+    if (openPeriod) {
+      revealPeriodEvent(openPeriod.dataset.openElitePeriod);
       return;
     }
     const openRecord = event.target.closest("[data-open-record]");
@@ -4322,8 +4586,13 @@ function initRecruitmentAnalysisInteractions() {
   document.getElementById("periodHistoryList")?.addEventListener("toggle", event => {
     const card = event.target.closest?.("[data-period-key]");
     if (!card) return;
-    recruitmentAnalysisState.selectedPeriodKey = card.open ? card.dataset.periodKey : null;
+    if (card.open) recruitmentAnalysisState.selectedPeriodKey = card.dataset.periodKey;
+    else if (recruitmentAnalysisState.selectedPeriodKey === card.dataset.periodKey) recruitmentAnalysisState.selectedPeriodKey = null;
   }, true);
+  document.getElementById("periodHistoryList")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-show-elite-period]");
+    if (button) showPeriodInEliteHistory(button.closest("[data-period-key]").dataset.periodKey);
+  });
   renderRecruitmentAnalysis();
 }
 
@@ -4363,10 +4632,8 @@ function initLayoutControls() {
   initPanelTabs("[data-progress-target]", ".progress-panel", "progressTarget");
   initPanelTabs("[data-appearance-target]", ".appearance-panel", "appearanceTarget");
   initDropdownMenus();
-  document.getElementById("moreFunctionsBtn").addEventListener("click", () => {
-    document.getElementById("updateNoticeBadge").classList.add("hidden");
-    document.getElementById("moreFunctionsBtn").setAttribute("aria-label", "更多功能");
-  });
+  initUtilitiesDialog();
+  document.getElementById("moreFunctionsBtn").addEventListener("click", dismissUpdateNotice);
   initMetricInfo();
   initOverlayControls();
   initTabKeyboardNavigation();
@@ -4412,6 +4679,30 @@ function initDropdownMenus() {
     setOpen(open, false);
     open.querySelector(".dropdown-btn")?.focus({preventScroll:true});
   });
+}
+
+function openUtilitiesDialog(key) {
+  const dialog = document.getElementById("utilitiesDialog");
+  for (const group of dialog.querySelectorAll("[data-utility-group]")) {
+    group.hidden = group.dataset.utilityGroup !== key;
+    if (!group.hidden) document.getElementById("utilitiesTitle").textContent = group.dataset.title;
+  }
+  dialog.showModal();
+}
+
+function initUtilitiesDialog() {
+  const dialog = document.getElementById("utilitiesDialog");
+  document.querySelectorAll("[data-utility-open]").forEach(button => {
+    button.addEventListener("click", () => {
+      const trigger = button.closest("#moreFunctionsMenu") ? document.getElementById("moreFunctionsBtn") : button;
+      trigger.focus({preventScroll: true});
+      if (button.dataset.utilityOpen === "updates") dismissUpdateNotice();
+      openUtilitiesDialog(button.dataset.utilityOpen);
+    });
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target.closest("[data-utility-close]")) dialog.close();
+  }, true);
 }
 
 function initMetricInfo() {
@@ -4461,6 +4752,117 @@ function initMetricInfo() {
   window.addEventListener("scroll", reposition, {passive:true});
 }
 
+function planAccountData() {
+  const resolver = window.gf2PoolResolver;
+  const active = resolver.serverKey(poolMap.serverKey) || resolver.serverKey(poolMap.server);
+  return [["定向採購","character",80], ["軍備提升","weapon",70]].map(([source,kind,cap])=>{
+    const groups = getPityGroups(source);
+    const rows = active ? groups.find(group=>resolver.recordServer(poolMap,group[0],poolMap.server) === active) :
+      groups.length === 1 ? groups[0] : null;
+    const owned = new Map(aggregateUnitsV12(kind).map(unit => [unit.name, unit.ownedCount]));
+    const ids = new Set((rows || []).filter(record => record.rarity === "橙色").map(record => createRecordId(record)));
+    const history = getUpJourneys(source).filter(event => ids.has(event.eventId) && event.probabilityEligible);
+    const revision = rows?.length ? createRecordId(rows.at(-1)) : null;
+    return {owned, history, revision, ...window.gf2RecruitmentTools.latestPity(rows || [],cap,getUpClassification,getRecordPullCount)};
+  });
+}
+
+recruitmentPlanUI = window.gf2RecruitmentToolsUI.mountPlan({
+  targets() {
+    const targets = new Map(Object.entries(signatureMap).map(([doll,weapon])=>[doll,{doll,weapon}]));
+    for (const entry of [...(poolCatalogData?.entries || []), ...(poolCatalogData?.forecastData?.cnDebuts || [])]) {
+      if (!entry.doll) continue;
+      const previous = targets.get(entry.doll);
+      targets.set(entry.doll, {...previous,doll:entry.doll,weapon:previous?.weapon || entry.weapon});
+    }
+    return [...targets.values()];
+  },
+  readAccount: () => accountContext?.accountId || "local",
+  readData: planAccountData,
+  readSchedule: () => poolCatalogController?.planSchedule() || new Map(),
+  onChange: () => poolCatalogController?.refresh(),
+  escape: escapeHtml,
+  showPage() {
+    navigateToPage("catalogPage");
+    document.getElementById("openRecruitmentPlan").click();
+    window.scrollTo(0, 0);
+  },
+  portrait: name => {
+    const role = characterArtMap.roles?.[name];
+    const art = role?.display || characterArtMap.catalogPreviews?.[name]?.path || role?.head;
+    return characterIdentityV12(name).watermark + renderVisualArt(art, "plan-art", name);
+  }
+});
+const openRecruitmentReport = window.gf2RecruitmentToolsUI.mountReport({
+  readIdentity: () => ({nickname:accountInfo?.name || "",uid:accountInfo?.uid || ""})
+});
+
+
+function initItemPicker() {
+  const dialog = document.getElementById("itemPicker");
+  const query = document.getElementById("pickerQuery");
+  const results = document.getElementById("pickerResults");
+  const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[\s·‐‑–—-]/gu,"");
+  let select;
+  let entries;
+  let weapon;
+
+  function filter() {
+    const term = normalize(query.value);
+    const matches = entries.filter(entry => entry.key.includes(term));
+    results.innerHTML = matches.map(({name, paired}) => {
+      const art = weapon ? weaponArtMap.weapons?.[name] || weaponArtMap.catalogPreviews?.[name]?.path :
+        characterArtMap.roles?.[name]?.head || characterArtMap.catalogPreviews?.[name]?.path;
+      return `<button type="button" data-item="${escapeHtml(name)}" aria-pressed="${select.value === name}">
+        ${renderVisualArt(art, weapon ? "picker-weapon" : "picker-head", name, "", true)}
+        <span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(paired)}</small></span></button>`;
+    }).join("") || "<p>找不到符合的項目</p>";
+    results.scrollTop = 0;
+  }
+
+  function choose(button) {
+    if (!button) return;
+    select.value = button.dataset.item;
+    select.dispatchEvent(new Event("change", {bubbles:true}));
+    dialog.close();
+    select.focus();
+  }
+
+  for (const trigger of document.querySelectorAll("[data-picker]")) {
+    trigger.addEventListener("click", () => {
+      select = document.getElementById(trigger.dataset.picker);
+      weapon = select.id === "externalItemName" && document.getElementById("externalItemType").value === "weapon";
+      const pairs = new Map(Object.entries(signatureMap));
+      for (const row of [...(poolCatalogData?.entries || []), ...(poolCatalogData?.forecastData?.cnDebuts || [])]) {
+        if (row.doll && row.weapon && !pairs.has(row.doll)) pairs.set(row.doll,row.weapon);
+      }
+      const lookup = weapon ? new Map([...pairs].map(([name, item]) => [item,name])) : pairs;
+      entries = [...select.options].filter(option => option.value && !option.disabled).map(option => {
+        const name = option.value;
+        const paired = lookup.get(name) || "";
+        return {name, paired, key:normalize(name) + "|" + normalize(paired)};
+      });
+      document.getElementById("pickerTitle").textContent = weapon ? "選擇武器" : "選擇人形";
+      query.value = "";
+      filter();
+      dialog.showModal();
+      query.focus();
+    });
+  }
+  query.addEventListener("input", filter);
+  query.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    const first = results.querySelector("button");
+    if (event.key === "ArrowDown") first?.focus();
+    if (event.key === "Enter") {
+      event.preventDefault();
+      choose(first);
+    }
+  });
+  results.addEventListener("click", event => choose(event.target.closest("[data-item]")));
+}
+
+initItemPicker();
 initLayoutControls();
 initCardScroll();
 async function initializeApp() {
@@ -4468,5 +4870,5 @@ async function initializeApp() {
   await loadRecords();
   await loadConfigToUI();
 }
-runAccountOperation(initializeApp);
+window.addEventListener("DOMContentLoaded", () => runAccountOperation(initializeApp), {once:true});
 void showLaunchUpdateNotice();

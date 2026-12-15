@@ -9,6 +9,7 @@ const outputDir = path.join(ROOT, "assets", "weapons");
 const mapPath = path.join(ROOT, "weaponArtMap.json");
 
 const traditionalNames = {
+  "告死鸟": "告死鳥",
   "阈限风暴": "閾限風暴",
   "盖娅终结": "蓋婭終結", "天鹅之死": "天鵝之死", "恶兆之钥": "惡兆之鑰",
   "斯诺特拉": "斯諾特拉", "毕宿五": "畢宿五",
@@ -34,9 +35,7 @@ const traditionalNames = {
   "喧闹恶灵": "喧鬧惡靈"
 };
 
-async function main() {
-  fs.mkdirSync(outputDir, { recursive: true });
-  const html = await (await fetch(PAGE_URL)).text();
+function parseWeaponPage(html) {
   const pattern = /<a href="\/weapon\/([^"]+_5)"[^>]*>[\s\S]*?<img[^>]+src="([^"]+_5_1024\.png)"[^>]*>[\s\S]*?<div[^>]*>([^<]+)<\/div><\/a>/g;
   const entries = [];
   let match;
@@ -45,6 +44,12 @@ async function main() {
   }
   if (!entries.length) throw new Error("No elite weapon entries found");
 
+  return entries;
+}
+
+async function main() {
+  fs.mkdirSync(outputDir, { recursive: true });
+  const entries = parseWeaponPage(await (await fetch(PAGE_URL)).text());
   const map = { weapons: {}, source: PAGE_URL, rarity: 5 };
   await Promise.all(entries.map(async entry => {
     const filename = `${entry.id.replace(/[^a-zA-Z0-9_-]/g, "-")}.webp`;
@@ -63,7 +68,9 @@ async function main() {
   console.log(`Downloaded/indexed ${entries.length} elite weapons.`);
 }
 
-main().catch(error => {
+module.exports = {parseWeaponPage, traditionalNames, PAGE_URL};
+
+if (require.main === module) main().catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

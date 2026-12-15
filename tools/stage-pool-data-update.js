@@ -4,6 +4,8 @@ const {spawnSync} = require("node:child_process");
 const {validateCatalogData} = require("../src/catalog-data-format");
 const {downloadAndOptimize, officialArtworkUrl} = require("./update-cn-role-assets");
 
+const {stageCn} = require("./cn-pool-notices");
+const {stageWeapons} = require("./stage-weapon-art");
 const root = path.resolve(__dirname, "..");
 const rolePage = "https://gf2.sunborngame.com/main/roleInfo";
 const taiwanFeed = "https://steamcommunity.com/games/3308670/rss/?l=tchinese";
@@ -83,6 +85,7 @@ function proposedRows(report, calendar, signatures, now, manual) {
 function proposedArtwork(report, calendar, artwork, manual) {
   const planned = [];
   const knownNames = new Set([...Object.keys(artwork.roles), ...Object.keys(artwork.catalogPreviews || {}),
+    ...calendar.entries.map(entry => entry.doll),
     ...(calendar.forecastData.cnDebuts || []).map(entry => entry.doll)]);
   for (const source of report.sources) {
     if (source.server !== "cn" || source.url !== rolePage) continue;
@@ -103,8 +106,8 @@ function proposedArtwork(report, calendar, artwork, manual) {
         continue;
       }
       const files = [];
-      if (!existing?.display) files.push({field: "display", dir: "displays", url: displayUrl, size: 900});
-      if (!existing?.illustration) files.push({field: "illustration", dir: "illustrations", url: illustrationUrl, size: 820});
+      if (!existing?.display) files.push({field: "display", dir: "displays", url: displayUrl});
+      if (!existing?.illustration) files.push({field: "illustration", dir: "illustrations", url: illustrationUrl});
       if (files.length) planned.push({id, name: canonical, files});
     }
   }
@@ -115,13 +118,16 @@ function planUpdate(report, current, now = Date.now()) {
   if (!Array.isArray(report.sources) || !report.sources.length || report.sources.some(source => source.error)) {
     throw new Error("巡檢來源讀取失敗，已停止產生更新");
   }
-  const {artwork, signatures} = current;
+  const artwork = current.artwork;
+  const signatures = {...current.signatures};
   const calendar = structuredClone(current.calendar);
   const manual = [];
   const rows = proposedRows(report, calendar, signatures, now, manual);
+  const cn = stageCn(report, calendar, signatures, now, manual);
+  rows.push(...cn.rows);
   const roles = proposedArtwork(report, calendar, artwork, manual);
   validateCatalogData("poolCatalog.json", calendar);
-  return {calendar, rows, roles, manual};
+  return {calendar, signatures, selections: cn.selections, rows, roles, manual};
 }
 
 function nextVersion(previous, now) {
@@ -141,18 +147,30 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
   const calendarFile = path.join(directory, "poolCatalog.json");
   const artworkFile = path.join(directory, "characterArtMap.json");
   const artwork = readJson(artworkFile);
+  const signatureFile = path.join(directory, "signatureMap.json");
+  const priorSignatures = readJson(signatureFile);
   const plan = planUpdate(report, {calendar: readJson(calendarFile), artwork,
-    signatures: readJson(path.join(directory, "signatureMap.json"))}, now);
-  const {rows, roles, manual} = plan;
-  const files = [];
+    signatures: priorSignatures}, now);
+  const {rows, roles, manual, selections} = plan;
+  const weaponFile = path.join(directory, "weaponArtMap.json");
+  const weapons = readJson(weaponFile);
+  const oldWeaponMap = fs.readFileSync(weaponFile);
+  const previousWeapons = JSON.stringify(weapons.weapons);
+  const files = await stageWeapons(directory, report, plan, weapons);
+  const weaponChanged = JSON.stringify(weapons.weapons) !== previousWeapons;
+  if (weaponChanged) writeJson(weaponFile, weapons);
+  if (JSON.stringify(plan.signatures) !== JSON.stringify(priorSignatures)) {
+    writeJson(signatureFile, plan.signatures);
+    files.push("signatureMap.json");
+  }
   if (roles.length) {
     for (const {id, name, files: assets} of roles) {
       const role = {...artwork.roles[name], officialId: Number(id)};
-      for (const {field, dir, url, size} of assets) {
+      for (const {field, dir, url} of assets) {
         const file = `assets/roles/${dir}/cn-${id}.webp`;
         const target = path.join(directory, file);
         if (fs.existsSync(target)) throw new Error(`美術輸出路徑已存在 ${file}`);
-        await download(url, target, size);
+        await download(url, target);
         role[field] = "../" + file;
         files.push(file);
       }
@@ -161,21 +179,23 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
     artwork.sources = [...new Set([...(artwork.sources || [artwork.source].filter(Boolean)), rolePage])];
     artwork.generatedAt = new Date(now).toISOString();
     writeJson(artworkFile, artwork);
-    const weaponFile = path.join(directory, "weaponArtMap.json");
-    const oldWeaponMap = fs.readFileSync(weaponFile);
+  }
+  if (roles.length || weaponChanged) {
+    const oldArtwork = fs.readFileSync(artworkFile);
     run(directory, "python3", "tools/generateArtInsets.py");
-    files.push("characterArtMap.json");
+    if (roles.length || !oldArtwork.equals(fs.readFileSync(artworkFile))) files.push("characterArtMap.json");
     if (!oldWeaponMap.equals(fs.readFileSync(weaponFile))) files.push("weaponArtMap.json");
   }
-  if (rows.length) {
+  if (rows.length || selections.length) {
     // Keep existing calendar entries one per line to make reviewing dates easier.
     const format = (key, value) => {
       const lines = value.map(entry => "    " + JSON.stringify(entry));
       return `  "${key}": [\n${lines.join(",\n")}\n  ]`;
     };
     const currentText = fs.readFileSync(calendarFile, "utf8");
-    const oldEntries = /  "entries": \[\r?\n[\s\S]*?\r?\n  \](?=,)/;
-    if (oldEntries.test(currentText)) fs.writeFileSync(calendarFile, currentText.replace(oldEntries, () => format("entries", plan.calendar.entries)));
+    const next = currentText.replace(/  "(entries|selections)": \[\r?\n[\s\S]*?\r?\n  \](?=,)/g,
+      (_, key) => format(key, plan.calendar[key]));
+    if (JSON.stringify(JSON.parse(next)) === JSON.stringify(plan.calendar)) fs.writeFileSync(calendarFile, next);
     else writeJson(calendarFile, plan.calendar);
     files.push("poolCatalog.json");
   }
@@ -187,16 +207,32 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
     run(directory, process.execPath, "tools/prepare-data-update.js", "--check");
     files.push("data-update-manifest.json");
   }
-  return {version, files, rows, roles, manual};
+  return {version, files, rows, roles, selections, manual};
 }
 
-function reviewText({version, rows, roles, manual}) {
+function reviewText({version, files, rows, roles, selections, manual}) {
   const lines = [version ? `## GF2GT 資料更新 ${version}` : "## 本次沒有可自動更新的資料"];
-  if (rows.length) lines.push("", "### 卡池時程（台灣時間）", "", ...rows.map(row =>
-    `- ${row.action} ${row.doll}／${row.weapon} · ${row.startsAt} 至 ${row.endsAt} · [官方公告](${row.source})`));
+  if (rows.length || selections.length) {
+    lines.push("", "### 卡池時程（台灣時間，結束時間為關池時刻）", "");
+    for (const row of [...rows, ...selections]) {
+      const name = row.title ? row.title + " · " + row.dolls.join("、") + " ／ " + row.weapons.join("、")
+        : row.doll + " ／ " + row.weapon;
+      lines.push("- " + (row.server === "cn" ? "陸服" : "台港澳") + " " + (row.action || "新增") + " " + name
+        + " · " + row.startsAt + " 至 " + row.endsAt + " · [官方公告](" + (row.sourceUrl || row.source) + ")"
+        + (row.endSourceUrl ? " · [活動海報](" + row.endSourceUrl + ")" : ""));
+    }
+    if (selections.length || rows.some(row => row.server === "cn")) {
+      lines.push("", "陸服開池採預定維護結束時間，合併前請核對活動海報及實際開服時間。");
+    }
+  }
+  const weaponFiles = files.filter(file => file.startsWith("assets/weapons/"));
+  if (weaponFiles.length) lines.push("", "### 新增專武圖", "", ...weaponFiles.map(file => "- " + file));
   if (roles.length) lines.push("", "### 陸服官網美術", "", ...roles.map(role =>
     `- ${role.name} · ${role.files.map(asset => asset.field === "display" ? "展示圖" : "立繪").join("、")} · [官方角色頁](${rolePage})`));
-  if (manual.length) lines.push("", `有 ${manual.length} 筆候選資料需人工核對，請見巡檢附件。`);
+  if (manual.length) {
+    lines.push("", "### 待核對", "");
+    for (const item of manual) lines.push("- " + item.item + " · " + item.reason + " · [來源](" + item.source + ")");
+  }
   if (version) lines.push("", "資料格式、圖片與更新清單已驗證。合併後，使用者可在 GF2GT 更新資料表與美術。");
   return lines.join("\n") + "\n";
 }

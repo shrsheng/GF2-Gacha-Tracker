@@ -1,19 +1,19 @@
 {
   "name": "gf2-gacha-tool",
-  "version": "2.5.0",
+  "version": "2.6.3",
   "description": "少女前線2：追放 抽卡統計工具",
   "main": "main.js",
   "author": "LiaoSAM",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "test": "npm run test:overview && node tests/pool-catalog.test.js",
+    "test": "npm run test:overview && node tests/pool-catalog.test.js && node tests/recruitment-tools.test.js",
     "data:items": "node tools/generateItemMap.js",
     "test:overview": "node tests/overview-stats.test.js && node tests/overview-ui-contract.test.js && node tests/recruitment-analysis-ui.test.js && node tests/progress-ui-v12.test.js && node tests/external-acquisitions.test.js && node tests/character-art-assets.test.js && node tests/pool-resolver.test.js && node tests/historical-acceptance.test.js && node tests/pool-table-parser.test.js && node tests/period-history.test.js && node tests/record-pagination.test.js && node tests/sync-stability.test.js && node tests/data-consistency.test.js",
     "dist": "electron-builder"
   },
   "dependencies": {
-    "protobufjs": "8.6.6"
+    "protobufjs": "8.8.1"
   },
   "devDependencies": {
     "electron": "44.12.1",
@@ -47,6 +47,7 @@
       "icon": "assets/icon.ico"
     },
     "nsis": {
+      "artifactName": "GF2GT-Setup-v${version}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,

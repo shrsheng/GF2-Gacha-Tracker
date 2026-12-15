@@ -13,7 +13,9 @@ const source=fs.readFileSync(path.join(root,"main.js"),"utf8");
 const requireLocal=createRequire(path.join(root,"main.js"));
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),"gf2-sync-test-"));
 const handlers=new Map();
+let openedFolder;
 const electron={
+  shell:{openPath:async folder=>{openedFolder=folder;return ""; }},
   app:{getPath:()=>dir,getVersion:()=>requireLocal("./package.json").version,whenReady:()=>({then(){}}),on(){}},
   ipcMain:{handle:(name,fn)=>handlers.set(name,fn)}
 };
@@ -94,6 +96,7 @@ async function testVerificationUI(){
   const pending=canExtend=>({...baseResult,stopReason:{kind:"identity-verification",message:"等待驗證"},
     verification:{status:"pending",pages:8,canExtend,probes:[]}});
   const responses=[pending(true),pending(false),{...baseResult,stopReason:null,
+    lastSync:{at:"2026-12-12T04:00:00.000Z",partial:false},
     verification:{status:"confirmed-user",pages:0,probes:[]},
     completed:syncService.POOL_TYPES.map(poolType=>({poolType,mode:"full",pages:1,elapsedMs:1}))}];
   const getElementById=id=>{
@@ -110,16 +113,22 @@ async function testVerificationUI(){
   const ui=vm.createContext({document:{getElementById},accountContext:{accountId:"ui-test",revision:1},
     setTimeout: (callback, delay) => { const id = ++timerId; timers.set(id, {callback, delay}); return id; },
     clearTimeout: id => timers.delete(id),
-    accountInfo:{server:"台港澳服",uid:"ui-uid",name:"UI"},
+    accountInfo:{server:"台港澳服",uid:"ui-uid",name:"UI"},rawRecords:[],
     window:{gf2API:{loadConfig:async()=>({gachaUrl:"synthetic",hasAccessToken:true,verificationRequired:true}),
       syncAccount:async params=>{syncCalls.push(plain(params));return responses.shift();},
       onSyncProgress:()=>()=>{}}},
     confirm:message=>{confirmations.push(message);return confirmations.length>1;},
-    setSyncStatus(){},showToast(){},alert(){},
+    formatImportedTimestamp:value=>new Date(value*1000).toISOString(),showToast(){},alert(){},
     bindAccountAction:(id,action)=>actions.set(id,action)});
   vm.runInContext(renderer.slice(renderer.indexOf("function setSyncProgress("),renderer.indexOf("function getRarityClass(")),ui);
+  vm.runInContext(renderer.slice(renderer.indexOf("function renderLastSyncStatus("),renderer.indexOf("function showToast(")),ui);
   vm.runInContext(renderer.slice(renderer.indexOf("async function startAccountSync("),renderer.indexOf("function updateStatsDate(")),ui);
   const visible=id=>!getElementById(id).classList.contains("hidden");
+  assert.equal(getElementById("syncStatus").textContent,"");
+  vm.runInContext("renderLastSyncStatus()",ui);
+  assert.equal(getElementById("syncStatus").textContent,"尚未同步此帳號");
+  vm.runInContext("rawRecords.push({});renderLastSyncStatus()",ui);
+  assert.equal(getElementById("syncStatus").textContent,"已有招募紀錄｜無同步時間");
   await actions.get("realSyncBtn")();
   assert.equal(visible("continueSyncVerificationBtn"),true);
   assert.equal(visible("confirmSyncIdentityBtn"),false);
@@ -138,6 +147,7 @@ async function testVerificationUI(){
   assert.equal(visible("confirmSyncIdentityBtn"),false);
   assert.equal(getElementById("syncProgress").classList.contains("sync-progress-complete"),true);
   assert.equal(visible("syncProgress"),true);
+  assert.match(getElementById("syncStatus").textContent,/^上次同步 2026-12-12/);
   assert.equal(timers.size,1,"同步成功必須排程自動收合");
   const scheduled = [...timers.values()][0];
   assert.equal(scheduled.delay,2500);
@@ -158,6 +168,7 @@ try {
   const b=call("create-account",{server:"台港澳服",uid:"test-b",name:"B"});
   call("save-records",[seed("B-original")],expected());
   const bBefore=plain(checkRecords());
+  assert.equal(snapshot().account.lastSync,null);
   call("switch-account",a);
   const beforeFirst=Date.now();
   const first=await sync("quick");
@@ -173,10 +184,24 @@ try {
   const noChange=await sync("quick");
   assert.equal(noChange.addedCount,0);
   assert.equal(noChange.recordsChanged,false);
+  assert.ok(Date.parse(noChange.lastSync.at)>=Date.parse(first.lastSync.at));
+  assert.deepEqual(plain(snapshot().account.lastSync),plain(noChange.lastSync));
+  assert.equal(snapshot().account.lastSync.partial,false);
   assert.ok(noChange.pages<firstPages/2);
   assert.equal(noChange.completed.find(p=>p.poolType===3).mode,"quick");
   assert.equal(counters.mapReads,2);
   console.log(`unchanged quick: ${noChange.pages} pages, ${noChange.elapsedMs} ms`);
+  const previousStorePath=path.join(dir,"data","accounts.json");
+  const previousStore=JSON.parse(fs.readFileSync(previousStorePath,"utf8"));
+  const previousAccount=previousStore.accounts.find(account=>account.id===a);
+  delete previousAccount.lastSync;
+  const legacyTimestamp="2026-12-11T07:05:00.000Z";
+  previousAccount.syncState.pools[3].lastSuccess=legacyTimestamp;
+  Object.values(previousAccount.syncState.pools).forEach(pool=>{
+    if(pool.lastSuccess!==legacyTimestamp) pool.lastSuccess="2026-12-11T07:00:00.000Z";
+  });
+  fs.writeFileSync(previousStorePath,JSON.stringify(previousStore));
+  assert.equal(snapshot().account.lastSync.at,legacyTimestamp);
 
   // A new credential must retain the previous history as evidence. No pool
   // may commit data before that evidence is confirmed.
@@ -308,6 +333,8 @@ try {
   const partial=await sync("full");
   assert.equal(partial.failed[0].poolType,3);
   assert.equal(partial.addedCount,1);
+  assert.equal(partial.lastSync.partial,true);
+  assert.deepEqual(plain(snapshot().account.lastSync),plain(partial.lastSync));
   assert.ok(checkRecords().some(r=>r.poolType===1));
   failureKind="cursor";
   const loop=await sync("full");
@@ -403,6 +430,10 @@ try {
   assert.equal(vm.runInContext('compareCatalogVersions("2026.11.28.3","2026.11.28.3")',context),0);
   assert.equal(vm.runInContext('isNewerVersion("v2.4.0","2.3.0-beta.62")',context),true);
   assert.equal(vm.runInContext('isNewerVersion("v2.4.0","2.4.0")',context),false);
+  assert.equal(vm.runInContext('isNewerVersion("v2.6","2.5.0")',context),true);
+  assert.equal(vm.runInContext('isNewerVersion("v2.6","2.6.0")',context),false);
+  assert.equal(vm.runInContext('isNewerVersion("v2.6.1","2.6")',context),true);
+  assert.equal(vm.runInContext('isNewerVersion("v2.6-beta.1","2.6.0")',context),false);
   const configBefore=plain(call("load-config"));
   assert.throws(()=>call("save-config",{gachaUrl:"invalid"},expected()),/網址格式錯誤/);
   assert.throws(()=>call("save-config",{gachaUrl:"http://example.invalid"},expected()),/HTTPS/);
@@ -512,6 +543,8 @@ try {
   console.log("Verification UI: continue, explicit account confirmation, cancellation and completed state passed");
 
   // Exercise the online updater end-to-end using only synthetic responses.
+  await call("open-data-folder", "/unused");
+  assert.equal(openedFolder, dataFolder);
   const originalRecordsBeforeCatalog = plain(checkRecords());
   const priorSignature = fs.readFileSync(catalogA,"utf8");
   const catalogFiles = new Map();
@@ -555,6 +588,18 @@ try {
   assert.equal(updated.fileCount,1);
   assert.deepEqual(JSON.parse(fs.readFileSync(catalogA,"utf8")),{海倫:"謎語永護"});
   assert.deepEqual(plain(checkRecords()),originalRecordsBeforeCatalog);
+  const restorePath = "assets/roles/displays/cn-1089.webp";
+  const restoreTarget = path.join(dataFolder, restorePath);
+  fs.mkdirSync(path.dirname(restoreTarget), {recursive:true});
+  fs.writeFileSync(restoreTarget, "outdated");
+  const bundledImage = fs.readFileSync(path.join(root, restorePath));
+  offeredFiles = [offer(restorePath, bundledImage)];
+  catalogFiles.delete(restorePath); // Fetch must not be needed for a bundled image.
+  const restored = await call("update-item-map");
+  assert.equal(restored.restored, 1);
+  assert.equal(restored.replaced, 0);
+  assert.deepEqual(fs.readFileSync(restoreTarget), bundledImage);
+  assert.equal((await call("update-item-map")).fileCount, 0);
   offeredVersion=bundledVersion;
   await assert.rejects(call("update-item-map"),/線上資料版本較舊/);
   assert.deepEqual(plain(checkRecords()),originalRecordsBeforeCatalog);
@@ -612,6 +657,8 @@ try {
   const manualUpdate = await call("update-item-map");
   assert.equal(manualUpdate.fileCount, 10);
   assert.equal(manualUpdate.imageCount, 4);
+  assert.equal(manualUpdate.added, 4);
+  assert.ok(manualUpdate.tables.includes("poolCatalog.json"));
   assert.deepEqual(plain(call("load-pool-catalog")), correction);
   assert.equal(call("load-item-map")["10803"].name, "懺悔羅盤");
   assert.equal(call("load-signature-map")["阿斯緹亞"], "懺悔羅盤");

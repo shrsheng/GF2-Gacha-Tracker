@@ -322,6 +322,57 @@
         (pool.server === "overseas-candidate" && overseasServers.has(server)));
   }
 
+  function withMainlandFallback(map = {}, calendar, items = {}) {
+    // A mainland ID supplies the missing identifier, while the published
+    // international schedule establishes the applicable period and UP target.
+    const aliases = calendar?.aliases || {};
+    const canonical = value => {
+      const name = typeof value === "string" ? value.normalize("NFKC").trim() : "";
+      return Object.hasOwn(aliases, name) ? aliases[name] : name;
+    };
+    const byTarget = new Map();
+    for (const entry of calendar?.entries || []) {
+      const publisher = /^(hao-asia|hao-intl|hao-jp|hao-kr|dw-us)$/.test(entry.publisher) && entry.publisher;
+      const startsAt = Date.parse(entry.startsAt) / 1000;
+      const endsAt = Date.parse(entry.endsAt) / 1000;
+      if (entry.server !== "intl" || !publisher || !/^https:\/\//.test(entry.source)
+        || !Number.isSafeInteger(startsAt) || !Number.isSafeInteger(endsAt) || startsAt >= endsAt
+        || day(entry.start) !== entry.start || day(entry.end) !== entry.end) continue;
+      for (const [type, name] of [[3, entry.doll], [4, entry.weapon]]) {
+        if (!name) continue;
+        const key = JSON.stringify([type, canonical(name)]);
+        if (!byTarget.has(key)) byTarget.set(key, []);
+        byTarget.get(key).push({entry, publisher, name, startsAt, endsAt});
+      }
+    }
+    const pools = map.pools || [];
+    const fallbacks = new Map();
+    for (const pool of pools) {
+      const type = Number(pool.poolType);
+      if (![3, 4].includes(type) || serverKey(pool.server) !== "dw-cn" ||
+        pool.verificationStatus !== "regional-table" || !/^\d+$/.test(pool.poolId)) continue;
+      const featured = featuredIds(pool);
+      if (featured.length !== 1 || !/^\d+$/.test(featured[0])) continue;
+      const id = featured[0];
+      const name = canonical(items[id]?.name || pool.featuredItemName || pool.featuredFiveStar?.[0]?.name);
+      for (const {entry, publisher, name: target, startsAt, endsAt} of byTarget.get(JSON.stringify([type, name])) || []) {
+        const assigned = pools.some(other => Number(other.poolType) === type && String(other.poolId) !== String(pool.poolId)
+          && (!other.server || serverKey(other.server) === publisher) && !isCandidate(other)
+          && other.startDate && other.endDate && other.startDate <= entry.end && entry.start <= other.endDate
+          && featuredIds(other).includes(id));
+        if (assigned) continue;
+        const categoryName = type === 3 ? "定向採購" : "軍備提升";
+        const period = {poolId: String(pool.poolId), poolType: type, server: publisher, categoryName,
+          displayName: categoryName + "｜" + target + "（陸服 ID 參照）",
+          startDate: entry.start, endDate: entry.end, startTimestamp: startsAt, endTimestamp: endsAt - 1,
+          featuredFiveStar: [{id, name: target}], featuredItemName: target,
+          verificationStatus: "mainland-id-fallback", sources: [entry.source, "陸服 GachaData.bytes"]};
+        fallbacks.set(periodId(period), period);
+      }
+    }
+    return {...map, mainlandFallback: {pools: [...fallbacks.values()]}};
+  }
+
   function resolveResult(map, record, server) {
     const region = recordServer(map, record, server);
     const eligible = eligiblePeriods(map, record, region);
@@ -333,7 +384,13 @@
     ) && (inPeriod(pool, record) || hasExternalDateMatch(pool, record, region)));
     const exact = candidates.filter(pool => pool.server && (serverKey(pool.server) || pool.server) === region);
     const matches = exact.length ? exact : candidates;
-    if (matches.length !== 1) return {period:null, confidence:"unknown", reason:matches.length ? "ambiguous-period" : "missing-period"};
+    if (!matches.length) {
+      const fallbackRegion = region === "國際服" ? "hao-asia" : region;
+      const fallbacks = eligiblePeriods(map?.mainlandFallback, record, fallbackRegion).filter(pool => inPeriod(pool, record));
+      if (fallbacks.length === 1) return {period:fallbacks[0], confidence:"mainland-id", reason:null};
+      return {period:null, confidence:"unknown", reason:fallbacks.length ? "ambiguous-period" : "missing-period"};
+    }
+    if (matches.length > 1) return {period:null, confidence:"unknown", reason:"ambiguous-period"};
     const period = matches[0];
     const confidence = isCandidate(period) ? "candidate" :
       !inPeriod(period,record) ? "external-schedule" :
@@ -383,10 +440,11 @@
       const parts = JSON.parse(key);
       if (parts[0] === "period") identity = parts[2];
     } catch (_) {}
-    return (map?.pools || []).find(pool=>periodId(pool)===identity || pool.periodAliases?.includes(identity)) || null;
+    const matches = pool => periodId(pool) === identity || pool.periodAliases?.includes(identity);
+    return map?.pools?.find(matches) || map?.mainlandFallback?.pools?.find(matches) || null;
   }
 
-  const api = {timestamp,recordType,serverKey,serverKeyFromUrl,recordServer,recordIdentity,mergeRecords,periodId,mergePools,resolve,resolveResult,key,definitionForKey,isCandidate,isFeatured,poolDisplayName};
+  const api = {timestamp,recordType,serverKey,serverKeyFromUrl,recordServer,recordIdentity,mergeRecords,periodId,mergePools,withMainlandFallback,resolve,resolveResult,key,definitionForKey,isCandidate,isFeatured,poolDisplayName};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.gf2PoolResolver = api;
 })(typeof window === "undefined" ? globalThis : window);

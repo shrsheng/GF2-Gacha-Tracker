@@ -28,6 +28,12 @@ assert.ok(catalog.filterPeriods(model, {region:"intl", kind:"selection", query:"
 assert.ok(catalog.filterPeriods(model, {region:"intl", kind:"featured", query:"ots14"})
   .every(period => period.entries.every(entry => entry.doll === "OTs-14")));
 assert.equal(catalog.filterPeriods(model, {region:"cn", kind:"selection"})[0].selection.dolls.length, 24);
+const cnCards = catalog.filterPeriods(model, {region:"cn",kind:"featured"});
+const lineup = date => cnCards.find(period => period.start === date).entries.map(row => row.doll);
+assert.deepEqual(lineup("2026-09-01"), ["希麗雅","克萊妲","桑朵萊希","貝絲蒂"]);
+assert.deepEqual(lineup("2026-10-13"), ["針","伊格蕾塔","六分儀","OTs-14"]);
+assert.deepEqual(lineup("2026-11-03"), ["破壞者","希麗雅","索米","索普"]);
+assert.ok(!catalog.validateData({...data,forecastData:{...data.forecastData,teamGroups:{刀隊:["針",null]}}}));
 const chinaSelections = catalog.filterPeriods(model, {region:"cn", kind:"selection"}).map(period => period.selection);
 assert.equal(chinaSelections.filter(entry => entry.title === "重逢採購").length, 1);
 assert.equal(chinaSelections.filter(entry => entry.title === "自選採購").length, 9);
@@ -117,15 +123,6 @@ assert.equal(catalog.timelinePeriods(withCnTable, {region:"cn", query:"莉絲貝
 assert.equal(compare({year:"2027", query:"閾限風暴"})[0].doll, "卡蘿");
 assert.deepEqual(compare({comparisonKind:"changes", query:"卡羅"}), []);
 assert.deepEqual(compare({comparisonKind:"upcoming", query:"塞布麗娜"}), []);
-const scale = catalog.comparisonScale(model.comparison);
-assert.equal(scale.position(0), 0);
-assert.ok(scale.position(142) < scale.position(163));
-assert.ok(scale.position(643) <= 100);
-const signedScale = catalog.comparisonScale([{gap:-21},{gap:0},{gap:142},{gap:null}]);
-assert.ok(signedScale.position(-21) < signedScale.position(0));
-assert.ok(signedScale.position(0) < signedScale.position(142));
-assert.ok(signedScale.ticks.includes(0));
-assert.deepEqual(catalog.comparisonScale([{gap:null}]).ticks, [0, 30]);
 const projectedTogether = catalog.buildCatalog({...data, forecastData:{...data.forecastData, announcements:{
   ...data.forecastData.announcements,
   "伊格蕾塔":{start:"2027-02-11", source:"測試公告"}

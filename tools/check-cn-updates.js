@@ -3,7 +3,8 @@ const calendar = require("../poolCatalog.json");
 const characterArt = require("../characterArtMap.json");
 const weaponArt = require("../weaponArtMap.json");
 
-const noticesPage = "https://www.taptap.cn/app/190930/topic?type=official";
+const {noticesPage, enrichNotices, traditional} = require("./cn-pool-notices");
+const {parseWeaponPage, traditionalNames, PAGE_URL} = require("./download-weapon-assets");
 const rolePage = "https://gf2.sunborngame.com/main/roleInfo";
 const artHost = "gf2-cn.cdn.sunborngame.com";
 
@@ -35,13 +36,25 @@ async function noticeCandidates() {
       const title = /<span\b[^>]*class="[^"]*moment-article__summary--title[^"]*"[^>]*>([^<]+)<\/span>/.exec(body)?.[1].trim();
       if (!title) continue;
       seen.add(id);
-      if (!linked.has(id) && /版本.*公告|精英人形|精英武器|(?:火力|支援|尖兵|防卫)人形|定向采购|军备提升|自选采购|重逢采购|前瞻特别节目/.test(title)) {
+      if (/版本更新公告|限时活动预告/.test(title) || (!linked.has(id)
+        && /版本.*公告|精英人形|精英武器|(?:火力|支援|尖兵|防卫)人形|定向采购|军备提升|自选采购|重逢采购|前瞻特别节目/.test(title))) {
         notices.set(id, {title, sourceUrl: `https://www.taptap.cn/moment/${id}`});
       }
     }
     if (!seen.size) throw new Error("無法識別陸服公告格式");
   }
-  return [...notices.values()];
+  return enrichNotices([...notices.values()], downloadText, process.env.CN_DATES, traditional, undefined, calendar);
+}
+
+async function weaponCandidates() {
+  try {
+    return parseWeaponPage(await downloadText(PAGE_URL)).map(entry => ({
+      id: entry.id, url: new URL(entry.source, PAGE_URL).href,
+      name: traditionalNames[entry.sourceName] || traditional(entry.sourceName)
+    })).filter(entry => !weaponArt.weapons[entry.name]?.startsWith("../assets/weapons/"));
+  } catch {
+    return [{warning: "武器圖庫暫時無法讀取，請稍後重試"}];
+  }
 }
 
 async function roleCandidates() {
@@ -53,12 +66,13 @@ async function roleCandidates() {
   if (!roles.length) throw new Error("陸服官網未回傳可辨識的角色");
   const publishedIds = new Set(Object.values(characterArt.roles)
     .filter(role => role.display && role.illustration).map(role => String(role.officialId)));
-  return roles.filter(role => !publishedIds.has(role.id)).map(role => ({...role, sourceUrl: rolePage}));
+  return roles.filter(role => !publishedIds.has(role.id)).map(role => ({...role, name: traditional(role.name), sourceUrl: rolePage}));
 }
 
 const cnSources = [
   {server: "cn", url: noticesPage, check: noticeCandidates},
-  {server: "cn", url: rolePage, check: roleCandidates}
+  {server: "cn", url: rolePage, check: roleCandidates},
+  {server: "cn", url: PAGE_URL, check: weaponCandidates}
 ];
 
 async function printReview(sources) {
