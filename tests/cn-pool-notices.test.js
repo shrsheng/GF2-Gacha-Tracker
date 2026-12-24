@@ -40,6 +40,9 @@ async function test() {
     return pages[Number(new URL(url).searchParams.get("page") || 1) - 1];
   }, name => name, "");
   assert.equal(candidates.filter(row => row.preview).length, 1);
+  const proposal = planUpdate({sources:[{server:"cn", url:noticesPage, candidates}]}, base, now);
+  assert.ok(proposal.manual.some(row => row.item === "陸服預告" && row.reason === "✦角色复刻 · 针✦"));
+  assert.equal(proposal.rows.length, 4);
   assert.equal(candidates.find(row => row.pool).pool.featured, "2027-01-05T08:59:00+08:00");
   assert.ok(candidates.some(row => row.warning?.includes("第 6 頁")));
   const actualMarkup = '<div class="tap-rich-content__row tap-rich-content__row-paragraph">'

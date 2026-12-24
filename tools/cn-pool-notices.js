@@ -197,13 +197,13 @@ function stageCn(report, calendar, signatures, now, manual) {
   const unique = list => list.length && list.every(validName) && new Set(list).size === list.length;
   for (const source of report.sources) {
     if (source.server !== "cn" || source.url !== noticesPage) continue;
-    for (const {sourceUrl, pool, warning, preview, title} of source.candidates || []) {
+    for (const {sourceUrl, pool, warning, preview, title: noticeTitle} of source.candidates || []) {
       if (warning && (sourceUrl === noticesPage || sourceUrl?.startsWith(noticesPage + "&page="))) {
         manual.push({item:"TapTap", source:sourceUrl, reason:warning});
         continue;
       }
       if (!official.test(sourceUrl)) continue;
-      if (preview) manual.push({item:"陸服預告", source:sourceUrl, reason:title});
+      if (preview) manual.push({item:"陸服預告", source:sourceUrl, reason:noticeTitle});
       const flag = reason => manual.push({item: pool?.start || "陸服公告", source: sourceUrl, reason});
       if (warning) flag(warning);
       if (!pool || pool.start !== pool.startsAt?.slice(0, 10)) continue;
