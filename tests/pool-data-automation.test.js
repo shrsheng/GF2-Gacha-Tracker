@@ -5,6 +5,9 @@ const path = require("node:path");
 const {createHash} = require("node:crypto");
 const {planUpdate, nextVersion, stageUpdate} = require("../tools/stage-pool-data-update");
 const {parseLatestRoles, downloadAndOptimize} = require("../tools/update-cn-role-assets");
+const {previewSources} = require("../tools/tw-pool-previews");
+const {reviewSteamFeed} = require("../tools/check-pool-updates");
+const catalog = require("../src/pool-catalog");
 
 const root = path.resolve(__dirname, "..");
 const base = {calendar: require("./fixtures/pool-catalog-regression.json"),
@@ -75,7 +78,53 @@ assert.deepEqual(changes()[0].files.map(file => file.field), ["head","display"])
 previous.head = "../assets/roles/heads/987654321.png";
 oldArt.presentation[previous.display].size = inspected.displaySize;
 assert.deepEqual(changes(), []);
+async function testPreviews() {
+  const time = Date.parse("2026-12-24T12:00:00+08:00");
+  const broadcast = "艾莫號廣播 | 第二十一期\n本期節目替指揮官帶來新人形「希麗雅」相關資訊與全新主題活動「金翅雀與橄欖枝」的相關消息～";
+  const story = {__typename:"Story", creation_time:time / 1000, message:{text:broadcast},
+    url:"https://www.facebook.com/EXILIUMTW/posts/pfbidTest"};
+  const others = [{...story, url:"https://www.facebook.com/other/posts/test", message:{text:"新人形「針」"}},
+    {...story,url:story.url+"2",creation_time:time/1000 - 30 * 86400, message:{text:"新人形「代理人」"}}];
+  const html = '<script type="application/json">' + JSON.stringify([story,...others]) + '</script>';
+  const [fb, yt, pasted] = previewSources(async () => html, broadcast, time);
+  const candidates = await fb.check();
+  assert.deepEqual(candidates.map(item => item.doll), ["希麗雅"]);
+  assert.equal(candidates[0].start, undefined);
+  const channel = yt.url.split("=").at(-1);
+  const feed = '<entry><yt:channelId>' + channel + '</yt:channelId><yt:videoId>PLHGZOR5Fls</yt:videoId>'
+    + '<title>《少女前線2：追放》人形PV | 希麗雅</title><published>2026-12-23T10:00:00Z</published></entry>';
+  const videos = await previewSources(async () => feed, "", time)[1].check();
+  assert.equal(videos[0].doll, "希麗雅");
+  const sources = [{...fb,candidates}, {...yt,candidates:videos}, {...pasted,candidates:await pasted.check()}];
+  const planned = planUpdate({sources}, base, time);
+  assert.equal(planned.previews.length, 1);
+  assert.equal(planned.rows.length, 0);
+  const model = catalog.buildCatalog(planned.calendar);
+  const next = catalog.forecastLineups(model, "intl", time, 1)[0];
+  assert.equal(next.entries[0].doll, "希麗雅");
+  assert.equal(next.entries[0].reason, "已預告 · 日期預估");
+  assert.equal(catalog.planSchedule(model,time).get("希麗雅")[0].predicted, true);
+  const current = {...base,calendar:planned.calendar};
+  assert.deepEqual(planUpdate({sources}, current, time).previews, []);
+  const dated = previewSources(null, "新人形「希麗雅」將於12月31日正式登場", time)[2];
+  const update = planUpdate({sources:[{...dated,candidates:await dated.check()}, {url:fb.url,error:"HTTP 503"}]}, current, time);
+  assert.equal(update.manual.length, 1);
+  assert.equal(update.calendar.forecastData.announcements["希麗雅"].start, "2026-12-31");
+  assert.ok(!update.calendar.forecastData.previews["希麗雅"]);
+  assert.throws(() => previewSources(null,"版本活動日曆 | 金翅雀與橄欖枝",time), /tw_preview/);
+
+  const rss = '<item><title>版本更新</title><link>' + announcement + '</link><pubDate>2026-12-09</pubDate>'
+    + '<description>◆自選採購限時開啟<br>▸活動時間：2026/12/31 09:00 ～ 2027/1/20 18:59<br>'
+    + '限定精英人形「春田」、「羅蕾萊」以及限定精英武器「潮湧夜曲」、「信仰棘光」將可作為自選機率UP對象。</description></item>';
+  const withChoice = report([]);
+  withChoice.sources[0].candidates = reviewSteamFeed(rss,{server:"hao-asia",appId:"3308670"},[],time);
+  const active = planUpdate(withChoice,base,time);
+  assert.equal(active.selections[0].endsAt,"2027-01-20T19:00:00+08:00");
+  assert.deepEqual(planUpdate(withChoice,{...base,calendar:active.calendar},time).selections,[]);
+}
+
 async function testStaging() {
+  await testPreviews();
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "gf2gt-data-test-"));
   const topFiles = ["poolCatalog.json", "characterArtMap.json", "weaponArtMap.json", "data-update-manifest.json"];
   try {

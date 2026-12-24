@@ -36,6 +36,9 @@
     const validScope = entry => entry && ["intl", "cn"].includes(entry.server) && dateRangeValid(entry);
     const nameList = value => Array.isArray(value) && value.every(name);
     const cnDebuts = forecast?.cnDebuts;
+    const previews = forecast?.previews;
+    if (previews != null && (typeof previews !== "object" || Array.isArray(previews)
+        || !Object.entries(previews).every(([doll, item]) => name(doll) && name(item?.source)))) return false;
     const teams = forecast?.teamGroups;
     if (teams != null && (typeof teams !== "object" || Array.isArray(teams)
       || !Object.values(teams).every(group => nameList(group) && group.length >= 2))) return false;
@@ -169,7 +172,7 @@
     return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a))[0];
   }
 
-  function buildForecast(international, cnFirstStarts, future, standardOnly, {asOf, announcements = {}} = {}) {
+  function buildForecast(international, cnFirstStarts, future, standardOnly, {asOf, announcements = {}, previews = {}} = {}) {
     const periods = [...new Map(international.filter(entry => entry.doll && entry.start <= asOf)
       .map(entry => [entry.start, entry])).values()].sort((a, b) => a.start.localeCompare(b.start)).slice(-12);
     const starts = periods.map(entry => day(entry.start));
@@ -208,12 +211,15 @@
       let start = nextUpdate(anchor);
       while (start < asOfDay) start += cycle;
       let firstOpen;
+      const previewed = entry => Object.hasOwn(previews, entry.doll);
       const queue = future.filter(entry => !forecasts.has(entry.doll))
-        .sort((a, b) => cnFirstStarts.get(a.doll).localeCompare(cnFirstStarts.get(b.doll)));
+        .sort((a, b) => Number(previewed(b)) - Number(previewed(a))
+          || cnFirstStarts.get(a.doll).localeCompare(cnFirstStarts.get(b.doll)));
       for (const entry of queue) {
         while (reserved.length && reserved[0] <= start + 3) start = nextUpdate(reserved.shift());
         firstOpen ??= start;
-        forecasts.set(entry.doll, {start: iso(start), earliest: iso(Math.max(firstOpen, start - cycle)), latest: iso(start + cycle)});
+        forecasts.set(entry.doll, {start: iso(start), earliest: iso(Math.max(firstOpen, start - cycle)),
+          latest: iso(start + cycle), ...(previewed(entry) ? {preview:true} : {})});
         start += cycle;
       }
     }
@@ -426,7 +432,7 @@
     const high = observed.length >= 8 && hits / observed.length >= .8;
     const debutRows = region === "intl" ? catalog.regions.future.flatMap(entry => {
       const prediction = catalog.forecast.forecasts.get(entry.doll);
-      return prediction ? [{...entry,start:prediction.start,announced:prediction.confirmed}] : [];
+      return prediction ? [{...entry,start:prediction.start,announced:prediction.confirmed,preview:prediction.preview}] : [];
     }) : [];
     // Each projected debut can itself supply the first rerun four periods later.
     const firstReruns = [];
@@ -455,7 +461,8 @@
       const make = (entry,kind,reason,confidence) => ({doll:entry.doll,weapon:entry.weapon,
         element:profiles[entry.doll]?.element,kind,reason,confidence, date,predicted:true});
       const entries = debutRows.filter(entry=>entry.start===date).map(entry =>
-        make(entry,"debut",entry.announced ? "已公布登場" : "預估首發",entry.announced ? "announced" : "estimated"));
+        make(entry,"debut",entry.announced ? "已公布登場" : entry.preview ? "已預告 · 日期預估" : "預估首發",
+          entry.announced ? "announced" : "estimated"));
       for (const entry of rerunsByDate.get(date)?.values() || []) {
         entries.push(make(entry, "first-rerun", "預估復刻", high ? "high" : "estimated"));
       }
@@ -747,7 +754,7 @@
         if (!row.prediction) return `<span class="pc-muted">${row.standard ? "常駐人形" : "尚未公布"}</span>`;
         const {confirmed, start, end, earliest, latest} = row.prediction;
         const label = confirmed ? start >= taipeiDay(now) ? "已公布登場日" : "已到公布日期 · 待確認"
-          : latest < taipeiDay(now) ? "預估日期已過" : "預估登場";
+          : latest < taipeiDay(now) ? "預估日期已過" : row.prediction.preview ? "已預告 · 日期預估" : "預估登場";
         return `<div class="pc-compare-date pc-compare-estimate">
           <small class="${confirmed ? "pc-compare-announced" : "pc-muted"}">${label}</small><strong>${time(start)}<small>（週${weekdays[weekday(day(start))]}）</small></strong>
           ${end ? `<small>至 ${time(end)}</small>` : ""}

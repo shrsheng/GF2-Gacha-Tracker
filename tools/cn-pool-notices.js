@@ -4,6 +4,8 @@ const {spawnSync} = require("node:child_process");
 
 const noticesPage = "https://www.taptap.cn/app/190930/topic?type=official";
 const official = /^https:\/\/www\.taptap\.cn\/moment\/\d+$/;
+const isVersion = title => /(?:版本|维护|停机)(?:维护)?更新公告/.test(title);
+const isPoster = title => /限时活动预告|(?:定向|自选|重逢)采购预告|军备提升预告/.test(title);
 const pad = n => String(n).padStart(2, "0");
 const isoDay = (y, m, d) => [y, pad(m), pad(d)].join("-");
 const localIso = ms => new Date(ms + 8 * 3600000).toISOString().slice(0, 19) + "+08:00";
@@ -28,12 +30,12 @@ function articleText(html) {
 function parseVersion(html, convert = traditional) {
   const text = articleText(html);
   const maint = /维护时间:(20\d\d)年(\d{1,2})月(\d{1,2})日\d{1,2}:\d\d[~至—-](\d{1,2}):(\d\d)/.exec(text);
-  const featured = /〖定向采购〗与〖军备提升〗([^。■]+)/.exec(text)?.[1];
+  const featured = /〖定向采购〗(?:与|及|、|&(?:amp;)?)〖军备提升〗([^。■]+)/.exec(text)?.[1];
   if (!featured) return null;
   if (!maint) return {warning: "查不到維護時間，請核對公告"};
   const start = isoDay(...maint.slice(1,4));
   const startsAt = start + "T" + pad(maint[4]) + ":" + maint[5] + ":00+08:00";
-  const names = Array.from(featured.matchAll(/精英人形「([^」]+)」与精英武器「([^」]+)」/g));
+  const names = Array.from(featured.matchAll(/精英人形「([^」]+)」(?:与|及|和)(?:限定)?精英武器「([^」]+)」/g));
   if (!names.length || nameList(featured).length !== names.length * 2) {
     return {warning: "定向採購與軍備提升配對不完整"};
   }
@@ -102,8 +104,9 @@ async function enrichNotices(notices, downloadText, override = "", convert = tra
   if (override && !/^\d{4}-\d\d-\d\d(,\d{4}-\d\d-\d\d){1,2}$/.test(dates.join(","))) {
     throw new Error("請輸入開池日、定向結束日及選填的自選結束日，格式 YYYY-MM-DD，以半形逗號分隔");
   }
-  const posters = notices.filter(item => /限时活动预告/.test(item.title));
-  for (const notice of notices.filter(item => /版本更新公告/.test(item.title))) {
+  const posters = notices.filter(item => isPoster(item.title));
+  const pages = new Map();
+  for (const notice of notices.filter(item => isVersion(item.title))) {
     let html;
     try {
       html = await downloadText(notice.sourceUrl);
@@ -140,16 +143,19 @@ async function enrichNotices(notices, downloadText, override = "", convert = tra
       pool.timing = "人工核對";
       continue;
     }
+    const opening = new RegExp("(?:^|[^0-9])0?" + month + "月0?" + day + "日(?:版本)?(?:维护|更新)后");
     for (const poster of posters) {
       let page;
       try {
-        page = await downloadText(poster.sourceUrl);
+        if (!pages.has(poster.sourceUrl)) pages.set(poster.sourceUrl, downloadText(poster.sourceUrl));
+        page = await pages.get(poster.sourceUrl);
       } catch {
         notice.warning = "活動預告讀取失敗，請核對截止時間";
         continue;
       }
       const text = articleText(page);
-      if (!text.includes(month + "月" + day + "日维护后") || !text.includes("「" + pool.first + "」")) continue;
+      if (!opening.test(text) || !text.includes("「" + pool.first + "」")) continue;
+      delete poster.preview;
       pool.poster = poster.sourceUrl;
       periods.push(...readSchedule(page, pool.start));
       if (!periods.some(entry => entry.kind === "featured") ||
@@ -191,8 +197,13 @@ function stageCn(report, calendar, signatures, now, manual) {
   const unique = list => list.length && list.every(validName) && new Set(list).size === list.length;
   for (const source of report.sources) {
     if (source.server !== "cn" || source.url !== noticesPage) continue;
-    for (const {sourceUrl, pool, warning} of source.candidates || []) {
+    for (const {sourceUrl, pool, warning, preview, title} of source.candidates || []) {
+      if (warning && (sourceUrl === noticesPage || sourceUrl?.startsWith(noticesPage + "&page="))) {
+        manual.push({item:"TapTap", source:sourceUrl, reason:warning});
+        continue;
+      }
       if (!official.test(sourceUrl)) continue;
+      if (preview) manual.push({item:"陸服預告", source:sourceUrl, reason:title});
       const flag = reason => manual.push({item: pool?.start || "陸服公告", source: sourceUrl, reason});
       if (warning) flag(warning);
       if (!pool || pool.start !== pool.startsAt?.slice(0, 10)) continue;
@@ -244,4 +255,4 @@ function stageCn(report, calendar, signatures, now, manual) {
   return {rows, selections};
 }
 
-module.exports = {noticesPage, traditional, parseVersion, readSchedule, enrichNotices, stageCn};
+module.exports = {noticesPage, traditional, parseVersion, readSchedule, enrichNotices, stageCn, isVersion, isPoster};

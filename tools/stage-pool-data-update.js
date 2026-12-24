@@ -1,10 +1,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {spawnSync} = require("node:child_process");
+const {isDeepStrictEqual} = require("node:util");
 const {validateCatalogData} = require("../src/catalog-data-format");
 const {downloadAndOptimize, officialArtworkUrl} = require("./update-cn-role-assets");
 
 const {stageCn} = require("./cn-pool-notices");
+const {stagePreviews} = require("./tw-pool-previews");
 const {stageWeapons} = require("./stage-weapon-art");
 const {auditPoolRelease} = require("./audit-pool-release");
 const root = path.resolve(__dirname, "..");
@@ -26,7 +28,8 @@ function announcementTime(value) {
 }
 
 function catalogName(value) {
-  return typeof value === "string" && /^[\p{L}\p{N}·・.'’\- ]{1,40}$/u.test(value) && value.trim() === value;
+  return typeof value === "string" && /^[\p{L}\p{N}·・.'’\- ]{1,40}$/u.test(value)
+    && value.trim() === value && !Object.hasOwn(Object.prototype, value);
 }
 
 function proposedRows(report, calendar, signatures, now, manual) {
@@ -36,6 +39,9 @@ function proposedRows(report, calendar, signatures, now, manual) {
     if (source.server !== "hao-asia" || source.url !== taiwanFeed) continue;
     for (const notice of source.candidates || []) {
       if (!taiwanNotice.test(notice.sourceUrl)) continue;
+      for (const section of notice.incomplete || []) {
+        manual.push({item:"台港澳公告", source:notice.sourceUrl, reason:"待確認名單或時間 · " + section});
+      }
       for (const window of notice.pending || []) {
         const doll = canonical(window.doll);
         const weapon = canonical(window.weapon);
@@ -81,6 +87,46 @@ function proposedRows(report, calendar, signatures, now, manual) {
     approved.push({...row, action: old ? "更新" : "新增"});
   }
   return approved;
+}
+
+function taiwanSelections(report, calendar, signatures, now, manual) {
+  const additions = [];
+  const canonical = name => Object.hasOwn(calendar.aliases || {}, name) ? calendar.aliases[name] : name;
+  const valid = list => list.length && list.every(catalogName) && new Set(list).size === list.length;
+  for (const source of report.sources) {
+    if (source.server !== "hao-asia" || source.url !== taiwanFeed) continue;
+    for (const notice of source.candidates || []) {
+      if (!taiwanNotice.test(notice.sourceUrl)) continue;
+      for (const choice of notice.choices || []) {
+        const {title} = choice;
+        const dolls = choice.dolls.map(canonical), weapons = choice.weapons.map(canonical);
+        const start = announcementTime(choice.displayedStart);
+        const end = announcementTime(choice.displayedEnd);
+        if (end + 60000 <= now) continue;
+        const flag = reason => manual.push({item:title, source:notice.sourceUrl, reason});
+        if (!["自選採購","重逢採購"].includes(title) || !(start <= end) || end - start > 90 * 86400000
+            || !valid(dolls) || !valid(weapons) || dolls.length !== weapons.length
+            || dolls.some(doll => !weapons.includes(signatures[doll]))) {
+          flag("請核對台港澳自選名單、專武和時段");
+          continue;
+        }
+        const startsAt = taipeiIso(start), endsAt = taipeiIso(end + 60000);
+        const existing = calendar.selections.find(row => row.server === "intl" && row.title === title
+          && row.start <= taipeiIso(end).slice(0,10) && row.end >= startsAt.slice(0,10));
+        if (existing) {
+          const same = (a,b) => a.length === b.length && a.every(name => b.includes(name));
+          if (existing.startsAt !== startsAt || existing.endsAt !== endsAt
+              || !same(dolls, existing.dolls) || !same(weapons, existing.weapons)) flag("與既有自選時段或名單衝突");
+          continue;
+        }
+        const row = {server:"intl", publisher:"hao-asia", title, dolls, weapons, startsAt, endsAt,
+          start:startsAt.slice(0,10), end:taipeiIso(end).slice(0,10), source:"steam", sourceUrl:notice.sourceUrl};
+        calendar.selections.push(row);
+        additions.push(row);
+      }
+    }
+  }
+  return additions;
 }
 
 function proposedArtwork(report, calendar, artwork, manual) {
@@ -143,13 +189,15 @@ function proposedArtwork(report, calendar, artwork, manual) {
 }
 
 function planUpdate(report, current, now = Date.now()) {
-  if (!Array.isArray(report.sources) || !report.sources.length || report.sources.some(source => source.error)) {
+  if (!Array.isArray(report.sources) || !report.sources.some(source => !source.error && Array.isArray(source.candidates))) {
     throw new Error("巡檢來源讀取失敗，已停止產生更新");
   }
   const artwork = current.artwork;
   const signatures = {...current.signatures};
   const calendar = structuredClone(current.calendar);
-  const manual = [];
+  const manual = report.sources.filter(source => source.error).map(source =>
+    ({item:source.server, source:source.url, reason:"來源讀取失敗 · " + source.error}));
+  report = {sources:report.sources.filter(source => !source.error)};
   const rows = proposedRows(report, calendar, signatures, now, manual);
   for (const {doll, weapon} of rows) {
     if (Object.hasOwn(signatures, doll) && signatures[doll] !== weapon) {
@@ -159,9 +207,11 @@ function planUpdate(report, current, now = Date.now()) {
   }
   const cn = stageCn(report, calendar, signatures, now, manual);
   rows.push(...cn.rows);
+  const selections = [...cn.selections, ...taiwanSelections(report, calendar, signatures, now, manual)];
+  const previews = stagePreviews(report, calendar, now, manual);
   const roles = proposedArtwork(report, calendar, artwork, manual);
   validateCatalogData("poolCatalog.json", calendar);
-  return {calendar, signatures, selections: cn.selections, rows, roles, manual};
+  return {calendar, signatures, selections, previews, rows, roles, manual};
 }
 
 function nextVersion(previous, now) {
@@ -185,7 +235,7 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
   const priorSignatures = readJson(signatureFile);
   const plan = planUpdate(report, {calendar: readJson(calendarFile), artwork,
     signatures: priorSignatures}, now);
-  const {rows, roles, manual, selections} = plan;
+  const {rows, roles, manual, selections, previews} = plan;
   const weaponFile = path.join(directory, "weaponArtMap.json");
   const weapons = readJson(weaponFile);
   const oldWeaponMap = fs.readFileSync(weaponFile);
@@ -237,16 +287,22 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
     if (roles.length || !oldArtwork.equals(fs.readFileSync(artworkFile))) files.push("characterArtMap.json");
     if (!oldWeaponMap.equals(fs.readFileSync(weaponFile))) files.push("weaponArtMap.json");
   }
-  if (rows.length || selections.length) {
+  if (rows.length || selections.length || previews.length) {
     // Keep existing calendar entries one per line to make reviewing dates easier.
     const format = (key, value) => {
       const lines = value.map(entry => "    " + JSON.stringify(entry));
       return `  "${key}": [\n${lines.join(",\n")}\n  ]`;
     };
     const currentText = fs.readFileSync(calendarFile, "utf8");
-    const next = currentText.replace(/  "(entries|selections)": \[\r?\n[\s\S]*?\r?\n  \](?=,)/g,
+    let next = currentText.replace(/  "(entries|selections)": \[\r?\n[\s\S]*?\r?\n  \](?=,)/g,
       (_, key) => format(key, plan.calendar[key]));
-    if (JSON.stringify(JSON.parse(next)) === JSON.stringify(plan.calendar)) fs.writeFileSync(calendarFile, next);
+    if (previews.length) {
+      const forecast = plan.calendar.forecastData;
+      const block = JSON.stringify({announcements:forecast.announcements, previews:forecast.previews}, null, 2)
+        .slice(2,-2).replace(/^/gm,"  ");
+      next = next.replace(/    "(?:previews|announcements)": \{\r?\n[\s\S]*?\r?\n    \}(?=\r?\n  \})/, () => block);
+    }
+    if (isDeepStrictEqual(JSON.parse(next), plan.calendar)) fs.writeFileSync(calendarFile, next);
     else writeJson(calendarFile, plan.calendar);
     files.push("poolCatalog.json");
   }
@@ -259,11 +315,26 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
     files.push("data-update-manifest.json");
   }
   const audit = auditPoolRelease(directory, now);
-  return {version, files, rows, roles, selections, manual, audit};
+  return {version, files, rows, roles, selections, previews, manual, audit};
 }
 
-function reviewText({version, files, rows, roles, selections, manual, audit}) {
+function reviewText({version, files, rows, roles, selections, previews, manual, audit}, report) {
   const lines = [version ? `## GF2GT 資料更新 ${version}` : "## 本次沒有可自動更新的資料"];
+  if (report.checkedAt) lines.push("", "巡檢時間（台灣）" + taipeiIso(Date.parse(report.checkedAt)).slice(0,16).replace("T", " "));
+  if (previews.length) {
+    lines.push("", "### 台港澳人形預告", "");
+    for (const row of previews) {
+      lines.push("- " + row.doll + " · " + (row.start || "日期待公布") + " · [" + row.source + "](" + row.sourceUrl + ")");
+    }
+  }
+  lines.push("", "### 巡檢來源", "");
+  for (const {server, url, candidates, error} of report.sources) {
+    const latest = candidates?.filter(item => item.publishedAt).map(item => item.publishedAt).sort().at(-1);
+    const count = candidates?.filter(item => !item.warning).length || 0;
+    const status = error ? "讀取失敗" : "符合篩選 " + count + " 筆";
+    lines.push("- [" + server + " · " + new URL(url).hostname + "](" + url + ") " + status
+      + (latest ? " · 最近一筆 " + taipeiIso(Date.parse(latest)).slice(0,10) : ""));
+  }
   if (rows.length || selections.length) {
     lines.push("", "### 卡池時程（台灣時間，結束時間為關池時刻）", "");
     for (const row of [...rows, ...selections]) {
@@ -273,7 +344,7 @@ function reviewText({version, files, rows, roles, selections, manual, audit}) {
         + " · " + row.startsAt + " 至 " + row.endsAt + " · [官方公告](" + (row.sourceUrl || row.source) + ")"
         + (row.endSourceUrl ? " · [活動海報](" + row.endSourceUrl + ")" : ""));
     }
-    if (selections.length || rows.some(row => row.server === "cn")) {
+    if ([...selections, ...rows].some(row => row.server === "cn")) {
       lines.push("", "陸服開池採預定維護結束時間，合併前請核對活動海報及實際開服時間。");
     }
   }
@@ -299,10 +370,11 @@ if (require.main === module) {
   const [reportPath, outputDir] = process.argv.slice(2);
   Promise.resolve().then(async () => {
     if (!reportPath || !outputDir) throw new Error("用法 node tools/stage-pool-data-update.js <巡檢 JSON> <輸出目錄>");
-    const result = await stageUpdate(root, readJson(reportPath));
+    const report = readJson(reportPath);
+    const result = await stageUpdate(root, report);
     fs.mkdirSync(outputDir, {recursive: true});
     writeJson(path.join(outputDir, "proposal.json"), result);
-    fs.writeFileSync(path.join(outputDir, "summary.md"), reviewText(result));
+    fs.writeFileSync(path.join(outputDir, "summary.md"), reviewText(result, report));
     fs.writeFileSync(path.join(outputDir, "files.txt"), result.files.map(file => file + "\n").join(""));
   }).catch(error => {
     console.error(error.message);

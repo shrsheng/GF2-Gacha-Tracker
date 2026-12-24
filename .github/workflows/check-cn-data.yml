@@ -1,10 +1,22 @@
 name: 卡池資料每日巡檢
 
 on:
+  pull_request:
+    paths:
+      - "tools/tw-pool-previews.js"
+      - "tools/check-pool-updates.js"
+      - "tools/check-cn-updates.js"
+      - "tools/cn-pool-notices.js"
+      - "tools/stage-pool-data-update.js"
+      - ".github/workflows/check-cn-data.yml"
   schedule:
-    - cron: "17 5 * * *" # 13:17 Asia/Taipei
+    - cron: "17 * * * *" # 每小時第 17 分，避開整點
   workflow_dispatch:
     inputs:
+      tw_preview:
+        description: "台港澳官方預告原文（選填）例如：本期節目帶來新人形「希麗雅」相關資訊"
+        type: string
+        required: false
       cn_dates:
         description: "陸服海報補登（結束日 08:59）開池日,定向結束日,自選結束日。例 2026-12-15,2027-01-05,2027-01-26"
         type: string
@@ -18,7 +30,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pool-data-review
+  group: pool-data-review-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 
 jobs:
@@ -30,47 +42,56 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v6
+      - &checkout
+        uses: actions/checkout@v6
         with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.event.repository.default_branch }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - &node
+        uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: 驗證更新清單及卡池狀態
+      - &check
+        name: 驗證更新清單及卡池狀態
         run: |
           node tools/prepare-data-update.js --check
           node tests/pool-catalog.test.js
           node tests/character-art-assets.test.js
-      - name: 準備美術及公告辨識工具
+      - &dependencies
+        name: 準備美術及公告辨識工具
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick opencc tesseract-ocr tesseract-ocr-chi-sim
           python3 -m venv "$RUNNER_TEMP/gf2gt-art"
           "$RUNNER_TEMP/gf2gt-art/bin/python3" -m pip install Pillow==13.0.0
           echo "$RUNNER_TEMP/gf2gt-art/bin" >> "$GITHUB_PATH"
-      - name: 收集待確認公告與美術
+      - &collect
+        name: 收集待確認公告與美術
         env:
           OMP_THREAD_LIMIT: 1
+          TW_PREVIEW: ${{ inputs.tw_preview }}
           CN_DATES: ${{ inputs.cn_dates }}
         run: |
           mkdir -p "$RUNNER_TEMP/pool-data-review"
           node tools/check-pool-updates.js > "$RUNNER_TEMP/pool-data-review/pool-data-review.json"
-      - name: 整理更新並驗證
+      - &proposal
+        name: 整理更新並驗證
         id: proposal
         run: |
           review="$RUNNER_TEMP/pool-data-review"
           node tests/pool-data-automation.test.js
           node tests/cn-pool-notices.test.js
           node tools/stage-pool-data-update.js "$review/pool-data-review.json" "$review"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$review/summary.md"
           node tools/prepare-data-update.js --check
           node tests/pool-catalog.test.js
           node tests/character-art-assets.test.js
           python3 tests/catalog-images.py
-          cat "$review/summary.md" >> "$GITHUB_STEP_SUMMARY"
           if [ -s "$review/files.txt" ]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/upload-artifact@v7
+      - &artifact
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pool-data-review
@@ -105,3 +126,16 @@ jobs:
           pr="$(gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title '更新 GF2GT 卡池時程與美術資料' --body-file "$review/summary.md")"
           printf '\n[開啟待確認的資料更新 PR](%s)\n' "$pr" >> "$GITHUB_STEP_SUMMARY"
+
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *node
+      - *check
+      - *dependencies
+      - *collect
+      - *proposal
+      - *artifact

@@ -5,6 +5,7 @@ const path = require("node:path");
 const os = require("node:os");
 const {noticesPage, enrichNotices, parseVersion, readSchedule} = require("../tools/cn-pool-notices");
 const {planUpdate} = require("../tools/stage-pool-data-update");
+const {noticeCandidates} = require("../tools/check-cn-updates");
 const {stageWeapons} = require("../tools/stage-weapon-art");
 const {parseWeaponPage, PAGE_URL} = require("../tools/download-weapon-assets");
 const catalog = require("../src/pool-catalog");
@@ -30,6 +31,17 @@ async function review(ocr, override, calendar) {
 }
 
 async function test() {
+  const link = (id,title) => '<a href="/moment/' + id + '"><span class="moment-article__summary--title">' + title + '</span></a>';
+  const pages = [link(10,"壁纸"), link(11,"✦角色复刻 · 针✦"), link(12,"12月15日版本更新公告"),
+    link(13,"限时活动预告"), link(11,"✦角色复刻 · 针✦"), ""];
+  const candidates = await noticeCandidates(async url => {
+    if (url.endsWith("/12")) return announcement;
+    if (url.endsWith("/13")) return text + dates;
+    return pages[Number(new URL(url).searchParams.get("page") || 1) - 1];
+  }, name => name, "");
+  assert.equal(candidates.filter(row => row.preview).length, 1);
+  assert.equal(candidates.find(row => row.pool).pool.featured, "2027-01-05T08:59:00+08:00");
+  assert.ok(candidates.some(row => row.warning?.includes("第 6 頁")));
   const actualMarkup = '<div class="tap-rich-content__row tap-rich-content__row-paragraph">'
     + announcement.replaceAll("〖", "【").replaceAll("〗", "】") + '</div>';
   assert.deepEqual(parseVersion(actualMarkup, name => name), parseVersion(announcement, name => name));

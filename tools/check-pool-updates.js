@@ -2,6 +2,7 @@ const {cnSources, downloadText, printReview} = require("./check-cn-updates");
 const calendar = require("../poolCatalog.json");
 const {overlayPoolTable} = require("../src/pool-catalog");
 const resolver = require("../src/pool-resolver");
+const {previewSources} = require("./tw-pool-previews");
 
 const intSources = [
   {server: "hao-asia", appId: "3308670", lang: "tchinese"},
@@ -31,12 +32,30 @@ function steamNotices(xml, source) {
 }
 
 function taiwanWindows(description) {
-  return description.split("■").flatMap(section => {
-    const pair = /^\s*「?([^「」\n]+?)」?定向採購\s*(?:&(?:amp;)?|與|及)\s*「([^」]+)」軍備提升/.exec(section);
-    const dates = /▸\s*(?:活動時間[：:]\s*)?(\d{4}\/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2})\s*[~～]\s*(\d{4}\/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2})/.exec(section);
-    if (!pair || !dates) return [];
-    return [{doll:pair[1].trim(), weapon:pair[2].trim(), displayedStart:dates[1], displayedEnd:dates[2]}];
-  });
+  const windows = [], choices = [], incomplete = [];
+  for (const part of description.split(/■|◆|(?:^|\n)\s*●/)) {
+    const section = part.trim();
+    const heading = section.split(/[\n▸►]/, 1)[0].trim();
+    if (!/定向採購|軍備提升|自選採購|重逢採購/.test(heading)) continue;
+    const pair = /^「?([^「」\n]+?)」?\s*定向採購\s*(?:&(?:amp;)?|與|及|、|＋|\+)\s*「([^」]+)」\s*軍備提升/.exec(heading);
+    const choice = /^(自選採購|重逢採購)/.exec(heading);
+    const dates = /(?:[▸►]\s*(?:活動時間[：:]\s*)?|活動時間[：:]\s*)(\d{4}\/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2})\s*[~～至–—-]\s*(\d{4}\/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2})/.exec(section);
+    if (dates && (pair || choice)) {
+      const period = {displayedStart:dates[1], displayedEnd:dates[2]};
+      if (pair) {
+        windows.push({...period, doll:pair[1].trim(), weapon:pair[2].trim()});
+        continue;
+      }
+      const lists = /限定精英人形((?:「[^」]+」、?)+)(?:以及|及|和)限定精英武器((?:「[^」]+」、?)+)/.exec(section.replace(/\s/g, ""));
+      if (lists) {
+        const names = list => Array.from(list.matchAll(/「([^」]+)」/g), match => match[1]);
+        choices.push({...period, title:choice[1], dolls:names(lists[1]), weapons:names(lists[2])});
+        continue;
+      }
+    }
+    incomplete.push(heading.slice(0, 80));
+  }
+  return {windows, choices, incomplete};
 }
 
 function minutes(value) {
@@ -59,14 +78,15 @@ function reviewSteamFeed(xml, source, entries, now = Date.now()) {
   const since = now - 45 * 86_400_000;
   return steamNotices(xml, source)
     .filter(notice => Date.parse(notice.publishedAt) >= since
-      && /定向採購|軍備提升|自選採購|重逢採購|Targeted Procurement|Military Upgrade|Custom Procurement|Reunion Procurement/i.test(notice.description))
+      && /定向採購|軍備提升|自選採購|重逢採購|人形介紹|人形情報|角色復刻|Targeted Procurement|Military Upgrade|Custom Procurement|Reunion Procurement/i.test(notice.title + "\n" + notice.description))
     .map(({description, ...notice}) => {
       if (source.server !== "hao-asia") return {...notice, status:"核對 Darkwinter 公告"};
-      const windows = taiwanWindows(description);
+      const {windows, choices, incomplete} = taiwanWindows(description);
       const pending = windows.filter(window => !matchesTaiwanCalendar(window, entries));
-      const selection = /■[^■\r\n]*(?:自選採購|重逢採購)/.test(description);
-      return {...notice, status: !windows.length || selection ? "核對公告中的卡池"
+      if (!windows.length && !choices.length && !incomplete.length) incomplete.push(notice.title);
+      return {...notice, status: incomplete.length || choices.length ? "核對公告中的卡池"
         : pending.length ? "卡池時程待確認" : "定向及軍備時段與資料表一致",
+        ...(choices.length ? {choices} : {}), ...(incomplete.length ? {incomplete} : {}),
         ...(windows.length ? {featured: windows.length, pending} : {})};
     });
 }
@@ -78,7 +98,7 @@ if (require.main === module) {
     const url = `https://steamcommunity.com/games/${source.appId}/rss/?l=${source.lang}`;
     return {...source, url, check: async () => reviewSteamFeed(await downloadText(url), source, published.entries)};
   });
-  printReview([...cnSources, ...steamSources]);
+  printReview([...cnSources, ...steamSources, ...previewSources(downloadText)]);
 }
 
 module.exports = {reviewSteamFeed};
