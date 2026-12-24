@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24.2",
+  "version": "2026.12.24.3",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
     {
@@ -1377,6 +1377,6 @@
   ],
   "calendar": {
     "path": "poolCatalog.json",
-    "sha256": "a7752402780a3e68d59df6567a0a4059fbe6e48d367fd4bc410540603bd117fb"
+    "sha256": "8cdcd45e0027379d76e6775530b1558de369ff2582e0c387be4155ad8bfce84c"
   }
 }
