@@ -1170,6 +1170,14 @@
         "sourceName": "Kuro",
         "sourceAffiliation": "Elmo - Combined Echelon",
         "supplementarySource": "https://www.taptap.cn/moment/872536722976539953"
+      },
+      "1090": {
+        "name": "莉絲貝特",
+        "profession": "sentinel",
+        "team": "statesec",
+        "source": "https://iopwiki.com/wiki/Lisbeth",
+        "sourceName": "Lisbeth",
+        "sourceAffiliation": "Statesec"
       }
     }
   },

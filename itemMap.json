@@ -19961,6 +19961,12 @@
     "rarity": "紫色",
     "icon": "Item_Icon_Cecilia_preheat"
   },
+  "178803": {
+    "name": "獵人通行券",
+    "type": "未知",
+    "rarity": "紫色",
+    "icon": "Item_Icon_Cecilia_ticket"
+  },
   "178901": {
     "name": "緘默遞質",
     "type": "未知",
@@ -29550,7 +29556,7 @@
     "icon": "Item_Icon_Care_MidAutumn_25"
   },
   "1310008": {
-    "name": "鐵罐姜餅",
+    "name": "鐵罐薑餅",
     "type": "未知",
     "rarity": "橙色",
     "icon": "Item_Icon_Care_Christmas_25"
@@ -29608,6 +29614,30 @@
     "type": "未知",
     "rarity": "橙色",
     "icon": "Item_Icon_WorldBoss_Support_Voucher_3"
+  },
+  "1310018": {
+    "name": "專屬蛋糕2027",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_Care_Birthday_27"
+  },
+  "1310019": {
+    "name": "煥新喜禮2027",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_Care_FirstDay_27"
+  },
+  "1310020": {
+    "name": "手作宮燈",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_Care_NewYear_27"
+  },
+  "1310021": {
+    "name": "情動訊號",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_Care_Valentine_27"
   },
   "1310099": {
     "name": "時光心箋",
@@ -31366,6 +31396,12 @@
     "type": "未知",
     "rarity": "紫色",
     "icon": "Item_Icon_Lobby_Ornament_L_27"
+  },
+  "1326087": {
+    "name": "流光絮語",
+    "type": "未知",
+    "rarity": "橙色",
+    "icon": "Item_Icon_Lobby_Ornament_M_22"
   },
   "1335001": {
     "name": "奇憶嵌色·格調",

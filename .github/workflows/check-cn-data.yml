@@ -8,6 +8,8 @@ on:
       - "tools/check-cn-updates.js"
       - "tools/cn-pool-notices.js"
       - "tools/stage-pool-data-update.js"
+      - "tools/role-profiles.js"
+      - "tests/pool-data-automation.test.js"
       - ".github/workflows/check-cn-data.yml"
   schedule:
     - cron: "17 * * * *" # 每小時第 17 分，避開整點

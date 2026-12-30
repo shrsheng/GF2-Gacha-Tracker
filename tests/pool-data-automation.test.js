@@ -4,6 +4,7 @@ const os = require("node:os");
 const path = require("node:path");
 const {createHash} = require("node:crypto");
 const {planUpdate, nextVersion, stageUpdate} = require("../tools/stage-pool-data-update");
+const {updateProfiles} = require("../tools/role-profiles");
 const {parseLatestRoles, downloadAndOptimize} = require("../tools/update-cn-role-assets");
 const {previewSources} = require("../tools/tw-pool-previews");
 const {reviewSteamFeed} = require("../tools/check-pool-updates");
@@ -123,7 +124,43 @@ async function testPreviews() {
   assert.deepEqual(planUpdate(withChoice,{...base,calendar:active.calendar},time).selections,[]);
 }
 
+function wikiFixture(affiliation = "Statesec", job = "Sentinel", duplicate = false) {
+  return async url => {
+    if (url.endsWith("Category:GFL2_Dolls")) return '<div id="mw-pages"><li><a href="/wiki/Test">' +
+      (duplicate ? '<li><a href="/wiki/Other">' : "");
+    if (url.endsWith("Crew_Deck")) return '<a href="/wiki/File:GFL2_Team_SSAOU.png">';
+    return '<table class="floatright profiletable">' +
+      Object.entries({"Full name":"Test", "Released on":"CN&#160;(測試角色)", Affiliation:affiliation, Role:job})
+        .map(([key, value]) => `<tr><th>${key}</th><td>${value}</td></tr>`).join("") + "</table>";
+  };
+}
+const identity = value => value;
+async function testProfiles() {
+  const fresh = structuredClone(oldArt);
+  const added = await updateProfiles(root, fresh, base.calendar, [], wikiFixture(), identity);
+  assert.deepEqual(added.map(p => [p.name,p.team,p.profession]), [[art.name,"國安局","火力"]]);
+  assert.equal(fresh.profiles.teams[fresh.profiles.roles[officialId].team].logo,
+    "../assets/roles/squads/GFL2_Team_SSAOU.png");
+  assert.match(fresh.profiles.professions[fresh.profiles.roles[officialId].profession].icon, /Sentinel\.png$/);
+  for (const read of [wikiFixture("Unknown"), wikiFixture("Statesec","Unknown"),
+      wikiFixture("Statesec","Sentinel",true), async () => {throw new Error("offline");}]) {
+    const copy = structuredClone(oldArt);
+    const manual = [];
+    assert.deepEqual(await updateProfiles(root, copy, base.calendar, manual, read, identity), []);
+    assert.ok(manual.some(row => row.item === art.name));
+    assert.deepEqual(copy, oldArt);
+  }
+  const copy = structuredClone(oldArt);
+  const conflict = {name:art.name, profession:"support"};
+  copy.profiles.roles[officialId] = {...conflict};
+  const manual = [];
+  await updateProfiles(root, copy, base.calendar, manual, wikiFixture(), identity);
+  assert.deepEqual(copy.profiles.roles[officialId], conflict);
+  assert.match(manual.find(row => row.item === art.name).reason, /衝突/);
+}
+
 async function testStaging() {
+  await testProfiles();
   await testPreviews();
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "gf2gt-data-test-"));
   const topFiles = ["poolCatalog.json", "characterArtMap.json", "weaponArtMap.json", "data-update-manifest.json"];
@@ -175,7 +212,8 @@ async function testStaging() {
         global.fetch = originalFetch;
       }
     };
-    const result = await stageUpdate(temporary, reportWithArt, now, mockDownload);
+    const result = await stageUpdate(temporary, reportWithArt, now, mockDownload, wikiFixture("New faction"), identity);
+    assert.ok(result.manual.some(row => row.item === art.name && row.reason.includes("陣營")));
     const staged = JSON.parse(fs.readFileSync(manifestPath));
     assert.equal(result.version, nextVersion(previous.version, now));
     assert.equal(staged.calendar.sha256, sha(staged.calendar.path));
@@ -193,9 +231,18 @@ async function testStaging() {
         if (previousCrop) assert.deepEqual(stagedArt.presentation[asset].portrait, previousCrop);
       }
     }
-    const again = await stageUpdate(temporary, reportWithArt, now, mockDownload);
+    // The official feed no longer includes this doll. Retry using the saved official ID.
+    const retry = await stageUpdate(temporary, report([], []), now, assert.fail, wikiFixture(), identity);
+    assert.deepEqual(retry.files, ["characterArtMap.json","data-update-manifest.json"]);
+    assert.equal(retry.profiles[0].name, art.name);
+    const filled = JSON.parse(fs.readFileSync(path.join(temporary, "characterArtMap.json")));
+    assert.equal(filled.profiles.roles[officialId].team, "statesec");
+    assert.equal(filled.profiles.roles[officialId].profession, "sentinel");
+    assert.equal(JSON.parse(fs.readFileSync(manifestPath)).files.find(f=>f.path==="characterArtMap.json").sha256,
+      sha("characterArtMap.json"));
+    const again = await stageUpdate(temporary, reportWithArt, now, mockDownload, assert.fail);
     assert.deepEqual(again.files, []);
-    assert.equal(JSON.parse(fs.readFileSync(manifestPath)).version, result.version);
+    assert.equal(JSON.parse(fs.readFileSync(manifestPath)).version, retry.version);
   } finally {
     fs.rmSync(temporary, {recursive: true, force: true});
   }

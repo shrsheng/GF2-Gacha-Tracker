@@ -123,10 +123,10 @@ for (const [name, profession, team] of [
   ["萊婭", "sentinel", "404-hq"], ["萊娜", "support", "404-hq"],
   ["羅蕾萊", "support", "statesec"], ["幼熙", "support", "elmo-sparkle"],
   ["代理人", "sentinel", "elmo-sangvis"], ["破壞者", "sentinel", "elmo-sangvis"],
-  ["卡蘿", "sentinel", "elmo-combined"]
+  ["卡蘿", "sentinel", "elmo-combined"], ["莉絲貝特", "sentinel", "statesec"]
 ]) {
   const profile = profiles.roles[map.roles[name].officialId];
   assert.equal(profile.profession, profession);
   assert.equal(profile.team, team);
 }
-console.log("70 character profiles, professions and squad assets passed");
+console.log(`${Object.keys(profiles.roles).length} character profiles, professions and squad assets passed`);

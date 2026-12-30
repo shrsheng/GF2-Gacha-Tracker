@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T07:23:05.687Z",
+  "generatedAt": "2026-12-30T18:11:50.647Z",
   "source": "GachaData.bytes + GachaClothesData.bytes + ItemData.bytes + LangPackageTableZhtcData.bytes",
   "poolTypeNames": {
     "1": "常規採購",
@@ -13,7 +13,7 @@
     "8": "神秘箱",
     "9": "新裝採購"
   },
-  "poolCount": 234,
+  "poolCount": 264,
   "pools": [
     {
       "poolId": "1001",
@@ -11563,7 +11563,7 @@
       "poolId": "254001",
       "poolType": 9,
       "categoryName": "新裝採購",
-      "sourceTitle": "新裝採購",
+      "sourceTitle": "新裝採購·第5期",
       "displayName": "濯浪焦點",
       "startDate": "2026-11-19",
       "endDate": "2027-12-01",
@@ -12274,6 +12274,1656 @@
       "scheduleVersion": "2026-12-10T07:23:05.687Z",
       "externalSchedules": [],
       "periodId": "[\"unspecified\",4,\"260001\",\"2026-12-10\",\"2026-12-30\",[\"10583\"],1796864400,1798628399]"
+    },
+    {
+      "poolId": "228001",
+      "poolType": 3,
+      "server": "hao-asia",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1077:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜米蒂爾",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798678800,
+      "endTimestamp": 1800442799,
+      "featuredFiveStar": [
+        {
+          "id": "1077",
+          "name": "米蒂爾"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1077",
+      "featuredItemName": "米蒂爾",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Mityl",
+      "detailAsset": null,
+      "characterShowAsset": "MitylSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:51.627Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-asia\",3,\"228001\",\"2026-12-31\",\"2027-01-20\",[\"1077\"],1798678800,1800442799]"
+    },
+    {
+      "poolId": "229001",
+      "poolType": 4,
+      "server": "hao-asia",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10773:11016:11020:11038:11044:11047:10333:10433:10493,4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜絨鼠新星",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798678800,
+      "endTimestamp": 1800442799,
+      "featuredFiveStar": [
+        {
+          "id": "10773",
+          "name": "絨鼠新星"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10772",
+          "name": "90型單兵自衛武器"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "絨鼠新星",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Mityl",
+      "detailAsset": "Img_GashaponPic_W_Mityl",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:51.627Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-asia\",4,\"229001\",\"2026-12-31\",\"2027-01-20\",[\"10773\"],1798678800,1800442799]"
+    },
+    {
+      "poolId": "269001",
+      "poolType": 3,
+      "server": "hao-asia",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1082:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜希麗雅",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798678800,
+      "endTimestamp": 1800442799,
+      "featuredFiveStar": [
+        {
+          "id": "1082",
+          "name": "希麗雅"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1001",
+          "name": "克羅麗科"
+        },
+        {
+          "id": "1008",
+          "name": "納美西絲"
+        }
+      ],
+      "featuredItemId": "1082",
+      "featuredItemName": "希麗雅",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Cecilia",
+      "detailAsset": null,
+      "characterShowAsset": "CeciliaSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:51.627Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-asia\",3,\"269001\",\"2026-12-31\",\"2027-01-20\",[\"1082\"],1798678800,1800442799]"
+    },
+    {
+      "poolId": "270001",
+      "poolType": 4,
+      "server": "hao-asia",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10823:11016:11020:11038:11044:11047:10333:10433:10493,4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜斯諾特拉",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798678800,
+      "endTimestamp": 1800442799,
+      "featuredFiveStar": [
+        {
+          "id": "10823",
+          "name": "斯諾特拉"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10822",
+          "name": "格威爾36-康派科特"
+        },
+        {
+          "id": "11007",
+          "name": "野兔"
+        },
+        {
+          "id": "11014",
+          "name": "復仇女神"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "斯諾特拉",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Cecilia",
+      "detailAsset": "Img_GashaponPic_W_Cecilia",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:51.627Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-asia\",4,\"270001\",\"2026-12-31\",\"2027-01-20\",[\"10823\"],1798678800,1800442799]"
+    },
+    {
+      "poolId": "275001",
+      "poolType": 3,
+      "server": "hao-asia",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1028:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜桑朵萊希",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798678800,
+      "endTimestamp": 1800442799,
+      "featuredFiveStar": [
+        {
+          "id": "1028",
+          "name": "桑朵萊希"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1028",
+      "featuredItemName": "桑朵萊希",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Centaureiss",
+      "detailAsset": null,
+      "characterShowAsset": "CentaureissiSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:51.627Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-asia\",3,\"275001\",\"2026-12-31\",\"2027-01-20\",[\"1028\"],1798678800,1800442799]"
+    },
+    {
+      "poolId": "276001",
+      "poolType": 4,
+      "server": "hao-asia",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:11056:11016:11020:11038:11044:11047:10333:10433:10493,4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜女僕準則",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798678800,
+      "endTimestamp": 1800442799,
+      "featuredFiveStar": [
+        {
+          "id": "11056",
+          "name": "女僕準則"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "11055",
+          "name": "格威爾36"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "女僕準則",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_G36",
+      "detailAsset": "Img_GashaponPic_W_7",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:51.627Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-asia\",4,\"276001\",\"2026-12-31\",\"2027-01-20\",[\"11056\"],1798678800,1800442799]"
+    },
+    {
+      "poolId": "228001",
+      "poolType": 3,
+      "server": "hao-intl",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1077:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜米蒂爾",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798707600,
+      "endTimestamp": 1800471599,
+      "featuredFiveStar": [
+        {
+          "id": "1077",
+          "name": "米蒂爾"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1077",
+      "featuredItemName": "米蒂爾",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Mityl",
+      "detailAsset": null,
+      "characterShowAsset": "MitylSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:52.592Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-intl\",3,\"228001\",\"2026-12-31\",\"2027-01-20\",[\"1077\"],1798707600,1800471599]"
+    },
+    {
+      "poolId": "229001",
+      "poolType": 4,
+      "server": "hao-intl",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10773:11016:11020:11038:11044:11047:10333:10433:10493,4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜絨鼠新星",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798707600,
+      "endTimestamp": 1800471599,
+      "featuredFiveStar": [
+        {
+          "id": "10773",
+          "name": "絨鼠新星"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10772",
+          "name": "90型單兵自衛武器"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "絨鼠新星",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Mityl",
+      "detailAsset": "Img_GashaponPic_W_Mityl",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:52.592Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-intl\",4,\"229001\",\"2026-12-31\",\"2027-01-20\",[\"10773\"],1798707600,1800471599]"
+    },
+    {
+      "poolId": "269001",
+      "poolType": 3,
+      "server": "hao-intl",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1082:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜希麗雅",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798707600,
+      "endTimestamp": 1800471599,
+      "featuredFiveStar": [
+        {
+          "id": "1082",
+          "name": "希麗雅"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1001",
+          "name": "克羅麗科"
+        },
+        {
+          "id": "1008",
+          "name": "納美西絲"
+        }
+      ],
+      "featuredItemId": "1082",
+      "featuredItemName": "希麗雅",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Cecilia",
+      "detailAsset": null,
+      "characterShowAsset": "CeciliaSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:52.592Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-intl\",3,\"269001\",\"2026-12-31\",\"2027-01-20\",[\"1082\"],1798707600,1800471599]"
+    },
+    {
+      "poolId": "270001",
+      "poolType": 4,
+      "server": "hao-intl",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10823:11016:11020:11038:11044:11047:10333:10433:10493,4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜斯諾特拉",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798707600,
+      "endTimestamp": 1800471599,
+      "featuredFiveStar": [
+        {
+          "id": "10823",
+          "name": "斯諾特拉"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10822",
+          "name": "格威爾36-康派科特"
+        },
+        {
+          "id": "11007",
+          "name": "野兔"
+        },
+        {
+          "id": "11014",
+          "name": "復仇女神"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "斯諾特拉",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Cecilia",
+      "detailAsset": "Img_GashaponPic_W_Cecilia",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:52.592Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-intl\",4,\"270001\",\"2026-12-31\",\"2027-01-20\",[\"10823\"],1798707600,1800471599]"
+    },
+    {
+      "poolId": "275001",
+      "poolType": 3,
+      "server": "hao-intl",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1028:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜桑朵萊希",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798707600,
+      "endTimestamp": 1800471599,
+      "featuredFiveStar": [
+        {
+          "id": "1028",
+          "name": "桑朵萊希"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1028",
+      "featuredItemName": "桑朵萊希",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Centaureiss",
+      "detailAsset": null,
+      "characterShowAsset": "CentaureissiSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:52.592Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-intl\",3,\"275001\",\"2026-12-31\",\"2027-01-20\",[\"1028\"],1798707600,1800471599]"
+    },
+    {
+      "poolId": "276001",
+      "poolType": 4,
+      "server": "hao-intl",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:11056:11016:11020:11038:11044:11047:10333:10433:10493,4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜女僕準則",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798707600,
+      "endTimestamp": 1800471599,
+      "featuredFiveStar": [
+        {
+          "id": "11056",
+          "name": "女僕準則"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "11055",
+          "name": "格威爾36"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "女僕準則",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_G36",
+      "detailAsset": "Img_GashaponPic_W_7",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:52.592Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-intl\",4,\"276001\",\"2026-12-31\",\"2027-01-20\",[\"11056\"],1798707600,1800471599]"
+    },
+    {
+      "poolId": "228001",
+      "poolType": 3,
+      "server": "hao-jp",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1077:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜米蒂爾",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "1077",
+          "name": "米蒂爾"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1077",
+      "featuredItemName": "米蒂爾",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Mityl",
+      "detailAsset": null,
+      "characterShowAsset": "MitylSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:53.533Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-jp\",3,\"228001\",\"2026-12-31\",\"2027-01-20\",[\"1077\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "229001",
+      "poolType": 4,
+      "server": "hao-jp",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10773:11016:11020:11038:11044:11047:10333:10433:10493,4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜絨鼠新星",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "10773",
+          "name": "絨鼠新星"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10772",
+          "name": "90型單兵自衛武器"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "絨鼠新星",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Mityl",
+      "detailAsset": "Img_GashaponPic_W_Mityl",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:53.533Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-jp\",4,\"229001\",\"2026-12-31\",\"2027-01-20\",[\"10773\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "269001",
+      "poolType": 3,
+      "server": "hao-jp",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1082:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜希麗雅",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "1082",
+          "name": "希麗雅"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1001",
+          "name": "克羅麗科"
+        },
+        {
+          "id": "1008",
+          "name": "納美西絲"
+        }
+      ],
+      "featuredItemId": "1082",
+      "featuredItemName": "希麗雅",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Cecilia",
+      "detailAsset": null,
+      "characterShowAsset": "CeciliaSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:53.533Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-jp\",3,\"269001\",\"2026-12-31\",\"2027-01-20\",[\"1082\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "270001",
+      "poolType": 4,
+      "server": "hao-jp",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10823:11016:11020:11038:11044:11047:10333:10433:10493,4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜斯諾特拉",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "10823",
+          "name": "斯諾特拉"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10822",
+          "name": "格威爾36-康派科特"
+        },
+        {
+          "id": "11007",
+          "name": "野兔"
+        },
+        {
+          "id": "11014",
+          "name": "復仇女神"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "斯諾特拉",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Cecilia",
+      "detailAsset": "Img_GashaponPic_W_Cecilia",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:53.533Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-jp\",4,\"270001\",\"2026-12-31\",\"2027-01-20\",[\"10823\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "275001",
+      "poolType": 3,
+      "server": "hao-jp",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1028:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜桑朵萊希",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "1028",
+          "name": "桑朵萊希"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1028",
+      "featuredItemName": "桑朵萊希",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Centaureiss",
+      "detailAsset": null,
+      "characterShowAsset": "CentaureissiSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:53.533Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-jp\",3,\"275001\",\"2026-12-31\",\"2027-01-20\",[\"1028\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "276001",
+      "poolType": 4,
+      "server": "hao-jp",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:11056:11016:11020:11038:11044:11047:10333:10433:10493,4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜女僕準則",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "11056",
+          "name": "女僕準則"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "11055",
+          "name": "格威爾36"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "女僕準則",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_G36",
+      "detailAsset": "Img_GashaponPic_W_7",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:53.533Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-jp\",4,\"276001\",\"2026-12-31\",\"2027-01-20\",[\"11056\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "228001",
+      "poolType": 3,
+      "server": "hao-kr",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1077:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜米蒂爾",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "1077",
+          "name": "米蒂爾"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1077",
+      "featuredItemName": "米蒂爾",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Mityl",
+      "detailAsset": null,
+      "characterShowAsset": "MitylSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:54.509Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-kr\",3,\"228001\",\"2026-12-31\",\"2027-01-20\",[\"1077\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "229001",
+      "poolType": 4,
+      "server": "hao-kr",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10773:11016:11020:11038:11044:11047:10333:10433:10493,4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜絨鼠新星",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "10773",
+          "name": "絨鼠新星"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10772",
+          "name": "90型單兵自衛武器"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "絨鼠新星",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Mityl",
+      "detailAsset": "Img_GashaponPic_W_Mityl",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:54.509Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-kr\",4,\"229001\",\"2026-12-31\",\"2027-01-20\",[\"10773\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "269001",
+      "poolType": 3,
+      "server": "hao-kr",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1082:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜希麗雅",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "1082",
+          "name": "希麗雅"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1001",
+          "name": "克羅麗科"
+        },
+        {
+          "id": "1008",
+          "name": "納美西絲"
+        }
+      ],
+      "featuredItemId": "1082",
+      "featuredItemName": "希麗雅",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Cecilia",
+      "detailAsset": null,
+      "characterShowAsset": "CeciliaSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:54.509Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-kr\",3,\"269001\",\"2026-12-31\",\"2027-01-20\",[\"1082\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "270001",
+      "poolType": 4,
+      "server": "hao-kr",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10823:11016:11020:11038:11044:11047:10333:10433:10493,4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜斯諾特拉",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "10823",
+          "name": "斯諾特拉"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10822",
+          "name": "格威爾36-康派科特"
+        },
+        {
+          "id": "11007",
+          "name": "野兔"
+        },
+        {
+          "id": "11014",
+          "name": "復仇女神"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "斯諾特拉",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Cecilia",
+      "detailAsset": "Img_GashaponPic_W_Cecilia",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:54.509Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-kr\",4,\"270001\",\"2026-12-31\",\"2027-01-20\",[\"10823\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "275001",
+      "poolType": 3,
+      "server": "hao-kr",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1028:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜桑朵萊希",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "1028",
+          "name": "桑朵萊希"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1028",
+      "featuredItemName": "桑朵萊希",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Centaureiss",
+      "detailAsset": null,
+      "characterShowAsset": "CentaureissiSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:54.509Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-kr\",3,\"275001\",\"2026-12-31\",\"2027-01-20\",[\"1028\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "276001",
+      "poolType": 4,
+      "server": "hao-kr",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:11056:11016:11020:11038:11044:11047:10333:10433:10493,4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜女僕準則",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798675200,
+      "endTimestamp": 1800439199,
+      "featuredFiveStar": [
+        {
+          "id": "11056",
+          "name": "女僕準則"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "11055",
+          "name": "格威爾36"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "女僕準則",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_G36",
+      "detailAsset": "Img_GashaponPic_W_7",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:54.509Z",
+      "externalSchedules": [],
+      "periodId": "[\"hao-kr\",4,\"276001\",\"2026-12-31\",\"2027-01-20\",[\"11056\"],1798675200,1800439199]"
+    },
+    {
+      "poolId": "228001",
+      "poolType": 3,
+      "server": "dw-us",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1077:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜米蒂爾",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798722000,
+      "endTimestamp": 1800485999,
+      "featuredFiveStar": [
+        {
+          "id": "1077",
+          "name": "米蒂爾"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1077",
+      "featuredItemName": "米蒂爾",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Mityl",
+      "detailAsset": null,
+      "characterShowAsset": "MitylSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:50.647Z",
+      "externalSchedules": [],
+      "periodId": "[\"dw-us\",3,\"228001\",\"2026-12-31\",\"2027-01-20\",[\"1077\"],1798722000,1800485999]"
+    },
+    {
+      "poolId": "229001",
+      "poolType": 4,
+      "server": "dw-us",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10773:11016:11020:11038:11044:11047:10333:10433:10493,4:10772:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10771:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜絨鼠新星",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798722000,
+      "endTimestamp": 1800485999,
+      "featuredFiveStar": [
+        {
+          "id": "10773",
+          "name": "絨鼠新星"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10772",
+          "name": "90型單兵自衛武器"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "絨鼠新星",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Mityl",
+      "detailAsset": "Img_GashaponPic_W_Mityl",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:50.647Z",
+      "externalSchedules": [],
+      "periodId": "[\"dw-us\",4,\"229001\",\"2026-12-31\",\"2027-01-20\",[\"10773\"],1798722000,1800485999]"
+    },
+    {
+      "poolId": "269001",
+      "poolType": 3,
+      "server": "dw-us",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1082:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜希麗雅",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798722000,
+      "endTimestamp": 1800485999,
+      "featuredFiveStar": [
+        {
+          "id": "1082",
+          "name": "希麗雅"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1001",
+          "name": "克羅麗科"
+        },
+        {
+          "id": "1008",
+          "name": "納美西絲"
+        }
+      ],
+      "featuredItemId": "1082",
+      "featuredItemName": "希麗雅",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Cecilia",
+      "detailAsset": null,
+      "characterShowAsset": "CeciliaSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:50.647Z",
+      "externalSchedules": [],
+      "periodId": "[\"dw-us\",3,\"269001\",\"2026-12-31\",\"2027-01-20\",[\"1082\"],1798722000,1800485999]"
+    },
+    {
+      "poolId": "270001",
+      "poolType": 4,
+      "server": "dw-us",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:10823:11016:11020:11038:11044:11047:10333:10433:10493,4:10822:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:10821:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜斯諾特拉",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798722000,
+      "endTimestamp": 1800485999,
+      "featuredFiveStar": [
+        {
+          "id": "10823",
+          "name": "斯諾特拉"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "10822",
+          "name": "格威爾36-康派科特"
+        },
+        {
+          "id": "11007",
+          "name": "野兔"
+        },
+        {
+          "id": "11014",
+          "name": "復仇女神"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "斯諾特拉",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_Cecilia",
+      "detailAsset": "Img_GashaponPic_W_Cecilia",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:50.647Z",
+      "externalSchedules": [],
+      "periodId": "[\"dw-us\",4,\"270001\",\"2026-12-31\",\"2027-01-20\",[\"10823\"],1798722000,1800485999]"
+    },
+    {
+      "poolId": "275001",
+      "poolType": 3,
+      "server": "dw-us",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [
+          "5:1028:1015:1021:1025:1027:1029:1033:1043:1049,4:1022:1026:1001:1008:1036:1038:1009:1017:1024"
+        ],
+        "23": [
+          "4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "定向採購",
+      "sourceTitle": "定向採購",
+      "displayName": "定向採購｜桑朵萊希",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798722000,
+      "endTimestamp": 1800485999,
+      "featuredFiveStar": [
+        {
+          "id": "1028",
+          "name": "桑朵萊希"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "1038",
+          "name": "莉塔拉"
+        },
+        {
+          "id": "1036",
+          "name": "科謝尼婭"
+        }
+      ],
+      "featuredItemId": "1028",
+      "featuredItemName": "桑朵萊希",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Chr_Centaureiss",
+      "detailAsset": null,
+      "characterShowAsset": "CentaureissiSSR01_GunGetShow",
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:50.647Z",
+      "externalSchedules": [],
+      "periodId": "[\"dw-us\",3,\"275001\",\"2026-12-31\",\"2027-01-20\",[\"1028\"],1798722000,1800485999]"
+    },
+    {
+      "poolId": "276001",
+      "poolType": 4,
+      "server": "dw-us",
+      "sources": [
+        "GachaData.bytes"
+      ],
+      "verificationStatus": "regional-table",
+      "tableFormat": "new",
+      "allItemFields": {
+        "22": [],
+        "23": [
+          "5:11056:11016:11020:11038:11044:11047:10333:10433:10493,4:11055:11007:11014:10362:10382:11015:11023:11040:11031:11049:11021:11026:11037:11043:11046:10332:10432:10492,3:11054:11022:11009:11010:11008:11030:11039:11017:11024:11036:11042:11045:11048:10331:10361:10381:10431:10491"
+        ]
+      },
+      "categoryName": "軍備提升",
+      "sourceTitle": "軍備提升",
+      "displayName": "軍備提升｜女僕準則",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-20",
+      "startTimestamp": 1798722000,
+      "endTimestamp": 1800485999,
+      "featuredFiveStar": [
+        {
+          "id": "11056",
+          "name": "女僕準則"
+        }
+      ],
+      "featuredFourStar": [
+        {
+          "id": "11055",
+          "name": "格威爾36"
+        },
+        {
+          "id": "10382",
+          "name": "加利爾輕機槍"
+        },
+        {
+          "id": "10362",
+          "name": "斯捷奇金"
+        }
+      ],
+      "featuredItemId": null,
+      "featuredItemName": "女僕準則",
+      "selectionCandidates": [],
+      "defaultSelectionId": null,
+      "defaultSelectionName": null,
+      "phase": null,
+      "bannerAsset": "Img_GashaponMainTab_Weapon_G36",
+      "detailAsset": "Img_GashaponPic_W_7",
+      "characterShowAsset": null,
+      "clothes": null,
+      "scheduleVersion": "2026-12-30T18:11:50.647Z",
+      "externalSchedules": [],
+      "periodId": "[\"dw-us\",4,\"276001\",\"2026-12-31\",\"2027-01-20\",[\"11056\"],1798722000,1800485999]"
     }
   ],
   "tableFormat": "new"

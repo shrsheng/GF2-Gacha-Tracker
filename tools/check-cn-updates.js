@@ -3,7 +3,7 @@ const calendar = require("../poolCatalog.json");
 const characterArt = require("../characterArtMap.json");
 const weaponArt = require("../weaponArtMap.json");
 
-const {noticesPage, enrichNotices, traditional, isVersion, isPoster} = require("./cn-pool-notices");
+const {noticesPage, enrichNotices, traditional, isVersion, isPoster, previewEvidence} = require("./cn-pool-notices");
 const {parseWeaponPage, traditionalNames, PAGE_URL} = require("./download-weapon-assets");
 const rolePage = "https://gf2.sunborngame.com/main/roleInfo";
 const artHost = "gf2-cn.cdn.sunborngame.com";
@@ -76,6 +76,17 @@ async function noticeCandidates(read = downloadText, convert = traditional, over
   }
   if (warnings.length === noticePages) throw new Error(warnings[0].warning);
   const enriched = await enrichNotices([...notices.values()], read, override, convert, undefined, calendar);
+  // Bound requests within the workflow timeout. Unchecked previews stay visible.
+  const previews = enriched.filter(n => n.preview && !n.warning).slice(0, 20);
+  for (let i = 0; i < previews.length; i += 4) {
+    await Promise.all(previews.slice(i, i + 4).map(async notice => {
+      try {
+        await previewEvidence(notice, read, convert);
+      } catch {
+        notice.warning = "預告原文或名稱無法核對，保留待確認";
+      }
+    }));
+  }
   return [...enriched, ...warnings];
 }
 

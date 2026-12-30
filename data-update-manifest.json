@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24.3",
+  "version": "2026.12.31.3",
   "baseUrl": "https://raw.githubusercontent.com/shrsheng/GF2-Gacha-Tracker/refs/heads/main/",
   "files": [
     {
@@ -8,11 +8,11 @@
     },
     {
       "path": "poolMap.generated.json",
-      "sha256": "8dabbf5381a53ff4e8824806447a6346f81eb33dde571ad5a76320e034394337"
+      "sha256": "d22ce3757c0d8d1426c5a907bed99015cd7e544c5bdc5a95ebfe49daf29385a4"
     },
     {
       "path": "itemMap.json",
-      "sha256": "718415595be501b215e69b790b0441174286ecaf8a967168ba15e96e25473115"
+      "sha256": "2616e3e1bf399dafab70c40c4e4f50ea46f46788e26b60b0b50e7658c21884e3"
     },
     {
       "path": "outfitPoolMap.json",
@@ -20,7 +20,7 @@
     },
     {
       "path": "characterArtMap.json",
-      "sha256": "deaf797a66b9ce84031ede557a4a189dd0234b0f9bfe5b0cf312d57fa976014c"
+      "sha256": "0ccd22cfbc842215717d37ab7935d4700e1abd6d3048b6ab437680f303233860"
     },
     {
       "path": "weaponArtMap.json",
@@ -1377,6 +1377,6 @@
   ],
   "calendar": {
     "path": "poolCatalog.json",
-    "sha256": "8cdcd45e0027379d76e6775530b1558de369ff2582e0c387be4155ad8bfce84c"
+    "sha256": "da94089b652b02ab3f9eb827934fa33197d5e46797d183ea48a1e12ffe652444"
   }
 }

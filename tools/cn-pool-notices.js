@@ -27,6 +27,93 @@ function articleText(html) {
     .replace(/<[^>]*>|&nbsp;|&#160;|\s/g, "").replaceAll("：", ":").replaceAll("～", "~");
 }
 
+// Keep the original preview in the report. Only suppress reminders with positive
+// evidence for this particular opening, not just a previously seen doll name.
+async function previewEvidence(notice, read, convert) {
+  const title = notice.title;
+  const rerun = /角色复刻\s*·\s*([^✦]+)✦?$/.exec(title);
+  const named = /(?:精英武器|(?:精英|火力|支援|尖兵|防卫)人形)[【「]([^】」]+)[】」]/.exec(title);
+  const event = /主题活动开启预告|前瞻特别节目/.test(title);
+  if (!rerun && !named && !event) return;
+  const html = await read(notice.sourceUrl);
+  const published = /property="bytedance:published_time" content="([^"]+)"/.exec(html)?.[1];
+  if (!Number.isFinite(Date.parse(published))) return;
+  notice.publishedAt = published;
+  const body = articleText(html);
+  const opening = /(\d{1,2})月(\d{1,2})日(?:版本)?(?:维护|更新)后/.exec(body);
+  const date = opening && pad(opening[1]) + "-" + pad(opening[2]);
+  if (rerun) {
+    const doll = rerun[1].trim();
+    if (date && body.includes(opening[0] + "精英人形〖" + doll + "〗限时开启〖定向采购〗")) {
+      notice.evidence = {kind:"rerun", name:convert(doll), date};
+    }
+  } else if (named && body.includes(named[1])) {
+    notice.evidence = {kind:title.includes("精英武器") ? "weapon" : "doll", name:convert(named[1]), date};
+  } else if (event) {
+    const theme = /版本[〖「]([^〗」]+)[〗」]/.exec(body)?.[1];
+    if (theme && (date || title.includes("前瞻特别节目"))) {
+      notice.evidence = {kind:"event", name:convert(theme), date};
+    }
+  }
+}
+
+function reviewPreviews(report, plan, artwork, weapons) {
+  const {calendar, signatures, manual} = plan;
+  const debuts = calendar.forecastData.cnDebuts || [];
+  const rows = calendar.entries.filter(row => row.server === "cn");
+  const covered = row => {
+    const art = artwork.roles[row.doll];
+    const profile = artwork.profiles?.roles?.[art?.officialId];
+    return row.startsAt && Date.parse(row.endsAt) > Date.parse(row.startsAt)
+      && row.weapon && signatures[row.doll] === row.weapon
+      && weapons.weapons[row.weapon]?.startsWith("../assets/weapons/")
+      && art?.head && art.display && art.illustration && profile?.name === row.doll
+      && artwork.profiles.teams[profile.team]?.logo && artwork.profiles.professions[profile.profession]?.icon;
+  };
+  const resolved = [], tracking = new Set();
+  for (const source of report.sources) {
+    if (source.server !== "cn" || source.url !== noticesPage || source.error) continue;
+    for (const n of source.candidates || []) {
+      if (!n.preview || !official.test(n.sourceUrl) || n.warning || !n.evidence ||
+          !Number.isFinite(Date.parse(n.publishedAt))) continue;
+      const {kind, name, date} = n.evidence;
+      const canonical = Object.hasOwn(calendar.aliases || {}, name) ? calendar.aliases[name] : name;
+      const publishedDay = localIso(Date.parse(n.publishedAt)).slice(0, 10);
+      const near = start => {
+        const delta = Date.parse(start) - Date.parse(publishedDay);
+        return delta >= -7 * 86400000 && delta <= 21 * 86400000 && (!date || start.slice(5) === date);
+      };
+      let done = false;
+      if (kind === "event") {
+        // A recorded version preview is separate from each pending debut.
+        done = debuts.some(d => d.source?.includes("「" + canonical + "」") && near(d.start)
+          && rows.some(row => row.start === d.start && row.doll === d.doll && covered(row)));
+      } else {
+        const matches = rows.filter(row => near(row.start)
+          && (kind === "weapon" ? row.weapon : row.doll) === canonical);
+        done = matches.length === 1 && covered(matches[0]) && (kind === "rerun" ? !!date :
+          debuts.some(d => d.start === matches[0].start && d.doll === matches[0].doll));
+        if (!done && kind === "doll") {
+          for (const d of debuts) if (d.doll === canonical && near(d.start)) tracking.add(d);
+        }
+      }
+      if (done) resolved.push({title:n.title, source:n.sourceUrl});
+    }
+  }
+  const links = new Set(resolved.map(n => n.source));
+  const unique = new Map();
+  for (const item of manual) {
+    if (item.item === "陸服預告" && links.has(item.source)) continue;
+    unique.set(JSON.stringify([item.item, item.source, item.reason]), item);
+  }
+  for (const d of debuts) {
+    if (!d.sourceUrl || tracking.has(d) || rows.some(row => row.start === d.start && row.doll === d.doll && covered(row))) continue;
+    unique.set(d.doll + d.start, {item:d.doll, source:d.sourceUrl, reason:d.start + " 前瞻的正式時程、專武或角色資料尚未齊全"});
+  }
+  manual.splice(0, manual.length, ...unique.values());
+  return resolved;
+}
+
 function parseVersion(html, convert = traditional) {
   const text = articleText(html);
   const maint = /维护时间:(20\d\d)年(\d{1,2})月(\d{1,2})日\d{1,2}:\d\d[~至—-](\d{1,2}):(\d\d)/.exec(text);
@@ -203,9 +290,9 @@ function stageCn(report, calendar, signatures, now, manual) {
         continue;
       }
       if (!official.test(sourceUrl)) continue;
-      if (preview) manual.push({item:"陸服預告", source:sourceUrl, reason:noticeTitle});
+      if (preview) manual.push({item:"陸服預告", source:sourceUrl, reason:warning ? noticeTitle + " · " + warning : noticeTitle});
       const flag = reason => manual.push({item: pool?.start || "陸服公告", source: sourceUrl, reason});
-      if (warning) flag(warning);
+      if (warning && !preview) flag(warning);
       if (!pool || pool.start !== pool.startsAt?.slice(0, 10)) continue;
       if (pool.selectionWarning) flag(pool.selectionWarning);
       const evidence = official.test(pool.poster) ? {endSourceUrl: pool.poster} : {};
@@ -255,4 +342,5 @@ function stageCn(report, calendar, signatures, now, manual) {
   return {rows, selections};
 }
 
-module.exports = {noticesPage, traditional, parseVersion, readSchedule, enrichNotices, stageCn, isVersion, isPoster};
+module.exports = {noticesPage, traditional, parseVersion, readSchedule, enrichNotices, stageCn, isVersion, isPoster,
+  previewEvidence, reviewPreviews};

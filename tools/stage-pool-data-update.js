@@ -5,10 +5,11 @@ const {isDeepStrictEqual} = require("node:util");
 const {validateCatalogData} = require("../src/catalog-data-format");
 const {downloadAndOptimize, officialArtworkUrl} = require("./update-cn-role-assets");
 
-const {stageCn} = require("./cn-pool-notices");
+const {stageCn, reviewPreviews} = require("./cn-pool-notices");
 const {stagePreviews} = require("./tw-pool-previews");
 const {stageWeapons} = require("./stage-weapon-art");
 const {auditPoolRelease} = require("./audit-pool-release");
+const {updateProfiles} = require("./role-profiles");
 const root = path.resolve(__dirname, "..");
 const rolePage = "https://gf2.sunborngame.com/main/roleInfo";
 const taiwanFeed = "https://steamcommunity.com/games/3308670/rss/?l=tchinese";
@@ -227,7 +228,7 @@ function run(directory, command, ...args) {
   return result.stdout.trim();
 }
 
-async function stageUpdate(directory, report, now = Date.now(), download = downloadAndOptimize) {
+async function stageUpdate(directory, report, now = Date.now(), download = downloadAndOptimize, readWiki, convert) {
   const calendarFile = path.join(directory, "poolCatalog.json");
   const artworkFile = path.join(directory, "characterArtMap.json");
   const artwork = readJson(artworkFile);
@@ -278,13 +279,18 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
       files.push(headIndex);
     }
     artwork.sources = [...new Set([...(artwork.sources || [artwork.source].filter(Boolean)), rolePage])];
+  }
+  // Recheck incomplete profiles even when all artwork was downloaded on a prior run.
+  const profiles = await updateProfiles(directory, artwork, plan.calendar, manual, readWiki, convert);
+  if (roles.length || profiles.length) {
     artwork.generatedAt = new Date(now).toISOString();
     writeJson(artworkFile, artwork);
+    files.push("characterArtMap.json");
   }
   if (roles.length || weaponChanged) {
     const oldArtwork = fs.readFileSync(artworkFile);
     run(directory, "python3", "tools/generateArtInsets.py");
-    if (roles.length || !oldArtwork.equals(fs.readFileSync(artworkFile))) files.push("characterArtMap.json");
+    if (!files.includes("characterArtMap.json") && !oldArtwork.equals(fs.readFileSync(artworkFile))) files.push("characterArtMap.json");
     if (!oldWeaponMap.equals(fs.readFileSync(weaponFile))) files.push("weaponArtMap.json");
   }
   if (rows.length || selections.length || previews.length) {
@@ -315,10 +321,11 @@ async function stageUpdate(directory, report, now = Date.now(), download = downl
     files.push("data-update-manifest.json");
   }
   const audit = auditPoolRelease(directory, now);
-  return {version, files, rows, roles, selections, previews, manual, audit};
+  const resolved = reviewPreviews(report, plan, artwork, weapons);
+  return {version, files, rows, roles, profiles, selections, previews, manual, audit, resolved};
 }
 
-function reviewText({version, files, rows, roles, selections, previews, manual, audit}, report) {
+function reviewText({version, files, rows, roles, profiles, selections, previews, manual, audit, resolved}, report) {
   const lines = [version ? `## GF2GT 資料更新 ${version}` : "## 本次沒有可自動更新的資料"];
   if (report.checkedAt) lines.push("", "巡檢時間（台灣）" + taipeiIso(Date.parse(report.checkedAt)).slice(0,16).replace("T", " "));
   if (previews.length) {
@@ -352,12 +359,15 @@ function reviewText({version, files, rows, roles, selections, previews, manual, 
   if (weaponFiles.length) lines.push("", "### 新增專武圖", "", ...weaponFiles.map(file => "- " + file));
   if (roles.length) lines.push("", "### 陸服官網美術", "", ...roles.map(role =>
     `- ${role.name} · ${role.files.map(asset => ({head:"頭像", display:"展示圖", illustration:"立繪"})[asset.field] + (asset.replace ? "升級" : "")).join("、")} · [官方角色頁](${rolePage})`));
+  if (profiles.length) lines.push("", "### 人形陣營與職業", "", ...profiles.map(p =>
+    `- ${p.name}（${p.id}）· ${p.team} · ${p.profession} · [角色資料](${p.source})`));
   lines.push("", "### 圖鑑檢查", "", "圖鑑詳情 " + audit.details + " 筆，已核對圖片 " + audit.images + " 張。");
   if (audit.missing.length) lines.push("", "待補美術　" + audit.missing.join("、"));
   if (audit.unmapped.length) {
     lines.push("", "開放中或即將開放的卡池有物件尚未對應遊戲道具表　" + audit.unmapped.join("、"),
       "圖鑑可依公告顯示。抽卡紀錄識別需另行更新對應地區的遊戲 Table。");
   }
+  if (resolved.length) lines.push("", "已收錄的陸服預告 " + resolved.length + " 則，詳見 proposal.json 的 resolved。");
   if (manual.length) {
     lines.push("", "### 待核對", "");
     for (const item of manual) lines.push("- " + item.item + " · " + item.reason + " · [來源](" + item.source + ")");
