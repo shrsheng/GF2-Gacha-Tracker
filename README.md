@@ -6,7 +6,7 @@ GF2 Gacha Tracker（GF2GT）將一般招募、新裝採購與神秘箱紀錄集�
 
 > 本專案為玩家製作的非官方工具，與 SUNBORN／散爆網路及 Haoplay 無關。
 
-## 2.6.4 版更新重點
+## 2.6.1 版更新重點
 
 - 圖鑑詳情補上莉絲貝特的獨立頭像與告死鳥透明圖，展示圖和立繪使用官網原始尺寸。
 - 巡檢分別檢查頭像、展示圖、立繪和專武圖。執行摘要列出缺少的美術和仍待遊戲道具表對應的名稱。
@@ -144,7 +144,7 @@ GF2 Gacha Tracker（GF2GT）將一般招募、新裝採購與神秘箱紀錄集�
 
 請前往 [GitHub Releases](https://github.com/shrsheng/GF2-Gacha-Tracker/releases) 下載最新的 Windows 安裝程式。
 
-1. 下載 `GF2GT-Setup-v2.6.4.exe`。
+1. 下載 `GF2GT-Setup-v2.6.1.exe`。
 2. 執行安裝程式並啟動 GF2GT。
 3. 進入「同步設定」。
 4. 填入自己的 `gachaUrl` 與 `Authorization`。
